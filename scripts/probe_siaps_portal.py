@@ -148,14 +148,54 @@ async def run(output: Path, timeout_ms: int) -> int:
                 "page": dashboard_page,
             })
 
-            # Record visible public navigation links and labels, but do not enter
-            # the individual-practices reporting paths.
+            # Expand the application navigation to reveal any public co-financing route.
+            menu_button = page.get_by_role("button", name=re.compile(r"^Menu$", re.I))
+            if await menu_button.count():
+                await menu_button.first.click()
+                await page.wait_for_timeout(900)
+                snapshots.append({
+                    "step": "open_siaps_app_menu",
+                    "page": await inspect_page(page),
+                })
+
             result["dashboard_public_links"] = await page.locator("a").evaluate_all(
-                """els => els.slice(0, 150).map(a => ({
+                """els => els.slice(0, 200).map(a => ({
                     text: (a.innerText || a.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 250),
                     href: a.href
                 }))"""
             )
+
+            # Inspect same-origin public JavaScript bundles for route and API
+            # names; extract only small text snippets, never runtime data.
+            result["public_bundle_route_hints"] = await page.evaluate("""async () => {
+              const assets = performance.getEntriesByType('resource')
+                .map(x => x.name)
+                .filter(url => url.startsWith(location.origin + '/') && /\\.js(?:\\?|$)/i.test(url))
+                .slice(0, 30);
+              const hints = [];
+              for (const url of assets) {
+                try {
+                  const response = await fetch(url);
+                  if (!response.ok) continue;
+                  const source = await response.text();
+                  const regex = /[^\\\"'\\x60]{0,100}(?:cofinanciamento|publico\\/[^\\\"'\\x60 ]{1,100}|avaliacao)[^\\\"'\\x60]{0,100}/ig;
+                  let match;
+                  while ((match = regex.exec(source)) !== null && hints.length < 150) {
+                    const snippet = match[0].replace(/\\s+/g, ' ').trim().slice(0, 240);
+                    if (snippet && !hints.includes(snippet)) hints.push(snippet);
+                  }
+                } catch (_) { /* unavailable asset: retain the rest of the probe */ }
+              }
+              return {asset_count: assets.length, hints};
+            }""")
+
+            # Also inspect the public SIAPS landing page itself; no login is attempted.
+            await page.goto("https://siaps.saude.gov.br/", wait_until="domcontentloaded", timeout=timeout_ms)
+            await page.wait_for_timeout(3500)
+            snapshots.append({
+                "step": "siaps_root_landing",
+                "page": await inspect_page(page),
+            })
 
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
             try:
