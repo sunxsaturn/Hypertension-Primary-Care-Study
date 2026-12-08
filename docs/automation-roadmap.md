@@ -5,16 +5,17 @@ GitHub é a única fonte de verdade: protocolo, metadados, dados agregados, scri
 ## Fase 0 — viabilidade
 - [x] Documentação do painel público SIAPS localizada.
 - [x] Exportação pública CSV/XLSX documentada.
+- [x] Definição e classificações C5 documentadas na nota metodológica.
 - [ ] Obter arquivo C5 real para teste de esquema.
 - [ ] Confirmar cobertura de municípios, quadrimestres e tipos.
 - [ ] Confirmar método automatizado de exportação/API pública estável.
-- [ ] Confirmar política de reprocessamento.
+- [ ] Confirmar política de reprocessamento e histórico de versões.
 
 ## Fase 1 — protocolo
 - [ ] Versionar a Nota Metodológica C5 vigente.
 - [ ] Fixar período exato.
 - [ ] Fixar tabelas e variáveis IBGE.
-- [ ] Completar busca de originalidade.
+- [ ] Completar busca de originalidade, incluindo rankings e produtos públicos C5 existentes.
 - [ ] Fixar análise estatística.
 - [ ] Aprovação humana.
 - [ ] Congelar com tag Git antes da análise principal.
@@ -41,4 +42,4 @@ GitHub é a única fonte de verdade: protocolo, metadados, dados agregados, scri
 - [ ] Declarações de autoria, IA, financiamento e conflitos.
 - [ ] Adequação à revista.
 
-Automatizar operações não remove a responsabilidade científica do autor. O pipeline não publicará conclusões sem aprovação humana.
+A automação não remove a responsabilidade científica do autor. O pipeline não publicará conclusões sem aprovação humana.

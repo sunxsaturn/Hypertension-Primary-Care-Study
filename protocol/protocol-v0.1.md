@@ -11,9 +11,9 @@
 O período final será definido antes da extração analítica, conforme os quadrimestres efetivamente publicados e disponíveis na data de congelamento do protocolo. Nenhum período futuro ou não concluído será presumido.
 
 ## 2. Justificativa
-A hipertensão arterial exige acompanhamento longitudinal. O Ministério da Saúde disponibiliza no Sistema de Informação para a Atenção Primária à Saúde (SIAPS) o indicador C5, destinado a acompanhar práticas de cuidado às pessoas com hipertensão na APS. O painel público do componente Qualidade permite consultar resultados por quadrimestre, UF e município, visualizar o conceito obtido por indicador e exportar relatórios em CSV ou XLSX.
+A hipertensão arterial exige acompanhamento longitudinal. O Ministério da Saúde disponibiliza no Sistema de Informação para a Atenção Primária à Saúde (SIAPS) o indicador C5, destinado a acompanhar práticas de cuidado às pessoas com hipertensão na APS. A nota metodológica vigente descreve quatro boas práticas, pontuação por prática e classificação final de equipes. O painel público do componente Qualidade apresenta contagens agregadas de equipes por classificação.
 
-O acesso público descrito no manual é agregado: o painel apresenta contagens de equipes por classificação. Não deve ser interpretado como acesso a dados clínicos individuais nem como medida direta de controle da pressão arterial.
+A pergunta é relevante para a organização dos serviços, mas o indicador deve ser interpretado corretamente: a análise pública proposta mede a distribuição de classificações das equipes, não controle pressórico individual nem desfechos clínicos dos pacientes.
 
 ## 3. Pergunta
 Como se distribui o desempenho das equipes de Atenção Primária no indicador C5 entre municípios brasileiros e ao longo dos quadrimestres disponíveis desde 2025, e como essa distribuição varia segundo região, porte populacional e tipo de equipe?
@@ -28,6 +28,8 @@ Estimar e comparar, por município, quadrimestre e tipo de equipe, a proporção
 3. Descrever a variação temporal entre quadrimestres disponíveis.
 4. Examinar associação com características territoriais públicas, incluindo porte populacional e densidade demográfica, quando fonte e compatibilidade temporal forem confirmadas.
 5. Explorar indicadores socioeconômicos adicionais somente se houver fonte pública municipal válida e comparável.
+
+A originalidade não será presumida a partir da ausência de um artigo encontrado em busca preliminar. Será feita busca focada na literatura e em produtos públicos que já apresentam rankings municipais de C5; a contribuição deverá estar na análise longitudinal e na associação territorial predefinida, se os dados permitirem.
 
 ## 5. Desenho e unidade de análise
 Estudo ecológico longitudinal. Unidade de observação: **município × quadrimestre × tipo de equipe**, com contagens agregadas de equipes por classificação C5. A unidade não será paciente nem equipe individual. Município será identificado pelo código IBGE de sete dígitos.
@@ -55,7 +57,7 @@ Ausência de resultado não será convertida em zero.
 ### 7.1 Desfecho — SIAPS
 Painel público: https://relatorioaps.saude.gov.br/
 
-O manual oficial descreve consulta por componente, quadrimestre, UF e município, visualização do conceito obtido por indicador e exportação XLSX/CSV. Apresenta contagens de equipes por classificação, por quadrimestre e tipo de equipe, considerando equipes válidas.
+O manual oficial descreve consulta por componente, quadrimestre, UF e município, visualização do conceito obtido por indicador e exportação XLSX/CSV. Apresenta contagens agregadas de equipes por classificação, por quadrimestre e tipo de equipe, considerando equipes válidas.
 
 A aquisição manual está documentada. Uma API pública estável ou método inteiramente automatizado de exportação ainda não foi confirmado. Isso será um portão de viabilidade técnica.
 
@@ -67,18 +69,22 @@ Renda domiciliar per capita municipal não será presumida como disponível. Só
 ### 7.3 Vinculação
 A vinculação será feita pelo código IBGE. Serão documentadas compatibilidade territorial e mudanças de limites. Não haverá junção baseada apenas no nome municipal.
 
-## 8. Desfechos
-### Primário
-Proporção de equipes classificadas como Ótimo no C5 por município, quadrimestre e tipo de equipe: contagem de equipes Ótimo dividida pelo total de equipes classificadas no mesmo estrato.
+## 8. Definição do indicador C5 e desfechos
+A definição oficial, os períodos de referência das práticas, as regras específicas por tipo de equipe e os pontos de corte estão documentados em docs/c5-indicator-definition.md e na Nota Metodológica C5 vigente.
+
+O C5 é calculado para equipes (granularidade técnica INE) a partir de práticas de cuidado documentadas para pessoas com hipertensão vinculadas à equipe. A exportação pública municipal não fornece o registro de cada pessoa nem, necessariamente, a linha individual de cada equipe: fornece contagens agregadas de equipes por classificação. Assim, a unidade de análise proposta é a distribuição de classificações no município, quadrimestre e tipo de equipe.
+
+### Desfecho primário
+Proporção de equipes classificadas como Ótimo no C5 por município, quadrimestre e tipo de equipe: contagem agregada de equipes Ótimo dividida pelo total de equipes classificadas no mesmo estrato.
 
 O denominador será a soma das contagens Regular, Suficiente, Bom e Ótimo somente se a exportação confirmar que as categorias são exaustivas e mutuamente exclusivas.
 
-### Secundários
+### Desfechos secundários
 - Contagem e proporção em cada classificação.
 - Proporção de equipes classificadas como Bom ou Ótimo.
 - Distribuição por macrorregião, UF, quadrimestre e tipo de equipe.
 
-Os pontos de corte numéricos e regras atuais serão transcritos da versão vigente da Nota Metodológica C5 e congelados na versão final do protocolo. Não serão inferidos de fontes secundárias.
+Não será chamado de “taxa de controle da hipertensão”, “proporção de pacientes controlados” ou “qualidade clínica individual”. Os termos usados serão “classificação C5 das equipes” e “distribuição municipal das classificações”.
 
 ## 9. Exposições e covariáveis
 Exposição geográfica principal: macrorregião brasileira.
@@ -112,7 +118,7 @@ Covariáveis candidatas: população, densidade demográfica, proporção urbana
 ## 12. Risco de viés e limitações
 Limitações esperadas: falácia ecológica; qualidade e reprocessamento do SIAPS; equipes válidas para cofinanciamento podem diferir de outras equipes; mudanças metodológicas; série temporal curta; ausência de dados individuais; incompatibilidade temporal de covariáveis censitárias.
 
-O C5 mede desempenho de equipes em práticas registradas. Não equivale a controle clínico da hipertensão em pacientes.
+O C5 reflete práticas registradas e classificações de equipes; não equivale a controle clínico da hipertensão em pacientes.
 
 ## 13. Ética e proteção de dados
 O protocolo restringe-se a informações públicas e dados agregados sem possibilidade de identificação individual. Não haverá contato, recrutamento, intervenção, prontuários ou bases nominais.
@@ -134,10 +140,10 @@ O manuscrito seguirá STROBE e considerará limitações específicas de estudos
 - [ ] Confirmar município, período, tipo, classificação e contagem.
 - [ ] Confirmar cobertura nacional sem credencial privilegiada.
 - [ ] Confirmar quadrimestres e política de reprocessamento.
-- [ ] Versionar Nota Metodológica C5 vigente e pontos de corte.
+- [ ] Arquivar e versionar Nota Metodológica C5 vigente.
 - [ ] Confirmar tabelas IBGE e variáveis exatas.
 - [ ] Testar aquisição automatizada ou documentar limitação.
-- [ ] Busca de originalidade focada na mesma pergunta/indicador.
+- [ ] Busca de originalidade focada na mesma pergunta/indicador e nos rankings públicos existentes.
 - [ ] Congelar plano analítico antes de associações.
 - [ ] Aprovação humana e tag Git antes da análise principal.
 
