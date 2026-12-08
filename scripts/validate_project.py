@@ -22,6 +22,11 @@ REQUIRED_FILES = [
     "docs/c5-indicator-definition.md",
     "scripts/probe_siaps_portal.py",
     "scripts/collect_siaps_export.py",
+    "scripts/collect_ibge_gini.py",
+    "docs/originality-assessment.md",
+    "docs/ibge-data-source.md",
+    "protocol/protocol-v0.2-draft.md",
+    "tests/test_project_validation.py",
     "requirements-automation.txt",
     ".github/workflows/automated-research-pipeline.yml",
 ]

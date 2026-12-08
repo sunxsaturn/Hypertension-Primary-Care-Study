@@ -1,6 +1,6 @@
 # Hypertension Primary Care Study
 
-**Working title:** Geographic inequalities in the performance of longitudinal hypertension care in Brazilian primary health care: an ecological study using public SIAPS data.
+**Working title:** Income inequality and the evolution of recorded hypertension care in Brazilian primary health care: a longitudinal ecological study using public SIAPS data, 2025–2026.
 
 This repository is the single source of truth for the study protocol, data provenance, code, analyses, outputs, manuscript, supplements, and submission materials.
 
@@ -48,3 +48,8 @@ This study therefore analyzes **the distribution of team classifications**, not 
 8. Do not declare the manuscript publication-ready while material data, methodological, or validation issues remain.
 
 See protocol/protocol-v0.1.md, docs/c5-indicator-definition.md, docs/data-source-register.md, and docs/ethics-and-governance.md.
+
+
+## Originality direction
+
+A preliminary search identified public third-party C5 municipal rankings and descriptive time comparisons. A simple map/ranking or unadjusted national trend is therefore not the planned contribution. The revised question tests whether municipal income inequality is associated with the distribution and change in C5 classifications over quadrimesters. See docs/originality-assessment.md and protocol/protocol-v0.2-draft.md.
