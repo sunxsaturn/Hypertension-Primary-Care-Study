@@ -147,6 +147,16 @@ async def run(output: Path, timeout_ms: int) -> int:
                     except Exception:
                         continue
 
+            # The public menu exposes this exact SIAPS dashboard route.
+            public_link = page.locator('a[href="https://siaps.saude.gov.br/publico"]')
+            if await public_link.count():
+                await page.goto("https://siaps.saude.gov.br/publico", wait_until="domcontentloaded", timeout=timeout_ms)
+                await page.wait_for_timeout(7000)
+                snapshots.append({
+                    "step": "open_siaps_public_dashboard",
+                    "page": await inspect_page(page),
+                })
+
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
             try:
                 result["public_menu_catalogue"] = await page.evaluate("""async () => {
