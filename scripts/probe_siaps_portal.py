@@ -59,6 +59,9 @@ async def inspect_page(page) -> dict:
           name: el.getAttribute('name'),
           id: el.id || null,
           href: el.tagName === 'A' ? el.getAttribute('href') : null,
+          target: el.tagName === 'A' ? el.getAttribute('target') : null,
+          title: el.getAttribute('title'),
+          aria_label: el.getAttribute('aria-label'),
           options
         });
       });
@@ -135,28 +138,43 @@ async def run(output: Path, timeout_ms: int) -> int:
                     "page": await inspect_page(page),
                 })
 
-            await page.goto(
-                "https://siaps.saude.gov.br/publico",
-                wait_until="domcontentloaded",
-                timeout=timeout_ms,
+            # Click the exact public Cofinancing link exposed by the e-Gestor
+            # SIAPS menu. The sibling link is the separate practices-assistance
+            # module and must never be used as a C5 source.
+            cofinancing_link = page.locator('a[href="https://siaps.saude.gov.br/publico"]')
+            result["cofinancing_link_count"] = await cofinancing_link.count()
+            result["cofinancing_link_details"] = await cofinancing_link.evaluate_all(
+                """els => els.map(a => ({
+                    href: a.href,
+                    target: a.target || null,
+                    title: a.title || null,
+                    ariaLabel: a.getAttribute('aria-label'),
+                    parentText: (a.parentElement?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 500),
+                    outerHTML: a.outerHTML.slice(0, 1200)
+                }))"""
             )
-            await page.wait_for_timeout(6500)
-            dashboard_page = await inspect_page(page)
-            result["siaps_public_dashboard_url"] = safe_url(page.url)
-            snapshots.append({
-                "step": "direct_open_public_dashboard",
-                "page": dashboard_page,
-            })
-
-            # Expand the application navigation to reveal any public co-financing route.
-            menu_button = page.get_by_role("button", name=re.compile(r"^Menu$", re.I))
-            if await menu_button.count():
-                await menu_button.first.click()
-                await page.wait_for_timeout(900)
-                snapshots.append({
-                    "step": "open_siaps_app_menu",
-                    "page": await inspect_page(page),
-                })
+            if await cofinancing_link.count():
+                target_value = await cofinancing_link.first.get_attribute("target")
+                try:
+                    if target_value == "_blank":
+                        async with page.expect_popup(timeout=12000) as popup_info:
+                            await cofinancing_link.first.click()
+                        cofinancing_page = await popup_info.value
+                    else:
+                        await cofinancing_link.first.click()
+                        cofinancing_page = page
+                    await cofinancing_page.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
+                    await cofinancing_page.wait_for_timeout(6500)
+                    cofinancing_snapshot = await inspect_page(cofinancing_page)
+                    result["cofinancing_public_dashboard_url"] = safe_url(cofinancing_page.url)
+                    snapshots.append({
+                        "step": "click_public_cofinancing_link",
+                        "page": cofinancing_snapshot,
+                    })
+                    if cofinancing_page is not page:
+                        await cofinancing_page.close()
+                except Exception as exc:
+                    result["cofinancing_click_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
 
             result["dashboard_public_links"] = await page.locator("a").evaluate_all(
                 """els => els.slice(0, 200).map(a => ({
@@ -189,77 +207,58 @@ async def run(output: Path, timeout_ms: int) -> int:
               return {asset_count: assets.length, hints};
             }""")
 
-            # Open the public co-financing dashboard route discovered in the
-            # portal's own public JavaScript bundle. Do not enter restricted access.
-            await page.goto(
-                "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre",
-                wait_until="domcontentloaded",
-                timeout=timeout_ms,
-            )
-            await page.wait_for_timeout(7000)
-            c5_page = await inspect_page(page)
-            result["cofinancing_public_dashboard_url"] = safe_url(page.url)
-            snapshots.append({
-                "step": "open_public_cofinancing_dashboard",
-                "page": c5_page,
-            })
+            # Inspect limited source excerpts from the official public JavaScript
+            # bundle to determine the public C5 method signature. No response data,
+            # credentials, or session values are captured here.
+            result["public_bundle_method_excerpts"] = await page.evaluate("""async () => {
+              const assets = performance.getEntriesByType('resource')
+                .map(x => x.name)
+                .filter(url => url.startsWith('https://siaps.saude.gov.br/') && /main\\..*\\.js(?:\\?|$)/i.test(url))
+                .slice(0, 3);
+              const excerpts = [];
+              const patterns = [
+                'getAvaliacaoQuadrimestre(',
+                'indicador-quadrimestre/filtro',
+                'baixarAvaliacaoQuadrimestre(',
+                'painel-avaliacao-quadrimestre'
+              ];
+              for (const url of assets) {
+                try {
+                  const response = await fetch(url);
+                  if (!response.ok) continue;
+                  const source = await response.text();
+                  for (const pattern of patterns) {
+                    let index = source.indexOf(pattern);
+                    let count = 0;
+                    while (index >= 0 && count < 3) {
+                      excerpts.push({
+                        pattern,
+                        asset: url.split('/').pop(),
+                        offset: index,
+                        excerpt: source.slice(Math.max(0, index - 900), Math.min(source.length, index + 1700))
+                          .replace(/\\s+/g, ' ')
+                          .slice(0, 2400)
+                      });
+                      index = source.indexOf(pattern, index + pattern.length);
+                      count++;
+                    }
+                  }
+                } catch (_) { /* keep other assets */ }
+              }
+              return excerpts;
+            }""")
 
-            # Explore the public SIAPS home page through its visible public tiles.
-            # This is the supported browser path; it avoids guessed Angular routes.
+            # Take a passive snapshot of the SIAPS public home page only.
             home_page = await context.new_page()
             home_page.set_default_timeout(timeout_ms)
             home_page.on("request", on_request)
             home_page.on("response", on_response)
             await home_page.goto("https://siaps.saude.gov.br/", wait_until="domcontentloaded", timeout=timeout_ms)
-            await home_page.wait_for_timeout(3500)
-            root_snapshot = await inspect_page(home_page)
-            snapshots.append({"step": "siaps_home_page", "page": root_snapshot})
-
-            public_reports = home_page.get_by_text(
-                re.compile(r"Relatórios Públicos da Atenção Primária à Saúde", re.I)
-            )
-            for index in range(min(await public_reports.count(), 8)):
-                item = public_reports.nth(index)
-                try:
-                    if await item.is_visible():
-                        await item.click(timeout=5000)
-                        await home_page.wait_for_timeout(2500)
-                        snapshots.append({
-                            "step": "click_public_reports_tile",
-                            "page": await inspect_page(home_page),
-                        })
-                        break
-                except Exception:
-                    continue
-
-            cofinancing_tile = home_page.get_by_text(
-                re.compile(r"Cofinanciamento da APS\\s*[-–]\\s*Avaliação", re.I)
-            )
-            for index in range(min(await cofinancing_tile.count(), 8)):
-                item = cofinancing_tile.nth(index)
-                try:
-                    if await item.is_visible():
-                        await item.click(timeout=5000)
-                        await home_page.wait_for_timeout(3500)
-                        snapshots.append({
-                            "step": "click_cofinancing_tile",
-                            "page": await inspect_page(home_page),
-                        })
-                        break
-                except Exception:
-                    continue
-
-            result["home_navigation_final_url"] = safe_url(home_page.url)
-            result["home_navigation_controls"] = await home_page.locator(
-                "a,button,[role='button']"
-            ).evaluate_all(
-                """els => els.slice(0, 150).map(el => ({
-                    tag: el.tagName.toLowerCase(),
-                    text: (el.innerText || el.getAttribute('aria-label') || '').replace(/\\\\s+/g, ' ').trim().slice(0, 250),
-                    href: el.href || null,
-                    role: el.getAttribute('role')
-                }))"""
-            )
+            await home_page.wait_for_timeout(2500)
+            snapshots.append({
+                "step": "siaps_home_page_passive",
+                "page": await inspect_page(home_page),
+            })
             await home_page.close()
 
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
