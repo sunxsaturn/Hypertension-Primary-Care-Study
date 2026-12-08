@@ -163,6 +163,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                     else:
                         await cofinancing_link.first.click()
                         cofinancing_page = page
+
                     await cofinancing_page.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
                     await cofinancing_page.wait_for_timeout(6500)
                     cofinancing_snapshot = await inspect_page(cofinancing_page)
@@ -171,48 +172,48 @@ async def run(output: Path, timeout_ms: int) -> int:
                         "step": "click_public_cofinancing_link",
                         "page": cofinancing_snapshot,
                     })
-            # Inspect limited excerpts from the official public JavaScript
-            # bundle to understand the public C5 filter call. No data responses,
-            # credentials, request bodies, or session values are recorded.
-            result["public_bundle_method_excerpts"] = await cofinancing_page.evaluate("""async () => {
-              const assets = performance.getEntriesByType('resource')
-                .map(x => x.name)
-                .filter(url => url.startsWith('https://siaps.saude.gov.br/') &&
-                  url.includes('/main.') && url.endsWith('.js'))
-                .slice(0, 5);
-              const excerpts = [];
-              const patterns = [
-                'getAvaliacaoQuadrimestre',
-                'indicador-quadrimestre/filtro',
-                'baixarAvaliacaoQuadrimestre',
-                'filtros/competencias/ativas',
-                'painel-avaliacao-quadrimestre'
-              ];
-              for (const url of assets) {
-                try {
-                  const response = await fetch(url);
-                  if (!response.ok) continue;
-                  const source = await response.text();
-                  for (const pattern of patterns) {
-                    let index = source.indexOf(pattern);
-                    let count = 0;
-                    while (index >= 0 && count < 5 && excerpts.length < 50) {
-                      excerpts.push({
-                        pattern,
-                        asset: url.split('/').pop(),
-                        offset: index,
-                        excerpt: source.slice(Math.max(0, index - 1800), Math.min(source.length, index + 3200))
-                          .replace(/\\s+/g, ' ')
-                          .slice(0, 4800)
-                      });
-                      index = source.indexOf(pattern, index + pattern.length);
-                      count++;
-                    }
-                  }
-                } catch (_) { /* keep other assets */ }
-              }
-              return {asset_count: assets.length, excerpts};
-            }""")
+
+                    # Inspect the official public application bundle on the page
+                    # actually opened by the Cofinancing link, not the e-Gestor parent.
+                    result["public_bundle_method_excerpts"] = await cofinancing_page.evaluate("""async () => {
+                      const assets = performance.getEntriesByType('resource')
+                        .map(x => x.name)
+                        .filter(url => url.startsWith('https://siaps.saude.gov.br/') &&
+                          url.includes('/main.') && url.endsWith('.js'))
+                        .slice(0, 5);
+                      const excerpts = [];
+                      const patterns = [
+                        'getAvaliacaoQuadrimestre',
+                        'indicador-quadrimestre/filtro',
+                        'baixarAvaliacaoQuadrimestre',
+                        'filtros/competencias/ativas',
+                        'painel-avaliacao-quadrimestre'
+                      ];
+                      for (const url of assets) {
+                        try {
+                          const response = await fetch(url);
+                          if (!response.ok) continue;
+                          const source = await response.text();
+                          for (const pattern of patterns) {
+                            let index = source.indexOf(pattern);
+                            let count = 0;
+                            while (index >= 0 && count < 5 && excerpts.length < 50) {
+                              excerpts.push({
+                                pattern,
+                                asset: url.split('/').pop(),
+                                offset: index,
+                                excerpt: source.slice(Math.max(0, index - 1800), Math.min(source.length, index + 3200))
+                                  .replace(/\\s+/g, ' ')
+                                  .slice(0, 4800)
+                              });
+                              index = source.indexOf(pattern, index + pattern.length);
+                              count++;
+                            }
+                          }
+                        } catch (_) { /* keep other assets */ }
+                      }
+                      return {asset_count: assets.length, excerpts};
+                    }""")
 
                     if cofinancing_page is not page:
                         await cofinancing_page.close()
