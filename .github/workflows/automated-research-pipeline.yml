@@ -1,0 +1,84 @@
+name: Automated research pipeline
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "protocol/**"
+      - "docs/**"
+      - ".github/workflows/automated-research-pipeline.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: automated-research-pipeline
+  cancel-in-progress: false
+
+jobs:
+  source-discovery-and-collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the study
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-automation.txt
+
+      - name: Install automation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-automation.txt
+
+      - name: Install browser for public portal inspection
+        run: python -m playwright install --with-deps chromium
+
+      - name: Inspect public SIAPS portal and discover export route
+        id: probe
+        continue-on-error: true
+        run: |
+          mkdir -p artifacts
+          python scripts/probe_siaps_portal.py --output artifacts/siaps-portal-probe.json
+
+      - name: Attempt direct public aggregate export
+        id: collect
+        env:
+          SIAPS_C5_EXPORT_URL: ${{ vars.SIAPS_C5_EXPORT_URL }}
+        run: python scripts/collect_siaps_export.py
+
+      - name: Validate project and source files
+        run: python scripts/validate_project.py
+
+      - name: Upload public portal diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: siaps-portal-probe-${{ github.run_id }}
+          path: artifacts/siaps-portal-probe.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit new public aggregate source files
+        if: success()
+        run: |
+          if [ -n "$(git status --porcelain data/raw data/metadata)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/raw data/metadata
+            git commit -m "data: update public SIAPS C5 aggregate export"
+            git push
+          else
+            echo "No new source files to commit."
+          fi

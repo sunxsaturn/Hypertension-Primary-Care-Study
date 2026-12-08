@@ -1,45 +1,37 @@
 # Plano de automação
 
-GitHub é a única fonte de verdade: protocolo, metadados, dados agregados, scripts, análises, resultados e manuscritos serão versionados aqui.
+GitHub é a única fonte de verdade. O pipeline executa semanalmente e sob demanda.
 
-## Fase 0 — viabilidade
-- [x] Documentação do painel público SIAPS localizada.
-- [x] Exportação pública CSV/XLSX documentada.
-- [x] Definição e classificações C5 documentadas na nota metodológica.
-- [ ] Obter arquivo C5 real para teste de esquema.
-- [ ] Confirmar cobertura de municípios, quadrimestres e tipos.
-- [ ] Confirmar método automatizado de exportação/API pública estável.
-- [ ] Confirmar política de reprocessamento e histórico de versões.
+## Automação implementada
 
-## Fase 1 — protocolo
-- [ ] Versionar a Nota Metodológica C5 vigente.
-- [ ] Fixar período exato.
-- [ ] Fixar tabelas e variáveis IBGE.
-- [ ] Completar busca de originalidade, incluindo rankings e produtos públicos C5 existentes.
-- [ ] Fixar análise estatística.
-- [ ] Aprovação humana.
-- [ ] Congelar com tag Git antes da análise principal.
+- [x] Workflow agendado semanalmente e acionável manualmente.
+- [x] Inspeção automatizada do portal público SIAPS com Playwright.
+- [x] Captura de metadados de rede, controles e estrutura da página; valores de query e corpos de requisição são redigidos.
+- [x] Coletor para exportação agregada diretamente endereçável, restrito a HTTPS e hosts oficiais SIAPS.
+- [x] Validação de formato CSV/XLSX, limite de tamanho, hash SHA-256 e manifesto de proveniência.
+- [x] Commit automático de novos arquivos públicos agregados ao GitHub.
+- [x] Artefato de diagnóstico do portal, armazenado no GitHub Actions.
+- [x] Validação do repositório e proteção contra colunas de identificação individual.
 
-## Fase 2 — ingestão
-- [ ] Aquisição pública automatizada, se método estável e permitido.
-- [ ] Preservar arquivos brutos.
-- [ ] Registrar URL, filtros, data/hora, tamanho e SHA-256.
-- [ ] Normalizar para o esquema agregado documentado.
-- [ ] Validar chaves, categorias, contagens e cobertura.
+## Limitação técnica ainda aberta
 
-## Fase 3 — análise
-- [ ] Estatística descritiva e IC.
-- [ ] Modelo binomial para contagens agregadas.
-- [ ] Diagnósticos e sensibilidades.
-- [ ] Mapas e figuras reproduzíveis.
-- [ ] Tabelas geradas por código.
+O manual oficial confirma que o painel permite gerar e baixar CSV/XLSX. Ainda não foi comprovado um endpoint público estável para exportação sem interação. Por isso:
+- O workflow inspeciona automaticamente o portal semanalmente.
+- O download direto só é habilitado após definir a variável não secreta de repositório `SIAPS_C5_EXPORT_URL` com uma URL pública, permanente e validada.
+- Não será usado login, cookie, token, lista nominal ou rota de acesso restrito.
+- A ausência da variável não cria dados fictícios; o pipeline registra que a coleta foi pulada.
 
-## Fase 4 — manuscrito
-- [ ] Redação PT-BR baseada nos resultados versionados.
-- [ ] Tradução/adaptação EN.
-- [ ] Checklist STROBE.
-- [ ] Verificação cruzada de referências, números, tabelas e figuras.
-- [ ] Declarações de autoria, IA, financiamento e conflitos.
-- [ ] Adequação à revista.
+A automação de browser ainda precisa ser validada pela saída real do probe e adaptada ao DOM/API público efetivamente encontrado.
 
-A automação não remove a responsabilidade científica do autor. O pipeline não publicará conclusões sem aprovação humana.
+## Próximos módulos após confirmação do esquema
+1. Adaptador de ingestão para CSV/XLSX e validação das quatro categorias C5.
+2. Vinculação automatizada ao IBGE.
+3. Análise estatística e diagnósticos.
+4. Geração de tabelas, figuras e relatórios.
+5. Manuscrito PT-BR/EN gerado a partir de resultados versionados.
+6. Auditoria automática de citações, números e consistência.
+7. Geração do pacote de submissão.
+
+## Portão de autoria
+
+A execução técnica será automatizada. O único portão humano será a validação e aprovação científica final do autor; nenhuma IA ou workflow poderá aprovar conclusões em seu nome.
