@@ -42,13 +42,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-automation.txt
 
-      - name: Collect municipal Gini from public IBGE SIDRA API
-        id: ibge_gini
+      - name: Collect municipal median and mean income from public IBGE SIDRA API
+        id: ibge_income
         continue-on-error: true
         run: |
           mkdir -p artifacts
           set -o pipefail
-          python scripts/collect_ibge_gini.py 2>&1 | tee artifacts/ibge-gini-collection.log
+          python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
       - name: Install browser for public portal inspection
         run: python -m playwright install --with-deps chromium
@@ -78,7 +78,7 @@ jobs:
           name: public-source-diagnostics-${{ github.run_id }}
           path: |
             artifacts/siaps-portal-probe.json
-            artifacts/ibge-gini-collection.log
+            artifacts/ibge-income-collection.log
           if-no-files-found: warn
           retention-days: 30
 

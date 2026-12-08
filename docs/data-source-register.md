@@ -6,7 +6,7 @@ Atualizado em 2026-12-08. Distingue disponibilidade documentada de dados ainda n
 |---|---|---|---|---|
 | SIAPS — painel público Cofinanciamento APS | Distribuição municipal de classificações C5 | Manual descreve consulta por quadrimestre, UF, município, conceito por indicador e exportação CSV/XLSX; contagens por classificação e tipo de equipe; considera equipes válidas | Exportação pública documentada | Obter arquivo real; validar cobertura e esquema; testar automatização |
 | Nota Metodológica C5 | Definição do indicador | Página do Ministério da Saúde atualizada em 02/10/2026; define práticas, pontuação e classificações | Fonte oficial identificada | Arquivar PDF vigente e conferir o texto exato de cada regra |
-| IBGE — Censo 2022 | Variáveis municipais | Página oficial lista variáveis geográficas e de população/domicílios | Fonte identificada | Selecionar tabela/código exato e registrar filtros |
+| IBGE/SIDRA — tabela 10295 | Exposição socioeconômica municipal: rendimento domiciliar per capita mediano (13534) e médio (13431) | Metadados públicos indicam município N6 (5.570 localidades), 2022 e categorias totais de sexo, cor/raça e grupo de idade | Fonte candidata identificada; coleta automatizada pendente | Testar API SIDRA, confirmar cobertura e categorias; registrar JSON e hashes |
 | IBGE — estimativas municipais | População anual | Fonte oficial a selecionar | Pendente | Confirmar tabela, versão e cobertura |
 | CNS — Resolução 674/2022 | Enquadramento ético | Art. 26, II e V | Texto oficial localizado | Manter procedimentos dentro das hipóteses |
 | CONEP — Ofício Circular 12/2023 | Interpretação do art. 26 | Orienta a aplicação do artigo para procedimentos integralmente enquadrados | Documento oficial localizado | Citar a orientação oficial |
@@ -38,3 +38,10 @@ Atualizado em 2026-12-08. Distingue disponibilidade documentada de dados ainda n
 - Apresenta contagens por classificação, quadrimestre e tipo de equipe.
 - A versão 1.8 (28/05/2026) implementou a visualização pública dos dados. A inclusão de numerador e denominador no arquivo do Componente Qualidade do módulo Transferência de Arquivos não deve ser confundida com o esquema do relatório público.
 - Exportação manual está documentada; API pública estável para aquisição automatizada ainda não foi comprovada.
+
+
+## Correção do indicador de renda
+
+A tabela SIDRA 10301 (Gini, variável 13418) não apresenta nível municipal; seus níveis são Brasil, Grande Região e UF. Não será usada como variável municipal.
+
+A exposição candidata passou a ser o rendimento domiciliar per capita mediano municipal (SIDRA 10295, variável 13534), com a variável de rendimento médio (13431) como complementar. São valores nominais de 2022 e estimativas do questionário da amostra; não representam desigualdade de renda. A API precisa ser testada antes de aceitar os arquivos.

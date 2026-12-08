@@ -1,30 +1,31 @@
 # Fonte socioeconômica municipal — IBGE/SIDRA
 
-## Fonte candidata
+## Fonte selecionada
 
-SIDRA, tabela 10301 — Índice de Gini da distribuição do rendimento domiciliar per capita mensal dos moradores em domicílios particulares permanentes ocupados, excluindo pensionistas, empregados domésticos e seus parentes.
+**SIDRA tabela 10295 — rendimento domiciliar mensal per capita, médio e mediano**, Censo Demográfico 2022.
 
-- Pesquisa: Censo Demográfico 2022.
+- Variável 13534: valor do rendimento nominal mediano mensal domiciliar per capita.
+- Variável 13431: valor do rendimento nominal médio mensal domiciliar per capita.
 - Período: 2022.
-- Geografia pretendida: Município (N6).
-- Página da tabela: https://sidra.ibge.gov.br/tabela/10301
-- Página geral do Censo 2022 / Trabalho e Rendimento: https://www.ibge.gov.br/estatisticas/Sociais/populacao/22827-censo-demografico-2022.html?edicao=44663
+- Geografia: município (N6; 5.570 localidades, conforme metadados da tabela).
+- Categorias selecionadas: Total para sexo (classificação 2, código 6794), cor ou raça (classificação 86, código 95251) e grupo de idade (classificação 58, código 95253).
+- Unidade: reais nominais de julho de 2022.
+- Página SIDRA: https://sidra.ibge.gov.br/tabela/10295
+- Endpoint API planejado: `https://apisidra.ibge.gov.br/values/t/10295/n6/all/v/13431,13534/p/2022/c2/6794/c86/95251/c58/95253`
 
-## Limitação importante
+## Interpretação e limites
 
-O IBGE descreve a divulgação de Trabalho e Rendimento do Censo 2022 como resultados preliminares da amostra, com desagregação municipal. A metodologia de expansão da amostra e o controle de confidencialidade precisam ser considerados. O Gini municipal será tratado como medida contextual de 2022, e sua cobertura/missingness será documentada.
+A variável mediana será a exposição principal por ser menos sensível a valores extremos que a média. A média será complementar/sensibilidade. Ambas medem **nível de rendimento**, não desigualdade de renda.
+
+A tabela usa dados do questionário da amostra do Censo 2022. O erro amostral municipal e valores ausentes serão documentados. Os valores são nominais, sem atualização monetária; não serão comparados com séries de outro ano sem deflação.
 
 ## Coleta automatizada
 
-O script scripts/collect_ibge_gini.py usa a API pública oficial SIDRA Direct para consultar todos os municípios (N6), tabela 10301, período 2022, todas as variáveis. O ID da variável cujo rótulo contém “Gini” é identificado pelo cabeçalho oficial da resposta para evitar pressupor colunas ou IDs.
-1. obter a resposta pública da tabela 10301 para localidades N6, período 2022 e variável 13418;
-2. verificar o ID 13418 e o rótulo Gini pelo cabeçalho retornado pela SIDRA;
-3. guardar a resposta JSON bruta;
-4. produzir CSV municipal normalizado;
-5. gravar manifesto com URL, data de extração, ID da variável, cobertura e SHA-256.
+O script `scripts/collect_ibge_income.py`:
+1. consulta a API pública SIDRA para as variáveis 13431 e 13534;
+2. filtra explicitamente as categorias totais de sexo, cor/raça e grupo de idade;
+3. valida código IBGE municipal, período, classificações, rótulos das variáveis e valores não negativos;
+4. preserva o JSON bruto e gera CSV municipal;
+5. gera manifesto com URL, data, total de municípios, ausências e SHA-256.
 
-O script falha se a tabela retornar múltiplas variáveis Gini, classificações inesperadas, códigos municipais inválidos ou valores fora do intervalo [0,1]. Não substitui ausências por zero.
-
-## Compatibilidade
-
-A ligação com SIAPS ocorrerá exclusivamente pelo código municipal IBGE de sete dígitos. Não haverá junção por nome de município.
+A coleta só será considerada validada quando o GitHub Actions concluir sem erro e o manifesto confirmar cobertura e ausências observadas.

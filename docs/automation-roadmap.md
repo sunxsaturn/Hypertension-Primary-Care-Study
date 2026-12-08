@@ -39,3 +39,7 @@ A execução técnica será automatizada. O único portão humano será a valida
 
 ## Discovery log
 Ver `docs/automation-discovery-log.md` para a navegação pública já inspecionada, rotas que foram rejeitadas por pertencerem à Vigilância de Práticas Assistenciais e os próximos passos para localizar o relatório público C5.
+
+
+## Alteração de fonte socioeconômica — 2026-12-08
+A tabela SIDRA 10301 não disponibiliza Gini municipal. O pipeline passa a coletar rendimento domiciliar per capita mediano (13534) e médio (13431), tabela 10295, com recorte total municipal. Essa variável não mede desigualdade; protocolo e interpretação foram ajustados.

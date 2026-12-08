@@ -21,12 +21,12 @@ Esses produtos são fontes de contexto e sinais de pesquisa prévia, não serão
 
 ## Pergunta reformulada
 
-Entre municípios brasileiros, a desigualdade de renda municipal está associada à proporção de equipes classificadas como Ótimo no C5, e essa associação se modifica ao longo dos quadrimestres disponíveis entre 2025 e 2026?
+Entre municípios brasileiros, a nível de rendimento domiciliar per capita municipal está associada à proporção de equipes classificadas como Ótimo no C5, e essa associação se modifica ao longo dos quadrimestres disponíveis entre 2025 e 2026?
 
 A contribuição potencial será:
 1. análise longitudinal municipal;
-2. exposição socioeconômica municipal predefinida (Índice de Gini do rendimento domiciliar per capita do Censo 2022);
-3. interação entre desigualdade de renda e quadrimestre;
+2. exposição socioeconômica municipal predefinida (rendimento domiciliar per capita mediano do Censo 2022);
+3. interação entre rendimento domiciliar per capita e quadrimestre;
 4. estratificação por tipo de equipe, se a exportação pública fornecer essa dimensão, dada a regra específica da eAP tipo 76.
 
 ## Condições para prosseguir
@@ -37,8 +37,15 @@ Se a extração C5 pública não permitir painel municipal, o estudo não seguir
 
 ## Limitações previstas
 
-- O Gini municipal do Censo 2022 vem de resultados preliminares da amostra e poderá ter limitações de precisão e cobertura.
+- O rendimento domiciliar per capita mediano municipal do Censo 2022 vem de resultados preliminares da amostra e poderá ter limitações de precisão e cobertura.
 - O período de cinco quadrimestres é curto para inferência temporal de longo prazo.
 - O C5 mede práticas registradas para pessoas hipertensas vinculadas a equipes; não mede diretamente pressão arterial controlada, adesão ou desfecho clínico.
 - A análise ecológica não permite inferir associações individuais.
 - Produtos de ranking podem ter usado regras de processamento diferentes; não serão tratados como validação independente do SIAPS.
+
+
+## Correção de granularidade da exposição socioeconômica — 2026-12-08
+
+A tabela SIDRA 10301 do Censo 2022, variável 13418, não oferece nível municipal: seus níveis territoriais publicados são Brasil, Grande Região e UF. Ela não pode sustentar uma exposição municipal de Gini.
+
+O estudo não usará Gini municipal do Censo 2022. A exposição foi alterada para rendimento domiciliar per capita mediano municipal, tabela SIDRA 10295, variável 13534, com rendimento médio (13431) como medida complementar. Essa variável tem abrangência municipal N6 (5.570 localidades) e mede nível de rendimento, não desigualdade. A troca da exposição exige revisão do enquadramento bibliográfico e do protocolo antes de qualquer análise.
