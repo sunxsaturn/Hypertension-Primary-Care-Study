@@ -19,6 +19,11 @@ REQUIRED_FILES = [
     "manuscript/pt-BR/README.md",
     "manuscript/en/README.md",
     "supplementary/README.md",
+    "docs/c5-indicator-definition.md",
+    "scripts/probe_siaps_portal.py",
+    "scripts/collect_siaps_export.py",
+    "requirements-automation.txt",
+    ".github/workflows/automated-research-pipeline.yml",
 ]
 DATA_FILE = ROOT / "data/processed/c5_municipio_quadrimestre.csv"
 REQUIRED_COLUMNS = {
@@ -79,6 +84,11 @@ def validate_data(path: Path) -> list[str]:
 
 def main() -> int:
     errors = validate_layout() + validate_data(DATA_FILE)
+    for script in (ROOT / "scripts").glob("*.py"):
+        try:
+            compile(script.read_text(encoding="utf-8"), str(script), "exec")
+        except SyntaxError as exc:
+            errors.append(f"Python syntax error in {script.relative_to(ROOT)}: {exc}")
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

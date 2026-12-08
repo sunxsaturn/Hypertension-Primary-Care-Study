@@ -70,7 +70,7 @@ def main() -> int:
     data = b"".join(chunks)
 
     # Identify files by signature/content, not by server-provided filename.
-    if data.startswith(b"PK\\x03\\x04"):
+    if data.startswith(b"PK\x03\x04"):
         extension = ".xlsx"
     else:
         sample = data[:4096].decode("utf-8-sig", errors="replace")
