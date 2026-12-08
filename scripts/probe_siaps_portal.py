@@ -123,39 +123,39 @@ async def run(output: Path, timeout_ms: int) -> int:
             result["page"] = landing
             snapshots.append({"step": "landing", "page": landing})
 
-            # Expand the publicly visible SIAPS section to discover the route.
+            # Confirm that the public SIAPS catalogue exposes its dashboard route.
+            # Navigate directly: do not click text matches that may resolve to the
+            # separate individual-practices module.
             siaps_button = page.get_by_role("button", name=re.compile(r"^Siaps$", re.I))
             if await siaps_button.count():
                 await siaps_button.first.click()
-                await page.wait_for_timeout(1800)
-                expanded = await inspect_page(page)
-                snapshots.append({"step": "open_siaps_section", "page": expanded})
-
-                # Follow a visible public co-financing link if exposed.
-                target = page.get_by_text(re.compile(r"Cofinanciamento da APS", re.I))
-                for index in range(min(await target.count(), 10)):
-                    item = target.nth(index)
-                    try:
-                        if await item.is_visible():
-                            await item.click(timeout=5000)
-                            await page.wait_for_timeout(2500)
-                            snapshots.append({
-                                "step": "open_public_cofinancing",
-                                "page": await inspect_page(page),
-                            })
-                            break
-                    except Exception:
-                        continue
-
-            # The public menu exposes this exact SIAPS dashboard route.
-            public_link = page.locator('a[href="https://siaps.saude.gov.br/publico"]')
-            if await public_link.count():
-                await page.goto("https://siaps.saude.gov.br/publico", wait_until="domcontentloaded", timeout=timeout_ms)
-                await page.wait_for_timeout(7000)
+                await page.wait_for_timeout(1200)
                 snapshots.append({
-                    "step": "open_siaps_public_dashboard",
+                    "step": "open_siaps_section",
                     "page": await inspect_page(page),
                 })
+
+            await page.goto(
+                "https://siaps.saude.gov.br/publico",
+                wait_until="domcontentloaded",
+                timeout=timeout_ms,
+            )
+            await page.wait_for_timeout(6500)
+            dashboard_page = await inspect_page(page)
+            result["siaps_public_dashboard_url"] = safe_url(page.url)
+            snapshots.append({
+                "step": "direct_open_public_dashboard",
+                "page": dashboard_page,
+            })
+
+            # Record visible public navigation links and labels, but do not enter
+            # the individual-practices reporting paths.
+            result["dashboard_public_links"] = await page.locator("a").evaluate_all(
+                """els => els.slice(0, 150).map(a => ({
+                    text: (a.innerText || a.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 250),
+                    href: a.href
+                }))"""
+            )
 
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
             try:
