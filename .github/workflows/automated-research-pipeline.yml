@@ -42,6 +42,14 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-automation.txt
 
+      - name: Collect municipal Gini from public IBGE SIDRA API
+        id: ibge_gini
+        continue-on-error: true
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python scripts/collect_ibge_gini.py 2>&1 | tee artifacts/ibge-gini-collection.log
+
       - name: Install browser for public portal inspection
         run: python -m playwright install --with-deps chromium
 
@@ -66,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: siaps-portal-probe-${{ github.run_id }}
-          path: artifacts/siaps-portal-probe.json
+          path: |\n            artifacts/siaps-portal-probe.json\n            artifacts/ibge-gini-collection.log
           if-no-files-found: warn
           retention-days: 30
 
@@ -76,7 +84,7 @@ jobs:
           if [ -n "$(git status --porcelain data/raw data/metadata)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/raw data/metadata
+            git add data/raw data/processed data/metadata
             git commit -m "data: update public SIAPS C5 aggregate export"
             git push
           else
