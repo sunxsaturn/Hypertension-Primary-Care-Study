@@ -189,12 +189,19 @@ async def run(output: Path, timeout_ms: int) -> int:
               return {asset_count: assets.length, hints};
             }""")
 
-            # Also inspect the public SIAPS landing page itself; no login is attempted.
-            await page.goto("https://siaps.saude.gov.br/", wait_until="domcontentloaded", timeout=timeout_ms)
-            await page.wait_for_timeout(3500)
+            # Open the public co-financing dashboard route discovered in the
+            # portal's own public JavaScript bundle. Do not enter restricted access.
+            await page.goto(
+                "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre",
+                wait_until="domcontentloaded",
+                timeout=timeout_ms,
+            )
+            await page.wait_for_timeout(7000)
+            c5_page = await inspect_page(page)
+            result["cofinancing_public_dashboard_url"] = safe_url(page.url)
             snapshots.append({
-                "step": "siaps_root_landing",
-                "page": await inspect_page(page),
+                "step": "open_public_cofinancing_dashboard",
+                "page": c5_page,
             })
 
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
