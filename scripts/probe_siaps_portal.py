@@ -204,6 +204,64 @@ async def run(output: Path, timeout_ms: int) -> int:
                 "page": c5_page,
             })
 
+            # Explore the public SIAPS home page through its visible public tiles.
+            # This is the supported browser path; it avoids guessed Angular routes.
+            home_page = await context.new_page()
+            home_page.set_default_timeout(timeout_ms)
+            home_page.on("request", on_request)
+            home_page.on("response", on_response)
+            await home_page.goto("https://siaps.saude.gov.br/", wait_until="domcontentloaded", timeout=timeout_ms)
+            await home_page.wait_for_timeout(3500)
+            root_snapshot = await inspect_page(home_page)
+            snapshots.append({"step": "siaps_home_page", "page": root_snapshot})
+
+            public_reports = home_page.get_by_text(
+                re.compile(r"Relatórios Públicos da Atenção Primária à Saúde", re.I)
+            )
+            for index in range(min(await public_reports.count(), 8)):
+                item = public_reports.nth(index)
+                try:
+                    if await item.is_visible():
+                        await item.click(timeout=5000)
+                        await home_page.wait_for_timeout(2500)
+                        snapshots.append({
+                            "step": "click_public_reports_tile",
+                            "page": await inspect_page(home_page),
+                        })
+                        break
+                except Exception:
+                    continue
+
+            cofinancing_tile = home_page.get_by_text(
+                re.compile(r"Cofinanciamento da APS\\s*[-–]\\s*Avaliação", re.I)
+            )
+            for index in range(min(await cofinancing_tile.count(), 8)):
+                item = cofinancing_tile.nth(index)
+                try:
+                    if await item.is_visible():
+                        await item.click(timeout=5000)
+                        await home_page.wait_for_timeout(3500)
+                        snapshots.append({
+                            "step": "click_cofinancing_tile",
+                            "page": await inspect_page(home_page),
+                        })
+                        break
+                except Exception:
+                    continue
+
+            result["home_navigation_final_url"] = safe_url(home_page.url)
+            result["home_navigation_controls"] = await home_page.locator(
+                "a,button,[role='button']"
+            ).evaluate_all(
+                """els => els.slice(0, 150).map(el => ({
+                    tag: el.tagName.toLowerCase(),
+                    text: (el.innerText || el.getAttribute('aria-label') || '').replace(/\\\\s+/g, ' ').trim().slice(0, 250),
+                    href: el.href || null,
+                    role: el.getAttribute('role')
+                }))"""
+            )
+            await home_page.close()
+
             # Re-query the portal's public navigation catalogue; retain labels/routes only.
             try:
                 result["public_menu_catalogue"] = await page.evaluate("""async () => {
