@@ -17,8 +17,8 @@ O IBGE descreve a divulgação de Trabalho e Rendimento do Censo 2022 como resul
 ## Coleta automatizada
 
 O script scripts/collect_ibge_gini.py usa a API pública oficial SIDRA Direct para consultar todos os municípios (N6), tabela 10301, período 2022, todas as variáveis. O ID da variável cujo rótulo contém “Gini” é identificado pelo cabeçalho oficial da resposta para evitar pressupor colunas ou IDs.
-1. obter a resposta pública da tabela 10301 para localidades N6, período 2022;
-2. identificar a variável Gini pelo cabeçalho retornado pela SIDRA;
+1. obter a resposta pública da tabela 10301 para localidades N6, período 2022 e variável 13418;
+2. verificar o ID 13418 e o rótulo Gini pelo cabeçalho retornado pela SIDRA;
 3. guardar a resposta JSON bruta;
 4. produzir CSV municipal normalizado;
 5. gravar manifesto com URL, data de extração, ID da variável, cobertura e SHA-256.

@@ -20,7 +20,7 @@ from typing import Any
 
 TABLE_ID = "10301"
 PERIOD = "2022"
-VARIABLE = "all"
+VARIABLE = "13418"
 BASE_URL = "https://apisidra.ibge.gov.br/values"
 SOURCE_URL = f"{BASE_URL}/t/{TABLE_ID}/n6/all/v/{VARIABLE}/p/{PERIOD}"
 RAW_DIR = Path("data/raw")
@@ -87,6 +87,8 @@ def parse_gini_rows(payload: list[dict[str, str]]) -> tuple[dict[str, str], list
             f"{TABLE_ID}; found variable IDs: {sorted(gini_codes)}"
         )
     gini_id = next(iter(gini_codes))
+    if gini_id != VARIABLE:
+        raise ValueError(f"SIDRA returned Gini variable {gini_id}, expected {VARIABLE}.")
     gini_label = next(
         str(row.get(variable_name_key, "")).strip()
         for row in payload[1:]
