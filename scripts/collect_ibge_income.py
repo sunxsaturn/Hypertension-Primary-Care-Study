@@ -159,11 +159,6 @@ def parse_income_rows(payload: Any) -> tuple[dict[str, str], list[dict[str, str]
         raise ValueError(
             f"SIDRA did not return both requested income variables; found {sorted(variable_labels)}."
         )
-    if len(observations) < 5000:
-        raise ValueError(
-            f"Only {len(observations)} municipal records returned; expected nationwide N6 coverage."
-        )
-
     rows = sorted(observations.values(), key=lambda x: x["municipality_ibge_code"])
     return variable_labels, rows
 
@@ -176,6 +171,10 @@ def main() -> int:
 
     payload, raw_bytes, raw_hash = request_sidra()
     variable_labels, rows = parse_income_rows(payload)
+    if len(rows) < 5000:
+        raise ValueError(
+            f"Only {len(rows)} municipal records returned; expected nationwide N6 coverage."
+        )
 
     raw_path = RAW_DIR / f"ibge_sidra_{TABLE_ID}_income_{PERIOD}_{raw_hash[:12]}.json"
     raw_path.write_bytes(raw_bytes)
