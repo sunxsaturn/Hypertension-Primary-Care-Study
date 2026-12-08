@@ -171,46 +171,10 @@ async def run(output: Path, timeout_ms: int) -> int:
                         "step": "click_public_cofinancing_link",
                         "page": cofinancing_snapshot,
                     })
-                    if cofinancing_page is not page:
-                        await cofinancing_page.close()
-                except Exception as exc:
-                    result["cofinancing_click_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
-
-            result["dashboard_public_links"] = await page.locator("a").evaluate_all(
-                """els => els.slice(0, 200).map(a => ({
-                    text: (a.innerText || a.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 250),
-                    href: a.href
-                }))"""
-            )
-
-            # Inspect same-origin public JavaScript bundles for route and API
-            # names; extract only small text snippets, never runtime data.
-            result["public_bundle_route_hints"] = await page.evaluate("""async () => {
-              const assets = performance.getEntriesByType('resource')
-                .map(x => x.name)
-                .filter(url => url.startsWith(location.origin + '/') && /\\.js(?:\\?|$)/i.test(url))
-                .slice(0, 30);
-              const hints = [];
-              for (const url of assets) {
-                try {
-                  const response = await fetch(url);
-                  if (!response.ok) continue;
-                  const source = await response.text();
-                  const regex = /[^\\\"'\\x60]{0,100}(?:cofinanciamento|publico\\/[^\\\"'\\x60 ]{1,100}|avaliacao)[^\\\"'\\x60]{0,100}/ig;
-                  let match;
-                  while ((match = regex.exec(source)) !== null && hints.length < 150) {
-                    const snippet = match[0].replace(/\\s+/g, ' ').trim().slice(0, 240);
-                    if (snippet && !hints.includes(snippet)) hints.push(snippet);
-                  }
-                } catch (_) { /* unavailable asset: retain the rest of the probe */ }
-              }
-              return {asset_count: assets.length, hints};
-            }""")
-
             # Inspect limited excerpts from the official public JavaScript
             # bundle to understand the public C5 filter call. No data responses,
             # credentials, request bodies, or session values are recorded.
-            result["public_bundle_method_excerpts"] = await page.evaluate("""async () => {
+            result["public_bundle_method_excerpts"] = await cofinancing_page.evaluate("""async () => {
               const assets = performance.getEntriesByType('resource')
                 .map(x => x.name)
                 .filter(url => url.startsWith('https://siaps.saude.gov.br/') &&
@@ -248,6 +212,42 @@ async def run(output: Path, timeout_ms: int) -> int:
                 } catch (_) { /* keep other assets */ }
               }
               return {asset_count: assets.length, excerpts};
+            }""")
+
+                    if cofinancing_page is not page:
+                        await cofinancing_page.close()
+                except Exception as exc:
+                    result["cofinancing_click_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+
+            result["dashboard_public_links"] = await page.locator("a").evaluate_all(
+                """els => els.slice(0, 200).map(a => ({
+                    text: (a.innerText || a.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 250),
+                    href: a.href
+                }))"""
+            )
+
+            # Inspect same-origin public JavaScript bundles for route and API
+            # names; extract only small text snippets, never runtime data.
+            result["public_bundle_route_hints"] = await page.evaluate("""async () => {
+              const assets = performance.getEntriesByType('resource')
+                .map(x => x.name)
+                .filter(url => url.startsWith(location.origin + '/') && /\\.js(?:\\?|$)/i.test(url))
+                .slice(0, 30);
+              const hints = [];
+              for (const url of assets) {
+                try {
+                  const response = await fetch(url);
+                  if (!response.ok) continue;
+                  const source = await response.text();
+                  const regex = /[^\\\"'\\x60]{0,100}(?:cofinanciamento|publico\\/[^\\\"'\\x60 ]{1,100}|avaliacao)[^\\\"'\\x60]{0,100}/ig;
+                  let match;
+                  while ((match = regex.exec(source)) !== null && hints.length < 150) {
+                    const snippet = match[0].replace(/\\s+/g, ' ').trim().slice(0, 240);
+                    if (snippet && !hints.includes(snippet)) hints.push(snippet);
+                  }
+                } catch (_) { /* unavailable asset: retain the rest of the probe */ }
+              }
+              return {asset_count: assets.length, hints};
             }""")
 
             # Take a passive snapshot of the SIAPS public home page only.
