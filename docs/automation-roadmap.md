@@ -35,3 +35,7 @@ A automação de browser ainda precisa ser validada pela saída real do probe e 
 ## Portão de autoria
 
 A execução técnica será automatizada. O único portão humano será a validação e aprovação científica final do autor; nenhuma IA ou workflow poderá aprovar conclusões em seu nome.
+
+
+## Discovery log
+Ver `docs/automation-discovery-log.md` para a navegação pública já inspecionada, rotas que foram rejeitadas por pertencerem à Vigilância de Práticas Assistenciais e os próximos passos para localizar o relatório público C5.
