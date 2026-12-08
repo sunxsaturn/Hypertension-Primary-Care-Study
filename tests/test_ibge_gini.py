@@ -15,31 +15,34 @@ class GiniParserTests(unittest.TestCase):
     def setUp(self) -> None:
         self.payload = [
             {
-                "NC": "Nível Territorial (Código)",
-                "NN": "Nível Territorial",
-                "D1C": "Município (Código)",
-                "D1N": "Município",
-                "D2C": "Variável (Código)",
-                "D2N": "Variável",
-                "D3C": "Ano (Código)",
-                "D3N": "Ano",
-                "V": "Valor",
-            },
-            {
-                "NC": "6", "NN": "Município",
-                "D1C": "3550308", "D1N": "São Paulo",
-                "D2C": "13418", "D2N": "Índice de Gini da distribuição do rendimento",
-                "D3C": "2022", "D3N": "2022", "V": "0.52",
-            },
-            {
-                "NC": "6", "NN": "Município",
-                "D1C": "3304557", "D1N": "Rio de Janeiro",
-                "D2C": "13418", "D2N": "Índice de Gini da distribuição do rendimento",
-                "D3C": "2022", "D3N": "2022", "V": "...",
-            },
+                "id": "13418",
+                "variavel": "Índice de Gini da distribuição do rendimento",
+                "unidade": "Índice",
+                "resultados": [{
+                    "classificacoes": [],
+                    "series": [
+                        {
+                            "localidade": {
+                                "id": "3550308",
+                                "nome": "São Paulo",
+                                "nivel": {"id": "N6", "nome": "Município"},
+                            },
+                            "serie": {"2022": "0.52"},
+                        },
+                        {
+                            "localidade": {
+                                "id": "3304557",
+                                "nome": "Rio de Janeiro",
+                                "nivel": {"id": "N6", "nome": "Município"},
+                            },
+                            "serie": {"2022": "..."},
+                        },
+                    ],
+                }],
+            }
         ]
 
-    def test_parse_gini_by_sidra_header(self) -> None:
+    def test_parse_municipal_gini(self) -> None:
         metadata, rows = module.parse_gini_rows(self.payload)
         self.assertEqual(metadata["variable_id"], "13418")
         self.assertEqual(len(rows), 2)
@@ -47,23 +50,33 @@ class GiniParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["gini_household_income_pc_2022"], "")
         self.assertEqual(rows[1]["gini_household_income_pc_2022"], "0.52000000")
 
-    def test_reject_duplicate_municipality_rows(self) -> None:
-        duplicate = self.payload + [dict(self.payload[-2])]
+    def test_duplicate_municipality_rows_are_rejected(self) -> None:
+        duplicate = [{
+            **self.payload[0],
+            "resultados": [{
+                "classificacoes": [],
+                "series": self.payload[0]["resultados"][0]["series"] + [
+                    dict(self.payload[0]["resultados"][0]["series"][0])
+                ],
+            }],
+        }]
         with self.assertRaisesRegex(ValueError, "Duplicate municipality"):
             module.parse_gini_rows(duplicate)
 
-    def test_reject_gini_outside_unit_interval(self) -> None:
-        invalid = [dict(row) for row in self.payload]
-        invalid[1]["V"] = "1.2"
+    def test_gini_outside_unit_interval_is_rejected(self) -> None:
+        invalid = [{
+            **self.payload[0],
+            "resultados": [{
+                "classificacoes": [],
+                "series": [dict(self.payload[0]["resultados"][0]["series"][0], serie={"2022": "1.2"})],
+            }],
+        }]
         with self.assertRaisesRegex(ValueError, "outside"):
             module.parse_gini_rows(invalid)
 
-    def test_reject_ambiguous_gini_variables(self) -> None:
-        invalid = [dict(row) for row in self.payload]
-        extra = dict(invalid[1])
-        extra["D2C"] = "99999"
-        invalid.append(extra)
-        with self.assertRaisesRegex(ValueError, "exactly one Gini"):
+    def test_unexpected_variable_label_is_rejected(self) -> None:
+        invalid = [dict(self.payload[0], variavel="População residente")]
+        with self.assertRaisesRegex(ValueError, "not labelled as Gini"):
             module.parse_gini_rows(invalid)
 
 
