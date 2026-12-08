@@ -17,7 +17,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import requests
 
 TABLE_ID = "10301"
 PERIOD = "2022"
@@ -32,6 +31,8 @@ MAX_BYTES = 50 * 1024 * 1024
 
 
 def request_sidra() -> tuple[list[dict[str, str]], str]:
+    import requests
+
     response = requests.get(
         SOURCE_URL,
         headers={"User-Agent": "Hypertension-Primary-Care-Study/0.2 (public aggregate research)"},
