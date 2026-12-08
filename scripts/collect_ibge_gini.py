@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Collect the 2022 municipal household-income Gini from the official IBGE API."""
+"""Collect the municipal household-income Gini from the public IBGE SIDRA API.
+
+The response is aggregate municipality-level Censo 2022 data. The script
+identifies the Gini variable from SIDRA's own header, validates geography and
+values, preserves the raw JSON, and writes a provenance manifest with hashes.
+"""
 
 from __future__ import annotations
 
@@ -16,113 +21,130 @@ import requests
 
 TABLE_ID = "10301"
 PERIOD = "2022"
-BASE_URL = "https://servicodados.ibge.gov.br/api/v3/agregados"
+VARIABLE = "all"
+BASE_URL = "https://apisidra.ibge.gov.br/values"
+SOURCE_URL = f"{BASE_URL}/t/{TABLE_ID}/n6/all/v/{VARIABLE}/p/{PERIOD}"
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 METADATA_DIR = Path("data/metadata")
 TIMEOUT = (20, 180)
+MAX_BYTES = 50 * 1024 * 1024
 
 
-def request_json(url: str) -> Any:
+def request_sidra() -> tuple[list[dict[str, str]], str]:
     response = requests.get(
-        url,
-        headers={"User-Agent": "Hypertension-Primary-Care-Study/0.2 (public aggregate data)"},
+        SOURCE_URL,
+        headers={"User-Agent": "Hypertension-Primary-Care-Study/0.2 (public aggregate research)"},
         timeout=TIMEOUT,
     )
     response.raise_for_status()
-    return response.json()
+    data = response.content
+    if len(data) > MAX_BYTES:
+        raise ValueError(f"SIDRA response exceeded {MAX_BYTES} bytes.")
+    payload = response.json()
+    if not isinstance(payload, list) or len(payload) < 2:
+        raise ValueError("SIDRA returned an empty response or header-only table.")
+    if not isinstance(payload[0], dict):
+        raise ValueError("SIDRA response header is not an object.")
+    return payload, hashlib.sha256(data).hexdigest()
 
 
-def discover_gini_variable() -> dict[str, Any]:
-    url = f"{BASE_URL}/{TABLE_ID}/periodos/{PERIOD}/variaveis?localidades=N6[all]"
-    payload = request_json(url)
-    if not isinstance(payload, list):
-        raise ValueError(f"Unexpected IBGE metadata structure: {type(payload).__name__}")
-
-    candidates = []
-    for item in payload:
-        label = str(item.get("variavel") or item.get("nome") or "")
-        if "gini" in label.casefold():
-            candidates.append(item)
-
-    if len(candidates) != 1:
-        labels = [
-            {"id": x.get("id"), "variavel": x.get("variavel"), "nome": x.get("nome")}
-            for x in candidates
-        ]
+def _header_key(header: dict[str, str], label_pattern: str) -> str:
+    matches = [
+        key for key, label in header.items()
+        if re.search(label_pattern, str(label), flags=re.IGNORECASE)
+    ]
+    if len(matches) != 1:
         raise ValueError(
-            f"Expected exactly one municipal Gini variable in table {TABLE_ID}; "
-            f"found {len(candidates)}: {labels}"
+            f"Expected one SIDRA header column matching {label_pattern!r}; "
+            f"found {matches}. Header={header}"
         )
-
-    candidate = candidates[0]
-    variable_id = candidate.get("id") or candidate.get("idVariavel")
-    if not variable_id:
-        raise ValueError(f"IBGE metadata does not expose variable ID: {candidate}")
-    return {
-        "id": str(variable_id),
-        "label": str(candidate.get("variavel") or candidate.get("nome") or "Gini"),
-        "unit": candidate.get("unidade"),
-        "metadata": candidate,
-        "metadata_url": url,
-    }
+    return matches[0]
 
 
-def extract_series(payload: Any, variable_id: str) -> list[dict[str, str]]:
-    if not isinstance(payload, list) or not payload:
-        raise ValueError("IBGE data endpoint returned an empty or unexpected payload.")
+def parse_gini_rows(payload: list[dict[str, str]]) -> tuple[dict[str, str], list[dict[str, str]]]:
+    """Parse a real SIDRA /values response using its descriptive header row."""
+    if len(payload) < 2:
+        raise ValueError("SIDRA response has no data rows.")
+    header = payload[0]
+    code_key = _header_key(header, r"Município\s*\(Código\)")
+    name_key = _header_key(header, r"Município$|Município\s*$")
+    variable_code_key = _header_key(header, r"Variável\s*\(Código\)")
+    variable_name_key = _header_key(header, r"Variável$")
+    value_key = _header_key(header, r"^Valor$")
+    level_key = _header_key(header, r"Nível Territorial\s*\(Código\)")
 
-    variable_block = next(
-        (x for x in payload if str(x.get("id")) == variable_id),
-        payload[0] if len(payload) == 1 else None,
+    gini_codes: set[str] = set()
+    for row in payload[1:]:
+        variable_name = str(row.get(variable_name_key, "")).strip()
+        if "gini" in variable_name.casefold():
+            gini_codes.add(str(row.get(variable_code_key, "")).strip())
+
+    if len(gini_codes) != 1 or not next(iter(gini_codes), ""):
+        raise ValueError(
+            "Expected exactly one Gini variable in SIDRA table "
+            f"{TABLE_ID}; found variable IDs: {sorted(gini_codes)}"
+        )
+    gini_id = next(iter(gini_codes))
+    gini_label = next(
+        str(row.get(variable_name_key, "")).strip()
+        for row in payload[1:]
+        if str(row.get(variable_code_key, "")).strip() == gini_id
     )
-    if not variable_block:
-        raise ValueError(f"Could not identify variable {variable_id} in IBGE response.")
 
     rows: list[dict[str, str]] = []
-    for result in variable_block.get("resultados", []):
-        if result.get("classificacoes"):
+    for line_number, row in enumerate(payload[1:], start=2):
+        if str(row.get(variable_code_key, "")).strip() != gini_id:
+            continue
+        if str(row.get(level_key, "")).strip() != "6":
             raise ValueError(
-                "Unexpected classifications in municipal Gini table; "
-                "inspect source metadata before changing this adapter."
+                f"SIDRA returned non-municipal territorial level on line {line_number}: "
+                f"{row.get(level_key)!r}"
             )
-        for series in result.get("series", []):
-            locality = series.get("localidade") or {}
-            level = locality.get("nivel") or {}
-            if str(level.get("id")) != "N6":
-                continue
-            code = str(locality.get("id") or "").strip()
-            name = str(locality.get("nome") or "").strip()
-            if not re.fullmatch(r"\d{7}", code):
-                raise ValueError(f"Invalid IBGE municipality code: {code!r}")
-            if not name:
-                raise ValueError(f"Missing municipality name for {code}")
 
-            value_map = series.get("serie") or {}
-            raw = str(value_map.get(PERIOD, "")).strip()
-            if raw in {"", "-", "...", "X"}:
-                value = ""
-            else:
-                try:
-                    numeric = float(raw.replace(",", "."))
-                except ValueError as exc:
-                    raise ValueError(f"Non-numeric Gini for {code}: {raw!r}") from exc
-                if not 0 <= numeric <= 1:
-                    raise ValueError(f"Gini outside [0,1] for {code}: {numeric}")
-                value = f"{numeric:.8f}"
+        municipality_code = str(row.get(code_key, "")).strip()
+        municipality_name = str(row.get(name_key, "")).strip()
+        if not re.fullmatch(r"\d{7}", municipality_code):
+            raise ValueError(f"Invalid IBGE municipality code on line {line_number}: {municipality_code!r}")
+        if not municipality_name:
+            raise ValueError(f"Missing municipality name for {municipality_code}")
 
-            rows.append({
-                "municipality_ibge_code": code,
-                "municipality_name": name,
-                "gini_household_income_pc_2022": value,
-            })
+        raw_value = str(row.get(value_key, "")).strip()
+        if raw_value in {"", "-", "...", "X", ".."}:
+            gini = ""
+        else:
+            try:
+                numeric = float(raw_value.replace(",", "."))
+            except ValueError as exc:
+                raise ValueError(
+                    f"Non-numeric Gini for municipality {municipality_code}: {raw_value!r}"
+                ) from exc
+            if not 0 <= numeric <= 1:
+                raise ValueError(
+                    f"Gini outside [0,1] for municipality {municipality_code}: {numeric}"
+                )
+            gini = f"{numeric:.8f}"
+
+        rows.append({
+            "municipality_ibge_code": municipality_code,
+            "municipality_name": municipality_name,
+            "gini_household_income_pc_2022": gini,
+        })
 
     if not rows:
-        raise ValueError("No municipal N6 rows found in the IBGE response.")
-    codes = [x["municipality_ibge_code"] for x in rows]
+        raise ValueError("No municipal Gini rows were parsed from the SIDRA response.")
+    codes = [row["municipality_ibge_code"] for row in rows]
     if len(codes) != len(set(codes)):
-        raise ValueError("Duplicate municipality codes in the IBGE response.")
-    return sorted(rows, key=lambda x: x["municipality_ibge_code"])
+        raise ValueError("Duplicate municipality codes in the SIDRA Gini response.")
+
+    metadata = {
+        "table_id": TABLE_ID,
+        "period": PERIOD,
+        "variable_id": gini_id,
+        "variable_label": gini_label,
+        "geographic_level": "N6 / Município",
+    }
+    return metadata, sorted(rows, key=lambda x: x["municipality_ibge_code"])
 
 
 def main() -> int:
@@ -131,46 +153,36 @@ def main() -> int:
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     METADATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    variable = discover_gini_variable()
-    data_url = (
-        f"{BASE_URL}/{TABLE_ID}/periodos/{PERIOD}/variaveis/{variable['id']}"
-        "?localidades=N6[all]"
-    )
-    payload = request_json(data_url)
+    payload, raw_hash = request_sidra()
+    metadata, rows = parse_gini_rows(payload)
     raw_bytes = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    digest = hashlib.sha256(raw_bytes).hexdigest()
-    raw_path = RAW_DIR / f"ibge_sidra_{TABLE_ID}_gini_{PERIOD}_{digest[:12]}.json"
+    raw_path = RAW_DIR / f"ibge_sidra_{TABLE_ID}_gini_{PERIOD}_{raw_hash[:12]}.json"
     raw_path.write_bytes(raw_bytes)
 
-    rows = extract_series(payload, variable["id"])
     processed_path = PROCESSED_DIR / f"ibge_municipal_gini_{PERIOD}.csv"
     with processed_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-
     csv_hash = hashlib.sha256(processed_path.read_bytes()).hexdigest()
+
     manifest = {
-        "source": "IBGE SIDRA — Censo Demográfico 2022, table 10301",
-        "source_url": data_url,
-        "metadata_url": variable["metadata_url"],
-        "table_id": TABLE_ID,
-        "period": PERIOD,
-        "variable_id": variable["id"],
-        "variable_label": variable["label"],
-        "unit": variable["unit"],
+        "source": "IBGE SIDRA Direct API — Census 2022, table 10301",
+        "source_url": SOURCE_URL,
         "retrieved_at_utc": retrieved.isoformat(),
+        **metadata,
         "municipal_rows": len(rows),
-        "non_missing_values": sum(bool(x["gini_household_income_pc_2022"]) for x in rows),
+        "non_missing_values": sum(bool(row["gini_household_income_pc_2022"]) for row in rows),
+        "missing_values": sum(not bool(row["gini_household_income_pc_2022"]) for row in rows),
         "raw_json_file": raw_path.name,
-        "raw_json_sha256": digest,
+        "raw_json_sha256": raw_hash,
         "processed_csv_file": processed_path.name,
         "processed_csv_sha256": csv_hash,
-        "geographic_level": "N6 / Município",
         "data_scope": "public aggregate municipal statistics",
         "preliminary_sample_results": True,
     }
-    (METADATA_DIR / f"ibge_municipal_gini_{PERIOD}.json").write_text(
+    manifest_path = METADATA_DIR / f"ibge_municipal_gini_{PERIOD}.json"
+    manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -178,10 +190,13 @@ def main() -> int:
     print(json.dumps({
         "status": "downloaded",
         "table_id": TABLE_ID,
-        "variable_id": variable["id"],
+        "period": PERIOD,
+        "variable_id": metadata["variable_id"],
+        "variable_label": metadata["variable_label"],
         "municipal_rows": len(rows),
         "non_missing_values": manifest["non_missing_values"],
-        "raw_sha256": digest,
+        "missing_values": manifest["missing_values"],
+        "raw_sha256": raw_hash,
         "processed_sha256": csv_hash,
     }, ensure_ascii=False))
     return 0

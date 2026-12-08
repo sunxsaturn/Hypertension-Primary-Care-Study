@@ -27,6 +27,7 @@ REQUIRED_FILES = [
     "docs/ibge-data-source.md",
     "protocol/protocol-v0.2-draft.md",
     "tests/test_project_validation.py",
+    "tests/test_ibge_gini.py",
     "requirements-automation.txt",
     ".github/workflows/automated-research-pipeline.yml",
 ]
