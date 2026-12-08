@@ -207,19 +207,21 @@ async def run(output: Path, timeout_ms: int) -> int:
               return {asset_count: assets.length, hints};
             }""")
 
-            # Inspect limited source excerpts from the official public JavaScript
-            # bundle to determine the public C5 method signature. No response data,
-            # credentials, or session values are captured here.
+            # Inspect limited excerpts from the official public JavaScript
+            # bundle to understand the public C5 filter call. No data responses,
+            # credentials, request bodies, or session values are recorded.
             result["public_bundle_method_excerpts"] = await page.evaluate("""async () => {
               const assets = performance.getEntriesByType('resource')
                 .map(x => x.name)
-                .filter(url => url.startsWith('https://siaps.saude.gov.br/') && /main\\..*\\.js(?:\\?|$)/i.test(url))
-                .slice(0, 3);
+                .filter(url => url.startsWith('https://siaps.saude.gov.br/') &&
+                  url.includes('/main.') && url.endsWith('.js'))
+                .slice(0, 5);
               const excerpts = [];
               const patterns = [
-                'getAvaliacaoQuadrimestre(',
+                'getAvaliacaoQuadrimestre',
                 'indicador-quadrimestre/filtro',
-                'baixarAvaliacaoQuadrimestre(',
+                'baixarAvaliacaoQuadrimestre',
+                'filtros/competencias/ativas',
                 'painel-avaliacao-quadrimestre'
               ];
               for (const url of assets) {
@@ -230,14 +232,14 @@ async def run(output: Path, timeout_ms: int) -> int:
                   for (const pattern of patterns) {
                     let index = source.indexOf(pattern);
                     let count = 0;
-                    while (index >= 0 && count < 3) {
+                    while (index >= 0 && count < 5 && excerpts.length < 50) {
                       excerpts.push({
                         pattern,
                         asset: url.split('/').pop(),
                         offset: index,
-                        excerpt: source.slice(Math.max(0, index - 900), Math.min(source.length, index + 1700))
+                        excerpt: source.slice(Math.max(0, index - 1800), Math.min(source.length, index + 3200))
                           .replace(/\\s+/g, ' ')
-                          .slice(0, 2400)
+                          .slice(0, 4800)
                       });
                       index = source.indexOf(pattern, index + pattern.length);
                       count++;
@@ -245,7 +247,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                   }
                 } catch (_) { /* keep other assets */ }
               }
-              return excerpts;
+              return {asset_count: assets.length, excerpts};
             }""")
 
             # Take a passive snapshot of the SIAPS public home page only.
