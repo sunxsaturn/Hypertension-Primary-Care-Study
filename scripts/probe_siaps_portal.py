@@ -75,7 +75,7 @@ async def run(output: Path, timeout_ms: int) -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     requests: list[dict] = []
     responses: list[dict] = []
-    result: dict = {
+    snapshots: list[dict] = []\n    result: dict = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "start_url": START_URL,
         "policy": "public portal inspection only; no authentication; no individual-level data",

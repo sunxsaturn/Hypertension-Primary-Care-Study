@@ -19,7 +19,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
-ALLOWED_HOSTS = {"relatorioaps.saude.gov.br", "sisaps.saude.gov.br"}
+ALLOWED_HOSTS = {"relatorioaps.saude.gov.br", "relatorioaps-prd.saude.gov.br", "sisaps.saude.gov.br"}
 MAX_BYTES = 100 * 1024 * 1024
 RAW_DIR = Path("data/raw")
 META_DIR = Path("data/metadata")
