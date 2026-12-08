@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Validate repository structure and normalized aggregate C5 data."""
+
+from __future__ import annotations
+import csv
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_FILES = [
+    "README.md",
+    "protocol/protocol-v0.1.md",
+    "docs/data-source-register.md",
+    "docs/ethics-and-governance.md",
+    "docs/ai-use-policy.md",
+    "docs/automation-roadmap.md",
+    "data/README.md",
+    "analysis/README.md",
+    "manuscript/pt-BR/README.md",
+    "manuscript/en/README.md",
+    "supplementary/README.md",
+]
+DATA_FILE = ROOT / "data/processed/c5_municipio_quadrimestre.csv"
+REQUIRED_COLUMNS = {
+    "municipality_ibge_code", "municipality_name", "uf", "region",
+    "quadrimester", "team_type", "classification", "team_count",
+}
+ALLOWED_CLASSIFICATIONS = {"Regular", "Suficiente", "Bom", "Ótimo"}
+FORBIDDEN_COLUMNS = {
+    "cpf", "cns", "patient_id", "person_id", "patient_name",
+    "person_name", "full_name", "date_of_birth", "medical_record",
+    "prontuario", "citizen_id",
+}
+KEY_COLUMNS = ("municipality_ibge_code", "quadrimester", "team_type", "classification")
+
+
+def validate_layout() -> list[str]:
+    return [f"Required file is missing: {p}" for p in REQUIRED_FILES if not (ROOT / p).is_file()]
+
+
+def validate_data(path: Path) -> list[str]:
+    if not path.exists():
+        print("DATA CHECK: skipped (normalized dataset not added yet).")
+        return []
+    errors: list[str] = []
+    seen: set[tuple[str, ...]] = set()
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        columns = set(reader.fieldnames or [])
+        missing = REQUIRED_COLUMNS - columns
+        if missing:
+            return [f"Missing required columns: {sorted(missing)}"]
+        forbidden = {c.lower() for c in columns} & FORBIDDEN_COLUMNS
+        if forbidden:
+            errors.append(f"Forbidden person-level columns: {sorted(forbidden)}")
+        for line, row in enumerate(reader, start=2):
+            code = (row.get("municipality_ibge_code") or "").strip()
+            if len(code) != 7 or not code.isdigit():
+                errors.append(f"Line {line}: municipality_ibge_code must be 7 digits.")
+            if (row.get("classification") or "").strip() not in ALLOWED_CLASSIFICATIONS:
+                errors.append(f"Line {line}: invalid classification.")
+            try:
+                count = int((row.get("team_count") or "").strip())
+                if count < 0:
+                    raise ValueError
+            except ValueError:
+                errors.append(f"Line {line}: team_count must be a non-negative integer.")
+            for col in ("municipality_name", "uf", "region", "quadrimester", "team_type"):
+                if not (row.get(col) or "").strip():
+                    errors.append(f"Line {line}: {col} cannot be empty.")
+            key = tuple((row.get(col) or "").strip() for col in KEY_COLUMNS)
+            if key in seen:
+                errors.append(f"Line {line}: duplicate aggregate key {key}.")
+            seen.add(key)
+    if not errors:
+        print(f"DATA CHECK: passed ({len(seen)} aggregate rows).")
+    return errors
+
+
+def main() -> int:
+    errors = validate_layout() + validate_data(DATA_FILE)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    print("PROJECT CHECK: passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
