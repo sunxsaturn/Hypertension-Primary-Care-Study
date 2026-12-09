@@ -1,3 +1,5 @@
+> **SUPERSEDIDO — NÃO UTILIZAR NO MANUSCRITO ATUAL.** Este relatório continha a análise longitudinal GEE e interações entre quadrimestres, agora abandonadas devido à alteração metodológica do C5 em junho de 2026 e ao reprocessamento SIAPS 2.2 de 2026Q2. Consulte [resultados transversais atuais](c5_cross_sectional_results.md), `results/analysis-run-manifest.json` e `scripts/analyze_c5.py`.
+
 # Resultados automatizados — rascunho de trabalho
 
 Execução UTC: 2026-12-09T07:46:07.708942+00:00

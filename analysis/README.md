@@ -1,39 +1,41 @@
-# Análise estatística reproduzível
+# Análise estatística reproduzível — especificação vigente
 
-Script: analysis/analyze_c5_income.py
+**Script ativo:** `scripts/analyze_c5.py`  
+**Período inferencial:** somente 2026Q2.  
+**Demais períodos:** 2025Q1, 2025Q2, 2025Q3 e 2026Q1 são apresentados apenas em tabelas descritivas.
 
-## Unidade e população analítica
+## Justificativa do desenho
 
-Município × quadrimestre × tipo de equipe, nos períodos 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2. eSF e eAP são analisadas separadamente. Ausências C5 não são imputadas como zero.
+A Nota Metodológica C5 vigente foi assinada em junho de 2026 e alterou a elegibilidade de grupos profissionais para registros de aferição da pressão arterial e antropometria. O segundo quadrimestre de 2026 abrange maio–agosto e atravessa essa mudança. Além disso, o SIAPS 2.2, liberado em 23/11/2026, registrou reprocessamento dos componentes do Cofinanciamento da APS referentes ao segundo quadrimestre de 2026. Como o endpoint agregado não fornece versão algorítmica por período nem histórico de versões, não se presume comparabilidade temporal. Não se executam GEE longitudinal, tendência, interação renda × quadrimestre ou comparação inferencial entre períodos.
 
-## Desfecho
+## Unidade, desfecho e fontes
 
-Proporção de equipes classificadas como Ótimo entre as quatro categorias C5. O denominador é a soma de Ótimo, Bom, Suficiente e Regular. As categorias devem estar presentes e as contagens devem ser inteiras e não negativas. A medida representa classificação de equipes baseada em práticas registradas, não controle pressórico de pessoas.
+A unidade da associação é município × tipo amplo de equipe em 2026Q2. O desfecho é a proporção municipal de equipes classificadas como Ótimo entre as quatro categorias C5. O indicador representa práticas assistenciais registradas por equipe; não mede controle pressórico individual, prevalência ou desfechos clínicos.
 
-## Exposição e covariáveis
+O desfecho provém da API pública SIAPS (indicador 104). A exposição principal é rendimento domiciliar per capita mediano municipal do Censo 2022 (SIDRA 10295, variável 13534); renda média (13431) é sensibilidade. Ajuste: macrorregião e logaritmo da população de 2022 (SIDRA 4709, variável 93). Boa Esperança do Norte permanece nas descrições, sem imputação das covariáveis censitárias ausentes.
 
-- Principal: rendimento domiciliar per capita mediano, SIDRA 10295, variável 13534, Censo 2022, em BRL nominal de julho de 2022; padronizado por desvio-padrão.
-- Sensibilidade: rendimento médio per capita, variável 13431.
-- Ajuste: macrorregião e logaritmo padronizado da população residente de 2022, SIDRA 4709, variável 93.
-- Município sem covariável do Censo não recebe renda/população emprestada ou imputada.
+## Modelos
 
-## Modelo
+- **Principal eSF:** fractional logit, uma observação por município e peso igual por município; rendimento mediano modelado por spline cúbico natural com quatro graus de liberdade; ajuste por macrorregião e log-população; covariância HC0 robusta com fator n/(n−1).
+- **Exploratório eAP:** modelo análogo, mas não confirmatório, pois o agregado público não diferencia os subtipos 70 e 76.
+- **Sensibilidades:** modelos lineares fractional-logit para renda mediana e média; modelo binomial agrupado ponderado pelo número de equipes. A sensibilidade agrupada apresenta sobredispersão relevante e não substitui o estimando principal municipal.
 
-GEE binomial para a proporção de equipes Ótimo, ponderada pelo número total de equipes classificadas, município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Preditores: renda padronizada, quadrimestre categórico, interação renda × quadrimestre, região e log-população padronizado. eSF e eAP têm modelos independentes.
-
-O relatório apresenta OR por 1 DP maior de rendimento para cada quadrimestre, IC95%, valor de p e teste de Wald conjunto para a interação renda × período. Rendimento médio é a análise de sensibilidade. O modelo não estima efeito causal.
+A spline foi escolhida após inspeção dos dados. O protocolo é posterior à coleta e à inspeção de viabilidade; portanto, a inferência permanece exploratória. As previsões marginais são apresentadas em percentis da distribuição municipal de renda, com IC95%.
 
 ## Integridade e saídas
 
-Antes da análise, o script verifica o SHA-256 do CSV processado e dos extratos gzip listados no manifesto SIAPS. Valida chaves únicas, quatro classificações, contagens e consistência de UF/região.
+Antes da estimação, o script confere os SHA-256 dos 135 arquivos brutos C5, da base C5 processada, dos arquivos brutos e processados do SIDRA e da base municipal consolidada do IBGE. Também valida o número de linhas e a cobertura de 27/27 unidades federativas em cada quadrimestre. A execução é interrompida se qualquer arquivo não corresponder ao manifesto; o manifesto de execução registra os hashes verificados.
 
-Saídas:
-- results/c5_descriptive_by_period_type.csv
-- results/c5_municipality_period_panel.csv
-- results/c5_gee_period_effects.csv
-- results/c5_gee_model_coefficients.csv
-- results/c5_analysis_manifest.json
-- results/c5_preliminary_results.md
-- figures/c5_share_otimo_by_period.png
+O script valida chaves municipais, completude das quatro classes, contagens inteiras não negativas, correspondência territorial C5/IBGE, inclusão dos cinco períodos e ausência de imputação para o município criado após o Censo. Os dados processados, manifestos e arquivos brutos com SHA-256 permanecem versionados.
 
-Tabelas e figuras são geradas por código, não editadas manualmente. O protocolo v0.4 é posterior à coleta; por isso, as análises inferenciais devem ser relatadas como exploratórias, e não como resultados confirmatórios pré-registrados. Nenhum resultado é produzido a partir de dados simulados.
+Saídas geradas automaticamente:
+- `results/c5-distribution-by-period-and-team-type.csv`
+- `results/c5-coverage-by-period-and-team-type.csv`
+- `results/c5-municipal-proportions-2026Q2.csv`
+- `results/c5-income-spline-key-percentiles-2026Q2.csv`
+- `results/c5-income-spline-marginal-predictions-2026Q2.csv`
+- `results/cross-sectional-model-coefficients-2026Q2.csv`
+- `results/analysis-run-manifest.json`
+- figuras na pasta `figures/`
+
+A implementação anterior com GEE longitudinal foi supersedida e não deve ser citada como análise vigente.

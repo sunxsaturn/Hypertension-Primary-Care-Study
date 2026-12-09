@@ -78,10 +78,10 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/validate_project.py
 
-      - name: Run reproducible C5 income analysis
+      - name: Run reproducible C5 descriptive and cross-sectional analysis
         run: |
           set -o pipefail
-          python analysis/analyze_c5_income.py 2>&1 | tee artifacts/c5-analysis.log
+          python scripts/analyze_c5.py 2>&1 | tee artifacts/c5-analysis.log
 
       - name: Upload collection and C5 diagnostics
         if: always()

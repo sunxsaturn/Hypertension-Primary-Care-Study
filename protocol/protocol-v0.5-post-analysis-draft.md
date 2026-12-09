@@ -1,3 +1,5 @@
+> **SUPERSEDIDO — NÃO UTILIZAR COMO PROTOCOLO VIGENTE.** A versão 0.5 especificava análise longitudinal GEE com interação por quadrimestre. Essa abordagem foi abandonada após revisão das mudanças metodológicas do C5 e do reprocessamento SIAPS 2.2. Consulte `protocol/protocol-v0.6-cross-sectional-draft.md`.
+
 # Protocolo — versão 0.5 (pós-análise; rascunho exploratório)
 
 - Data: 2026-12-09.
