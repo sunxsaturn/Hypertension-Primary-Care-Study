@@ -224,8 +224,8 @@ async def run(output: Path, timeout_ms: int) -> int:
                       return {asset_count: assets.length, excerpts};
                     }""")
 
-                    // The public consolidated panel uses homologated quadrimesters,
-                    // not the monthly "ativas" competence list.
+                    # The public consolidated panel uses homologated quadrimesters,
+                    # not the monthly "ativas" competence list.
                     result["public_homologated_quadrimesters"] = await cofinancing_page.evaluate("""async () => {
                       const url = 'https://apisiaps.saude.gov.br/api/public/filtros/competencias';
                       const controller = new AbortController();
