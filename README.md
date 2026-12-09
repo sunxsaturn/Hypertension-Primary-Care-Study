@@ -12,7 +12,7 @@ Este repositório é a fonte única de verdade do protocolo, dados públicos, pr
 - **Validação estrutural:** 33.064 grupos município × quadrimestre × tipo; nenhuma chave duplicada; as quatro classificações estão presentes em cada grupo; contagens não negativas e inteiras.
 - **Covariáveis IBGE:** renda mediana, renda média e população do Censo 2022, 5.570 municípios. Seis grupos C5 não possuem covariáveis censitárias porque se referem a município criado após o Censo; não há imputação.
 - **Análise vigente:** fractional logit municipal com spline de renda mediana para eSF; eAP exploratória; análise linear e renda média como sensibilidades. A spline foi selecionada após inspeção dos dados.
-- **Protocolo:** versão 0.4 é rascunho posterior à coleta e inspeção de viabilidade. Não é pré-registro prospectivo. As análises inferenciais são exploratórias.
+- **Protocolo vigente:** versão 0.6, pós-coleta e pós-análise; não é pré-registro prospectivo. As análises inferenciais são exploratórias.
 - **Autoria:** um único autor humano. IA é assistência técnica/editorial documentada, não autora nem segundo avaliador independente.
 
 ## Limite de mensuração
@@ -57,7 +57,7 @@ O pipeline GitHub Actions executa a coleta pública, validação, análise e ger
 7. Registrar alterações de método, fonte e código.
 8. Não declarar o manuscrito pronto sem validação científica e aprovação do autor humano.
 
-Manuscrito integral em manuscript/pt-BR/artigo-completo-v0.1-rascunho.md. Protocolo vigente em protocol/protocol-v0.6-cross-sectional-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
+Manuscrito integral vigente em manuscript/pt-BR/artigo-completo-v0.2-transversal-rascunho.md; a versão 0.1 foi supersedida e permanece apenas no histórico do repositório. Protocolo vigente em protocol/protocol-v0.6-cross-sectional-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
 
 
 **Limite temporal essencial:** todos os quadrimestres históricos foram recuperados em uma única extração em 09/12/2026. As notas de versão do SIAPS documentam correções de apresentação/cobertura; as diferenças entre períodos não devem ser interpretadas como melhora confirmada do cuidado.
