@@ -189,6 +189,12 @@ async def run(output: Path, timeout_ms: int) -> int:
                         'apiDownloadRestritoUrl',
                         'baixarAvaliacaoQuadrimestre',
                         'getAllIndicadoresQualidade',
+                        'fetchDadosConsolidado',
+                        'filtroPublicoConsolidado',
+                        'classificacaoFinalComponente',
+                        'getFiltroComponentes',
+                        'componente/indicador-quadrimestre/geral',
+                        'indicadoresQualidade',
                         'filtros/competencias/ativas',
                         'painel-avaliacao-quadrimestre'
                       ];
