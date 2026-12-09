@@ -110,16 +110,16 @@ jobs:
           retention-days: 30
 
       - name: Commit validated public data and analysis outputs
-        if: success() && github.ref == 'refs/heads/main'
+        if: success() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/research/validated-c5-analysis')
         run: |
           if [ -n "$(git status --porcelain data/raw data/processed data/metadata results figures)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/raw data/processed data/metadata results figures
-            git commit -m "data: update public aggregate source data"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            git commit -m "data: update public aggregate source data and analysis outputs"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           else
-            echo "No new source files to commit."
+            echo "No new source files or analysis outputs to commit."
           fi
