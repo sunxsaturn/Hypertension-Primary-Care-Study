@@ -331,88 +331,84 @@ async def run(output: Path, timeout_ms: int) -> int:
                       } finally { clearTimeout(timer); }
                     }""")
 
-                    result["public_c5_single_municipality_test"] = await cofinancing_page.evaluate("""async () => {
-                      const base = 'https://apisiaps.saude.gov.br/api/public';
+                    result["public_c5_endpoint_test"] = await cofinancing_page.evaluate("""async () => {
+                      const base = 'https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/geral';
                       const controller = new AbortController();
-                      const timer = setTimeout(() => controller.abort(), 20000);
+                      const timer = setTimeout(() => controller.abort(), 25000);
                       try {
-                        const [compResponse, ufResponse] = await Promise.all([
-                          fetch(base + '/filtros/competencias', {signal: controller.signal}),
-                          fetch('https://apisiaps.saude.gov.br/uf/', {signal: controller.signal})
-                        ]);
-                        const compPayload = await compResponse.json();
-                        const compRows = Array.isArray(compPayload) ? compPayload : (compPayload?.data || []);
-                        const candidates = compRows.map(x => x.nuQuadrimestre ?? x.nuCompetencia)
-                          .filter(x => x && /^202[56]Q[1-3]$/.test(String(x)));
-                        const quadrimeter = candidates[candidates.length - 1];
+                        const params = new URLSearchParams();
+                        params.append('nuQuadrimestre', '2026Q2');
+                        params.append('indicadores', '104');
+                        const nationalUrl = base + '?' + params.toString();
 
-                        const ufPayload = await ufResponse.json();
-                        const ufRows = Array.isArray(ufPayload) ? ufPayload : (ufPayload?.data || []);
-                        const sp = ufRows.find(x =>
-                          (x.sgUf || x.sgUF || x.sigla || '').toUpperCase() === 'SP');
-                        if (!sp) return {error: 'SP was not present in the public UF catalogue'};
-                        const ufCode = sp.coUf ?? sp.coUF ?? sp.codigo ?? sp.id;
-                        const ufValue = sp.sgUf ?? sp.sgUF ?? sp.sigla ?? 'SP';
-                        const municipalityResponse = await fetch(
-                          'https://apisiaps.saude.gov.br/uf/' + encodeURIComponent(ufCode) + '/municipios',
-                          {signal: controller.signal}
-                        );
-                        const municipalityPayload = await municipalityResponse.json();
-                        const municipalityRows = Array.isArray(municipalityPayload)
-                          ? municipalityPayload : (municipalityPayload?.data || []);
-                        const municipality = municipalityRows.find(x =>
-                          String(x.coMunicipioIbge ?? x.coMunicipio ?? x.codigo ?? '') === '3550308');
-                        if (!municipality) {
-                          return {
-                            error: 'IBGE 3550308 not found in SIAPS public municipality catalogue',
-                            ufValue, ufCode, count: municipalityRows.length,
-                            keys: municipalityRows[0] ? Object.keys(municipalityRows[0]).sort() : []
-                          };
-                        }
-                        const municipalityCode = municipality.coMunicipioIbge ??
-                          municipality.coMunicipio ?? municipality.codigo;
-                        const body = {
-                          uf: [ufValue],
-                          nuQuadrimestre: [String(quadrimeter)],
-                          coMunicipioIbge: [municipalityCode]
-                        };
-                        const response = await fetch(base + '/componente/indicador-quadrimestre/filtro', {
-                          method: 'POST',
-                          headers: {'Content-Type': 'application/json'},
-                          body: JSON.stringify(body),
-                          signal: controller.signal
-                        });
-                        const payload = await response.json();
-                        const arrays = payload && typeof payload === 'object'
-                          ? Object.entries(payload).filter(([,value]) => Array.isArray(value))
-                          : [];
-                        const forbidden = [];
-                        const scan = (value, path='') => {
-                          if (Array.isArray(value)) return value.forEach((v,i) => scan(v, path + '[' + i + ']'));
-                          if (value && typeof value === 'object') {
-                            for (const [key,val] of Object.entries(value)) {
-                              if (/cpf|cns|patient|nomePaciente|nascimento|prontuario|coCnes|coEquipe|ine|cnes/i.test(key)) forbidden.push(path + '.' + key);
-                              scan(val, path + '.' + key);
+                        const cityParams = new URLSearchParams(params);
+                        cityParams.append('uf', 'SP');
+                        cityParams.append('coMunicipioIbge', '3550308');
+                        const cityUrl = base + '?' + cityParams.toString();
+
+                        const [nationalResponse, cityResponse] = await Promise.all([
+                          fetch(nationalUrl, {signal: controller.signal}),
+                          fetch(cityUrl, {signal: controller.signal})
+                        ]);
+
+                        const summarize = async response => {
+                          const contentType = response.headers.get('content-type') || '';
+                          const text = await response.text();
+                          let payload = null;
+                          try { payload = JSON.parse(text); } catch (_) {}
+
+                          const forbidden = [];
+                          const arrays = [];
+                          const scan = (value, path='') => {
+                            if (Array.isArray(value)) {
+                              arrays.push({path, count: value.length, sampleKeys: value[0] && typeof value[0] === 'object' ? Object.keys(value[0]).sort() : []});
+                              value.slice(0, 2).forEach((item, index) => scan(item, path + '[' + index + ']'));
+                              return;
                             }
-                          }
+                            if (value && typeof value === 'object') {
+                              for (const [key, child] of Object.entries(value)) {
+                                if (/cpf|cns|patient|nomePaciente|nascimento|prontuario|coCnes|coEquipe|(^|[._])ine($|[._])|cnes|noEquipe|nomeEquipe/i.test(key)) {
+                                  forbidden.push(path + '.' + key);
+                                }
+                                scan(child, path + '.' + key);
+                              }
+                            }
+                          };
+                          scan(payload);
+
+                          const safeField = key =>
+                            /municip|ibge|quadrimestre|competencia|indicador|classific|conceito|quantidade|total|score|percent|tipoEquipe|origem|valor|codigo/i.test(key) &&
+                            !/cpf|cns|patient|prontuario|cnes|ine|coEquipe|noEquipe/i.test(key);
+                          const safeSample = value => {
+                            if (Array.isArray(value)) return value.slice(0, 2).map(safeSample);
+                            if (value && typeof value === 'object') {
+                              return Object.fromEntries(Object.entries(value).filter(([key]) => safeField(key)).slice(0, 25).map(([key, child]) => [key, safeSample(child)]));
+                            }
+                            return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null ? value : undefined;
+                          };
+
+                          return {
+                            status: response.status,
+                            contentType,
+                            responseBytes: text.length,
+                            payloadKind: Array.isArray(payload) ? 'array' : typeof payload,
+                            payloadKeys: payload && !Array.isArray(payload) && typeof payload === 'object' ? Object.keys(payload).sort() : [],
+                            arrays: arrays.slice(0, 30),
+                            forbiddenFieldPaths: [...new Set(forbidden)].slice(0, 50),
+                            safeForAggregateAnalysis: response.ok && text.length > 0 && forbidden.length === 0 && arrays.length > 0,
+                            safePreview: safeSample(payload),
+                            errorBody: response.ok ? undefined : text.slice(0, 1200)
+                          };
                         };
-                        scan(payload);
+
                         return {
-                          status: response.status,
-                          bodyKeys: payload && typeof payload === 'object' ? Object.keys(payload).sort() : [],
-                          arrays: arrays.map(([key,value]) => ({
-                            key, count: value.length,
-                            sampleKeys: value[0] && typeof value[0] === 'object' ? Object.keys(value[0]).sort() : []
-                          })),
-                          firstRows: Object.fromEntries(arrays.map(([key,value]) => [key, value.slice(0,2)])),
-                          forbiddenFieldPaths: forbidden.slice(0,50),
-                          quadrimeter,
-                          requestBody: body,
-                          sourceUfRow: sp,
-                          sourceMunicipalityRow: municipality
+                          period: '2026Q2',
+                          indicator: {coTipoIndicador: 104, code: 'C5', label: 'Cuidado da pessoa com Hipertensão'},
+                          national: {url: base + '?nuQuadrimestre=2026Q2&indicadores=104', ...(await summarize(nationalResponse))},
+                          municipalityTest: {url: base + '?nuQuadrimestre=2026Q2&indicadores=104&uf=SP&coMunicipioIbge=3550308', ...(await summarize(cityResponse))}
                         };
                       } catch (error) {
-                        return {error: String(error).slice(0, 1000)};
+                        return {error: String(error).slice(0, 1200)};
                       } finally { clearTimeout(timer); }
                     }""")
 
