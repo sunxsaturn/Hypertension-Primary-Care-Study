@@ -50,3 +50,9 @@ Quando o painel e as validações forem aprovados:
 - `figures/c5-classification-distribution.png`
 
 Todos os arquivos são gerados por código e preservam o estado de conclusão/fracasso dos modelos. A análise ecológica não permite inferência individual nem causal.
+
+## Município criado após o Censo 2022
+
+A coleta C5 inclui o município de Boa Esperança do Norte (MT; código IBGE 5101837), criado em 2025 e ausente da malha municipal do Censo 2022. Ele permanece nas tabelas e figuras descritivas de C5, pois possui classificação pública observada. Não recebe rendimento ou população de 2022 imputados nem valores de município de origem.
+
+O município é excluído apenas dos modelos que exigem exposição/covariáveis de 2022. O manifesto de análise registra a quantidade e os códigos municipais excluídos por ausência legítima dessas covariáveis. Demais municípios sem correspondência continuam provocando erro e interrompem a análise.
