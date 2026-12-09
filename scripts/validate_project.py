@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "scripts/collect_siaps_export.py",
     "scripts/collect_ibge_income.py",
     "scripts/collect_ibge_population.py",
+    "scripts/probe_siaps_c5_api.py",
     "scripts/prepare_ibge_covariates.py",
     "docs/originality-assessment.md",
     "docs/ibge-data-source.md",

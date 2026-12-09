@@ -52,3 +52,7 @@ A exposição candidata passou a ser o rendimento domiciliar per capita mediano 
 
 ## População municipal
 A população residente de 2022 será obtida pela tabela SIDRA 4709, variável 93, no nível N6. A fonte é pública e agregada. Os códigos municipais serão ligados por IBGE de sete dígitos.
+
+
+## SIAPS public C5 API
+The public app bundle defines a quarterly evaluation method and a public dashboard filter route. A dedicated HTTP probe now tests the published public paths with C5 code 104 and homologated quadrimesters. It records response schema and safety diagnostics only; collection is not enabled until an aggregate municipal schema is confirmed.

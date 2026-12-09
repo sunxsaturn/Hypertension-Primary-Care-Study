@@ -43,3 +43,10 @@ Ver `docs/automation-discovery-log.md` para a navegação pública já inspecion
 
 ## Alteração de fonte socioeconômica — 2026-12-08
 A tabela SIDRA 10301 não disponibiliza Gini municipal. O pipeline passa a coletar rendimento domiciliar per capita mediano (13534) e médio (13431), tabela 10295, com recorte total municipal. Essa variável não mede desigualdade; protocolo e interpretação foram ajustados.
+
+
+## 2026-12-09 — API endpoint probe
+- Added an HTTP-level probe for the public C5 quarterly evaluation endpoint found in the SIAPS JavaScript bundle.
+- The probe uses only the public route, a homologated quadrimester and C5 indicator code 104.
+- Its response is rejected for analytical use if it contains person-level or team-specific identifiers (including CNES/INE).
+- This is diagnostic only; no C5 data will be stored or analyzed until the actual API response is confirmed to be aggregate and municipal.

@@ -64,6 +64,11 @@ jobs:
       - name: Install browser for public portal inspection
         run: python -m playwright install --with-deps chromium
 
+      - name: Probe documented public C5 aggregate API
+        run: |
+          mkdir -p artifacts
+          python scripts/probe_siaps_c5_api.py
+
       - name: Inspect public SIAPS portal and discover export route
         id: probe
         continue-on-error: true
@@ -89,6 +94,7 @@ jobs:
           name: public-source-diagnostics-${{ github.run_id }}
           path: |
             artifacts/siaps-portal-probe.json
+            artifacts/siaps-c5-api-probe.json
             artifacts/ibge-income-collection.log
             artifacts/ibge-population-collection.log
           if-no-files-found: warn
