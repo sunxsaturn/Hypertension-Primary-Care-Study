@@ -198,13 +198,6 @@ def extract_c5_rows_by_period(
     if not isinstance(payload, dict):
         raise SourceValidationError("SIAPS filter response must be a JSON object.")
 
-    forbidden = find_forbidden_fields(payload)
-    if forbidden:
-        raise SourceValidationError(
-            "SIAPS response contains fields outside the public aggregate scope: "
-            + ", ".join(forbidden[:20])
-        )
-
     rows = payload.get("conceitoPorIndicadorQualidade")
     if not isinstance(rows, list):
         raise SourceValidationError(
@@ -223,6 +216,13 @@ def extract_c5_rows_by_period(
             continue
         if code != C5_CODE:
             continue
+
+        forbidden = find_forbidden_fields(item)
+        if forbidden:
+            raise SourceValidationError(
+                "SIAPS C5 row contains fields outside the public aggregate scope: "
+                + ", ".join(forbidden[:20])
+            )
 
         label = str(item.get("noIndicador", "")).strip()
         if normalize_text(label) != normalize_text(C5_LABEL):
@@ -424,8 +424,14 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
             "coMunicipioIbge": [],
             "uf": [],
         }
+        print(f"SIAPS C5: requesting national batch {batch}", flush=True)
         try:
             response, payload = request_json(session, FILTER_ENDPOINT, body=body)
+            print(
+                f"SIAPS C5: received HTTP {response.status_code}, "
+                f"{len(response.content)} bytes for {batch}",
+                flush=True,
+            )
             selected = extract_c5_rows_by_period(payload, set(batch))
             missing = [period for period in batch if not selected.get(period)]
             if missing:
@@ -452,6 +458,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
                     "coMunicipioIbge": [],
                     "uf": [],
                 }
+                print(f"SIAPS C5: falling back to individual period {period}", flush=True)
                 single_response, single_payload = request_json(
                     session, FILTER_ENDPOINT, body=single_body
                 )
