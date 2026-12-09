@@ -151,7 +151,6 @@ def build_six_digit_ibge_map(
         reader = csv.DictReader(handle)
         required = {
             "municipality_ibge_code", "municipality_name", "uf", "region",
-            "population_resident_2022",
             "median_household_income_pc_2022_brl_nominal",
             "mean_household_income_pc_2022_brl_nominal",
         }
