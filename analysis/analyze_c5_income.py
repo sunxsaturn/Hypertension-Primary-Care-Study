@@ -149,6 +149,12 @@ def build_panel(c5:pd.DataFrame,cov:pd.DataFrame)->pd.DataFrame:
     return panel
 
 
+def complete_case_panel(panel:pd.DataFrame,income_variable:str)->pd.DataFrame:
+    return panel.dropna(subset=[income_variable,POP,"region"]).loc[
+        lambda frame: frame[POP]>0
+    ].copy()
+
+
 def describe(panel:pd.DataFrame)->pd.DataFrame:
     rows=[]
     for period in PERIODS:
@@ -177,7 +183,7 @@ def fit_models(panel:pd.DataFrame,income:str,label:str)->tuple[pd.DataFrame,pd.D
     effect_rows=[]
     meta={"exposure":label,"income_mean":inc_mean,"income_sd":inc_sd,"models":{}}
     for team_type in TYPES:
-        d=panel[(panel.team_type==team_type)].dropna(subset=[income,POP,"region"]).copy()
+        d=complete_case_panel(panel[(panel.team_type==team_type)],income)
         if d.municipality_ibge_code.nunique()<50:
             raise AnalysisValidationError(f"Too few complete cases for {team_type}.")
         d["income_z"]=(d[income]-inc_mean)/inc_sd
