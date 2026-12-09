@@ -20,8 +20,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-automation.txt
       - name: Compile Python modules
-        run: python -m compileall -q scripts tests
+        run: python -m compileall -q scripts tests analysis
       - name: Run validation unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate project and aggregate data
