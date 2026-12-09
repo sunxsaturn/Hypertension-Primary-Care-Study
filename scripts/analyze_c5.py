@@ -546,6 +546,7 @@ def fit_grouped_binomial_model(
         upper = float(intervals[index, 1])
         coefficients.append({
             "model": model_name,
+            "model_type": "grouped-binomial GLM",
             "period": PRIMARY_PERIOD,
             "team_type": str(data["team_type"].iloc[0]),
             "income_measure": income_column,
@@ -793,6 +794,7 @@ def fit_fractional_spline_model(
 def create_figures(
     distribution: pd.DataFrame,
     cross_section: pd.DataFrame,
+    spline_predictions: pd.DataFrame | None = None,
 ) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -831,12 +833,23 @@ def create_figures(
         axis.scatter(
             subset["median_household_income_pc_2022_brl_nominal"],
             subset["proportion_optimo"],
-            alpha=0.45,
-            s=15,
-            label=team_type,
+            alpha=0.22,
+            s=12,
+            label=f"{team_type}: municípios",
         )
+        if spline_predictions is not None and not spline_predictions.empty:
+            curve = spline_predictions[spline_predictions["team_type"] == team_type].sort_values(
+                "income_brl_nominal_2022"
+            )
+            if not curve.empty:
+                x_values = curve["income_brl_nominal_2022"].to_numpy(dtype=float)
+                y_values = curve["adjusted_mean_municipal_proportion_optimo"].to_numpy(dtype=float)
+                lower = curve["ci95_lower"].to_numpy(dtype=float)
+                upper = curve["ci95_upper"].to_numpy(dtype=float)
+                line = axis.plot(x_values, y_values, marker="o", linewidth=2.2, label=f"{team_type}: spline ajustada")
+                axis.fill_between(x_values, lower, upper, alpha=0.16, color=line[0].get_color())
     axis.set_xlabel("Rendimento domiciliar per capita mediano (R$ nominais de 2022)")
-    axis.set_ylabel("Proporção de equipes classificadas como Ótimo")
+    axis.set_ylabel("Proporção municipal ajustada de equipes classificadas como Ótimo")
     axis.set_ylim(0, 1)
     axis.set_title(f"Rendimento municipal e C5 Ótimo — {PRIMARY_PERIOD}")
     axis.legend(title="Tipo de equipe")
@@ -896,29 +909,69 @@ def run_analysis() -> dict[str, Any]:
     coefficient_frames = []
     model_statuses = []
     primary_failures = []
+    spline_prediction_frames = []
 
-    # Primary estimand: the average municipal proportion. Each municipality
-    # contributes one observation regardless of the number of classified teams.
+    # Primary model: natural cubic spline fractional logit for eSF, equal
+    # municipal weights. eAP spline is exploratory because the public type
+    # aggregates cannot separate eAP subtype 70 from subtype 76.
+    for team_type in TEAM_TYPES:
+        subset = cross_section[cross_section["team_type"] == team_type].copy()
+        model_name = f"{team_type}_median_spline_{PRIMARY_PERIOD}"
+        is_primary = team_type == "eSF"
+        model_role = "primary" if is_primary else "exploratory"
+        try:
+            coefficients, status, predictions = fit_fractional_spline_model(
+                subset,
+                "income_median_z",
+                "median_household_income_pc_2022_brl_nominal",
+                model_name,
+            )
+            status["primary_model"] = is_primary
+            status["model_role"] = model_role
+            coefficients["primary_model"] = is_primary
+            coefficients["model_role"] = model_role
+            predictions["model_role"] = model_role
+            coefficient_frames.append(coefficients)
+            spline_prediction_frames.append(predictions)
+        except Exception as exc:
+            status = {
+                "model": model_name,
+                "model_type": "fractional-logit GLM with natural cubic spline",
+                "period": PRIMARY_PERIOD,
+                "team_type": team_type,
+                "income_measure": "income_median_z",
+                "primary_model": is_primary,
+                "model_role": model_role,
+                "status": "not_estimated",
+                "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
+                "n_observations": int(len(subset)),
+                "n_municipalities": int(subset["municipality_ibge_code"].nunique()),
+                "n_teams_described": int(subset["n_teams"].sum()) if not subset.empty else 0,
+            }
+            if is_primary:
+                primary_failures.append(status)
+        model_statuses.append(status)
+
+    # Linear fractional-logit models are functional-form/exposure sensitivities.
     for team_type in TEAM_TYPES:
         subset = cross_section[cross_section["team_type"] == team_type].copy()
         for measure, income_column in (
             ("median", "income_median_z"),
             ("mean", "income_mean_z"),
         ):
-            is_primary = team_type == "eSF" and measure == "median"
+            model_name = f"{team_type}_{measure}_linear_fractional_{PRIMARY_PERIOD}"
             model_role = (
-                "primary" if is_primary
-                else "sensitivity" if team_type == "eSF"
-                else "exploratory"
+                "linear_functional_form_sensitivity" if team_type == "eSF" and measure == "median"
+                else "mean_exposure_sensitivity" if team_type == "eSF"
+                else "exploratory_linear_sensitivity"
             )
-            model_name = f"{team_type}_{measure}_fractional_{PRIMARY_PERIOD}"
             try:
                 coefficients, status = fit_fractional_logit_model(
                     subset, income_column, model_name
                 )
-                status["primary_model"] = is_primary
+                status["primary_model"] = False
                 status["model_role"] = model_role
-                coefficients["primary_model"] = is_primary
+                coefficients["primary_model"] = False
                 coefficients["model_role"] = model_role
                 coefficient_frames.append(coefficients)
             except Exception as exc:
@@ -928,7 +981,7 @@ def run_analysis() -> dict[str, Any]:
                     "period": PRIMARY_PERIOD,
                     "team_type": team_type,
                     "income_measure": income_column,
-                    "primary_model": is_primary,
+                    "primary_model": False,
                     "model_role": model_role,
                     "status": "not_estimated",
                     "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
@@ -936,8 +989,6 @@ def run_analysis() -> dict[str, Any]:
                     "n_municipalities": int(subset["municipality_ibge_code"].nunique()),
                     "n_teams_described": int(subset["n_teams"].sum()) if not subset.empty else 0,
                 }
-                if is_primary:
-                    primary_failures.append(status)
             model_statuses.append(status)
 
     # Secondary estimand sensitivity: grouped-binomial models weight a
@@ -975,6 +1026,16 @@ def run_analysis() -> dict[str, Any]:
             }
         model_statuses.append(status)
 
+    spline_predictions = (
+        pd.concat(spline_prediction_frames, ignore_index=True)
+        if spline_prediction_frames else pd.DataFrame()
+    )
+    if not spline_predictions.empty:
+        spline_predictions.to_csv(
+            RESULTS_DIR / "c5-income-spline-marginal-predictions-2026Q2.csv",
+            index=False,
+        )
+
     analysis_status = (
         "descriptive_only_primary_models_not_estimated"
         if primary_failures else "completed_cross_sectional"
@@ -988,7 +1049,7 @@ def run_analysis() -> dict[str, Any]:
     elif coefficient_file.exists():
         coefficient_file.unlink()
 
-    create_figures(distribution, cross_section)
+    create_figures(distribution, cross_section, spline_predictions)
     manifest = {
         "analysis_status": analysis_status,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -1010,8 +1071,11 @@ def run_analysis() -> dict[str, Any]:
             "ibge_covariates_file": COVARIATES_FILE.name,
             "ibge_covariates_sha256": sha256_file(COVARIATES_FILE),
         },
+        "primary_model": "equal-municipality fractional-logit GLM with 4-df natural cubic spline for median income in eSF",
+        "functional_form_diagnostic": "linear fractional-logit models are reported as sensitivities; natural cubic spline is primary to avoid imposing a linear logit-income relationship",
         "primary_model_failures": primary_failures,
         "model_statuses": model_statuses,
+        "spline_prediction_file": "c5-income-spline-marginal-predictions-2026Q2.csv" if not spline_predictions.empty else None,
         "post_2022_municipalities_without_2022_covariates": POST_CENSUS_MUNICIPALITIES,
         "model_exclusion_rule": (
             "All available C5 periods are described separately. Cross-sectional 2026Q2 "
