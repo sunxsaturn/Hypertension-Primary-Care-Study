@@ -11,7 +11,7 @@ GitHub é a fonte única de verdade. O workflow executa semanalmente e sob deman
 5. Retenção dos extratos C5 agregados, comprimidos, com manifesto e hashes SHA-256.
 6. Validação de esquema, categorias, chaves, contagens e ausência de identificadores pessoais/de equipe.
 7. Testes unitários, compilação e validação estrutural.
-8. GEE binomial separado para eSF e eAP, análise de sensibilidade com renda média, tabelas, figura e relatório.
+8. Análise transversal 2026Q2: fractional logit municipal com spline de renda mediana para eSF; eAP exploratória; sensibilidades lineares, renda média e binomial agrupado; sem inferência temporal.
 9. Commit automático de dados públicos e resultados apenas após sucesso das etapas.
 
 ## Limites científicos e de segurança
@@ -30,12 +30,13 @@ A coleta e a inspeção inicial dos dados ocorreram antes do protocolo v0.4. Por
 
 ## Saídas geradas
 
-- results/c5_descriptive_by_period_type.csv
-- results/c5_municipality_period_panel.csv
-- results/c5_gee_period_effects.csv
-- results/c5_gee_model_coefficients.csv
-- results/c5_analysis_manifest.json
-- results/c5_preliminary_results.md
-- figures/c5_share_otimo_by_period.png
+- results/c5-distribution-by-period-and-team-type.csv
+- results/c5-coverage-by-period-and-team-type.csv
+- results/c5-income-spline-key-percentiles-2026Q2.csv
+- results/c5-income-spline-marginal-predictions-2026Q2.csv
+- results/cross-sectional-model-coefficients-2026Q2.csv
+- results/analysis-run-manifest.json
+- results/c5_cross_sectional_results.md
+- figures/
 
 A geração é integralmente por scripts. Interpretação científica, redação final e aprovação continuam sob responsabilidade do único autor humano.
