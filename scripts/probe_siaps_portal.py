@@ -224,17 +224,114 @@ async def run(output: Path, timeout_ms: int) -> int:
                       return {asset_count: assets.length, excerpts};
                     }""")
 
-                    result["public_quadrimester_options"] = await cofinancing_page.evaluate("""async () => {
-                      const response = await fetch('https://apisiaps.saude.gov.br/api/public/filtros/competencias/ativas');
-                      if (!response.ok) return {http_status: response.status};
-                      const items = await response.json();
-                      return (items || [])
-                        .filter(x => x && x.nuCompetencia)
-                        .map(x => ({
-                          nuCompetencia: x.nuCompetencia,
-                          quadrimestre: Boolean(x.quadrimestre),
-                          keys: Object.keys(x).sort()
-                        }));
+                    // The public consolidated panel uses homologated quadrimesters,
+                    // not the monthly "ativas" competence list.
+                    result["public_homologated_quadrimesters"] = await cofinancing_page.evaluate("""async () => {
+                      const url = 'https://apisiaps.saude.gov.br/api/public/filtros/competencias';
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 12000);
+                      try {
+                        const response = await fetch(url, {signal: controller.signal});
+                        const contentType = response.headers.get('content-type') || '';
+                        const payload = await response.json();
+                        const rows = Array.isArray(payload) ? payload : (payload?.data || []);
+                        return {
+                          status: response.status,
+                          contentType,
+                          count: rows.length,
+                          keys: rows[0] ? Object.keys(rows[0]).sort() : [],
+                          options: rows.map(x => ({
+                            nuQuadrimestre: x.nuQuadrimestre ?? x.nuCompetencia ?? null,
+                            competencia: x.competencia ?? null,
+                            label: x.noCompetencia ?? x.label ?? null
+                          })).filter(x => x.nuQuadrimestre)
+                        };
+                      } catch (error) {
+                        return {error: String(error).slice(0, 500)};
+                      } finally { clearTimeout(timer); }
+                    }""")
+
+                    result["public_c5_indicator_catalogue"] = await cofinancing_page.evaluate("""async () => {
+                      const url = 'https://apisiaps.saude.gov.br/api/public/filtros/componentes';
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 12000);
+                      try {
+                        const response = await fetch(url, {signal: controller.signal});
+                        const payload = await response.json();
+                        const blocks = Array.isArray(payload) ? payload : (payload?.data || []);
+                        return {
+                          status: response.status,
+                          blocks: blocks.map(b => ({
+                            identificador: b.identificador,
+                            componente: b.noComponente,
+                            indicators: (b.equipesAvaliadas || []).flatMap(eq =>
+                              (eq.indicadores || []).map(ind => ({
+                                coTipoIndicador: ind.coTipoIndicador,
+                                codigo: ind.codigo,
+                                noIndicador: ind.noIndicador,
+                                noDimensao: ind.noDimensao
+                              }))
+                            )
+                          }))
+                        };
+                      } catch (error) {
+                        return {error: String(error).slice(0, 500)};
+                      } finally { clearTimeout(timer); }
+                    }""")
+
+                    result["public_c5_single_municipality_test"] = await cofinancing_page.evaluate("""async () => {
+                      const base = 'https://apisiaps.saude.gov.br/api/public';
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 20000);
+                      try {
+                        const comps = await fetch(base + '/filtros/competencias', {signal: controller.signal});
+                        const compPayload = await comps.json();
+                        const compRows = Array.isArray(compPayload) ? compPayload : (compPayload?.data || []);
+                        const candidates = compRows.map(x => x.nuQuadrimestre ?? x.nuCompetencia)
+                          .filter(x => x && /^202[56]Q[1-3]$/.test(String(x)));
+                        const quadrimeter = candidates[candidates.length - 1];
+                        if (!quadrimeter) return {error: 'No 2025/2026 homologated quadrimester found', candidates};
+                        const body = {
+                          uf: ['SP'],
+                          nuQuadrimestre: [String(quadrimeter)],
+                          coMunicipioIbge: ['3550308']
+                        };
+                        const response = await fetch(base + '/componente/indicador-quadrimestre/filtro', {
+                          method: 'POST',
+                          headers: {'Content-Type': 'application/json'},
+                          body: JSON.stringify(body),
+                          signal: controller.signal
+                        });
+                        const payload = await response.json().catch(async () => ({text: (await response.text()).slice(0, 1000)}));
+                        const arrays = payload && typeof payload === 'object'
+                          ? Object.entries(payload).filter(([,value]) => Array.isArray(value))
+                          : [];
+                        const forbidden = [];
+                        const scan = (value, path='') => {
+                          if (Array.isArray(value)) return value.forEach((v,i) => scan(v, path + '[' + i + ']'));
+                          if (value && typeof value === 'object') {
+                            for (const [key,val] of Object.entries(value)) {
+                              if (/cpf|cns|patient|nomePaciente|nascimento|prontuario|coCnes|coEquipe|ine|cnes/i.test(key)) forbidden.push(path + '.' + key);
+                              scan(val, path + '.' + key);
+                            }
+                          }
+                        };
+                        scan(payload);
+                        return {
+                          status: response.status,
+                          bodyKeys: payload && typeof payload === 'object' ? Object.keys(payload).sort() : [],
+                          arrays: arrays.map(([key,value]) => ({
+                            key, count: value.length,
+                            sampleKeys: value[0] && typeof value[0] === 'object' ? Object.keys(value[0]).sort() : []
+                          })),
+                          firstRows: Object.fromEntries(arrays.map(([key,value]) => [key, value.slice(0,2)])),
+                          forbiddenFieldPaths: forbidden.slice(0,50),
+                          quadrimeter,
+                          requestBody: body
+                        };
+                      } catch (error) {
+                        return {error: String(error).slice(0, 1000)};
+                      } finally { clearTimeout(timer); }
                     }""")
 
                     result["public_c5_filter_catalogue"] = await cofinancing_page.evaluate("""async () => {
