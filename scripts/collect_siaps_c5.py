@@ -191,7 +191,10 @@ def integer_count(value: Any, field_name: str) -> int:
     return count
 
 
-def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
+def extract_c5_rows_by_period(
+    payload: Any,
+    quadrimesters: set[str],
+) -> dict[str, list[dict[str, Any]]]:
     if not isinstance(payload, dict):
         raise SourceValidationError("SIAPS filter response must be a JSON object.")
 
@@ -208,7 +211,7 @@ def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
             "SIAPS response lacks the expected conceitoPorIndicadorQualidade array."
         )
 
-    selected: list[dict[str, Any]] = []
+    selected: dict[str, list[dict[str, Any]]] = {period: [] for period in quadrimesters}
     for item in rows:
         if not isinstance(item, dict):
             raise SourceValidationError(
@@ -227,13 +230,11 @@ def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
                 f"C5 code {C5_CODE} returned an unexpected indicator label: {label!r}"
             )
         period = str(item.get("nuQuadrimestre", "")).strip()
-        if period != quadrimester:
-            raise SourceValidationError(
-                f"SIAPS C5 row period {period!r} does not match request {quadrimester!r}."
-            )
+        if period not in quadrimesters:
+            continue
 
         municipality_code = str(item.get("coMunicipioIbge", "")).strip()
-        if not re.fullmatch(r"\d{6}", municipality_code):
+        if not re.fullmatch(r"\\d{6}", municipality_code):
             raise SourceValidationError(
                 f"Invalid six-digit SIAPS municipality code: {municipality_code!r}"
             )
@@ -244,13 +245,20 @@ def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
         if team_type not in {"eSF", "eAP"}:
             raise SourceValidationError(f"Unexpected C5 team type: {team_type!r}")
 
-        selected.append(item)
+        selected[period].append(item)
 
-    if not selected:
+    return selected
+
+
+def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
+    """Filter one period from a public SIAPS aggregate payload."""
+    selected = extract_c5_rows_by_period(payload, {quadrimester})
+    rows = selected[quadrimester]
+    if not rows:
         raise SourceValidationError(
             f"No C5 records returned for homologated quadrimester {quadrimester}."
         )
-    return selected
+    return rows
 
 
 def normalize_c5_rows(
@@ -347,50 +355,116 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
     all_rows: list[dict[str, str]] = []
     raw_files: dict[str, bytes] = {}
     period_summaries: list[dict[str, Any]] = []
+    batches = [periods[index:index + 3] for index in range(0, len(periods), 3)]
+    batch_modes: list[dict[str, Any]] = []
 
-    for period in periods:
-        request_body = {
-            "nuQuadrimestre": [period],
+    def request_and_normalize(
+        batch: list[str],
+        request_body: dict[str, Any],
+        payload: Any,
+        response_status: int,
+        batch_fallback: bool,
+    ) -> None:
+        selected_by_period = extract_c5_rows_by_period(payload, set(batch))
+        missing = [period for period in batch if not selected_by_period.get(period)]
+        if missing:
+            raise SourceValidationError(
+                "SIAPS batch response omitted C5 records for: " + ", ".join(missing)
+            )
+
+        for period in batch:
+            c5_rows = selected_by_period[period]
+            normalized = normalize_c5_rows(c5_rows, period, municipality_map)
+            retrieved_at = datetime.now(timezone.utc).isoformat()
+            raw_document = build_c5_raw_document(
+                period, request_body, c5_rows, retrieved_at_utc=retrieved_at
+            )
+            raw_bytes = (
+                json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\\n"
+            ).encode("utf-8")
+            digest = hashlib.sha256(raw_bytes).hexdigest()
+            raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
+            raw_files[raw_name] = raw_bytes
+
+            municipalities = {row["municipality_ibge_code"] for row in normalized}
+            states = {row["uf"] for row in normalized}
+            team_types = sorted({row["team_type"] for row in normalized})
+            classification_totals = {
+                classification: sum(
+                    int(row["team_count"])
+                    for row in normalized
+                    if row["classification"] == classification
+                )
+                for classification, _ in CLASSIFICATION_FIELDS
+            }
+            period_summaries.append({
+                "quadrimester": period,
+                "http_status": response_status,
+                "request_mode": "batch" if len(batch) > 1 and not batch_fallback else "single_period",
+                "request_batch": batch,
+                "response_sha256": digest,
+                "raw_file": raw_name,
+                "c5_aggregate_rows": len(c5_rows),
+                "normalized_rows": len(normalized),
+                "municipalities": len(municipalities),
+                "states": sorted(states),
+                "state_count": len(states),
+                "team_types": team_types,
+                "classification_team_totals": classification_totals,
+            })
+            all_rows.extend(normalized)
+
+    for batch in batches:
+        body = {
+            "nuQuadrimestre": list(batch),
             "coMunicipioIbge": [],
             "uf": [],
         }
-        response, payload = request_json(session, FILTER_ENDPOINT, body=request_body)
-        c5_rows = filter_c5_rows(payload, period)
-        normalized = normalize_c5_rows(c5_rows, period, municipality_map)
-
-        raw_document = build_c5_raw_document(period, request_body, c5_rows)
-        raw_bytes = (
-            json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\n"
-        ).encode("utf-8")
-        digest = hashlib.sha256(raw_bytes).hexdigest()
-        raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
-        raw_files[raw_name] = raw_bytes
-
-        municipalities = {row["municipality_ibge_code"] for row in normalized}
-        states = {row["uf"] for row in normalized}
-        team_types = sorted({row["team_type"] for row in normalized})
-        classification_totals = {
-            classification: sum(
-                int(row["team_count"])
-                for row in normalized
-                if row["classification"] == classification
+        try:
+            response, payload = request_json(session, FILTER_ENDPOINT, body=body)
+            selected = extract_c5_rows_by_period(payload, set(batch))
+            missing = [period for period in batch if not selected.get(period)]
+            if missing:
+                raise SourceValidationError(
+                    "SIAPS batch response omitted C5 records for: " + ", ".join(missing)
+                )
+            request_and_normalize(
+                batch, body, payload, response.status_code, batch_fallback=False
             )
-            for classification, _ in CLASSIFICATION_FIELDS
-        }
-        period_summaries.append({
-            "quadrimester": period,
-            "http_status": response.status_code,
-            "response_sha256": digest,
-            "raw_file": raw_name,
-            "c5_aggregate_rows": len(c5_rows),
-            "normalized_rows": len(normalized),
-            "municipalities": len(municipalities),
-            "states": sorted(states),
-            "state_count": len(states),
-            "team_types": team_types,
-            "classification_team_totals": classification_totals,
-        })
-        all_rows.extend(normalized)
+            batch_modes.append({
+                "periods": batch,
+                "mode": "batch",
+                "http_status": response.status_code,
+            })
+        except (requests.RequestException, SourceValidationError) as batch_error:
+            if len(batch) == 1:
+                raise
+            # Some SIAPS versions may limit multi-period queries. Fall back to
+            # individual national requests, preserving complete-period coverage.
+            fallback_statuses = []
+            for period in batch:
+                single_body = {
+                    "nuQuadrimestre": [period],
+                    "coMunicipioIbge": [],
+                    "uf": [],
+                }
+                single_response, single_payload = request_json(
+                    session, FILTER_ENDPOINT, body=single_body
+                )
+                request_and_normalize(
+                    [period],
+                    single_body,
+                    single_payload,
+                    single_response.status_code,
+                    batch_fallback=True,
+                )
+                fallback_statuses.append(single_response.status_code)
+            batch_modes.append({
+                "periods": batch,
+                "mode": "individual_fallback",
+                "batch_error": f"{type(batch_error).__name__}: {str(batch_error)[:400]}",
+                "fallback_http_statuses": fallback_statuses,
+            })
 
     keys = [
         (
@@ -412,7 +486,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "indicator_label": C5_LABEL,
         "request_scope": "national public aggregate municipal data; no UF or municipality restriction",
         "request_body_template": {
-            "nuQuadrimestre": ["one homologated period per request"],
+            "nuQuadrimestre": ["up to three homologated periods per request"],
             "coMunicipioIbge": [],
             "uf": [],
         },
@@ -422,11 +496,13 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "ibge_municipalities_available_for_mapping": len(municipality_map),
         "classification_order": [name for name, _ in CLASSIFICATION_FIELDS],
         "period_catalogue": catalogue_manifest,
-        "periods": period_summaries,
+        "request_batches": batch_modes,
+        "periods": sorted(period_summaries, key=lambda item: item["quadrimester"]),
         "total_normalized_rows": len(all_rows),
         "data_scope": "public aggregate municipality × quadrimester × team type × C5 classification counts",
         "person_level_data": False,
         "team_identifiers_included": False,
+        "raw_retention": "Only the source C5 aggregate rows are retained, not unrelated dashboard aggregates or charts.",
         "interpretation": "C5 team classification counts; not individual hypertension control or patient outcomes",
     }
     return all_rows, manifest, raw_files
