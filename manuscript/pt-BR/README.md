@@ -1,15 +1,14 @@
 # Manuscrito em português
 
-O arquivo `introducao-e-metodos-provisorios.md` contém uma primeira versão de trabalho da introdução e dos métodos planejados, com referências recentes e lacunas metodológicas explicitadas.
+O arquivo `introducao-e-metodos-provisorios.md` contém a versão atual de trabalho da introdução e dos métodos, alinhada ao protocolo v0.4.
 
-**Situação:** não é versão para submissão. A exportação agregada C5 do SIAPS ainda não foi obtida e validada; por isso não há resultados, discussão conclusiva ou resumo final.
+**Situação:** rascunho, não pronto para submissão. Os cinco quadrimestres C5 são descritos separadamente, sem inferência longitudinal. A análise da associação renda–C5 é transversal e exploratória no retrato público 2026Q2. Os resultados só serão inseridos após a conclusão da execução reproduzível e dos diagnósticos.
 
-Próximas etapas condicionais:
-1. validar exportação C5 municipal, quadrimestral e por tipo de equipe;
-2. congelar protocolo e plano estatístico;
-3. executar análise reproduzível;
-4. gerar resultados, tabelas e figuras;
-5. redigir discussão, limitações, conclusão e resumo com base nos resultados verificados;
-6. revisar conformidade com as instruções da revista escolhida.
+Próximas etapas internas:
+1. executar e validar o script descritivo/transversal no dataset versionado;
+2. revisar coeficientes, intervalos de confiança e diagnósticos do modelo eSF;
+3. apresentar resultados eAP apenas como exploratórios;
+4. redigir resultados, discussão, limitações, conclusão e resumo a partir das saídas verificáveis;
+5. revisar referências e instruções da revista antes de qualquer submissão.
 
-O manuscrito terá um único autor humano. A declaração de IA, financiamento, conflitos de interesse e demais itens de submissão será concluída somente com informações verificadas.
+O manuscrito terá um único autor humano. As declarações de IA, financiamento, conflitos de interesse e demais itens editoriais serão preenchidos somente com informações verificadas.
