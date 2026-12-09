@@ -2,7 +2,7 @@ name: Repository validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, research/validated-c5-analysis]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -20,6 +20,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install project and analysis dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-automation.txt
       - name: Compile Python modules
         run: python -m compileall -q scripts tests
       - name: Run validation unit tests
