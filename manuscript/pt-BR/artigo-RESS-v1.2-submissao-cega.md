@@ -30,7 +30,7 @@ O desfecho foi obtido do módulo público de Cofinanciamento da APS — Avaliaç
 
 O rendimento nominal mensal domiciliar per capita mediano municipal de 2022 foi obtido da tabela 10295 do Sistema IBGE de Recuperação Automática (SIDRA), variável 13534 [8]. O rendimento médio per capita (variável 13431) foi usado em análise de sensibilidade. A população residente municipal de 2022 veio da tabela 4709 do SIDRA, variável 93 [9]. As covariáveis foram vinculadas por código municipal IBGE de sete dígitos.
 
-Em 2026Q2 havia registros C5 para 5.544 municípios eSF e 1.065 municípios eAP. Boa Esperança do Norte (MT), criado após o Censo 2022, não possuía covariáveis censitárias próprias. Suas contagens foram mantidas nas descrições, sem imputação, e o município foi excluído apenas dos modelos ajustados. As amostras analíticas incluíram 5.543 municípios eSF e 1.064 municípios eAP.
+Em 2026Q2 havia registros C5 para 5.544 municípios eSF e 1.065 municípios eAP. Boa Esperança do Norte (MT), criado após o Censo 2022, não possuía covariáveis censitárias próprias. Suas contagens foram mantidas nas descrições, sem imputação. Nesse quadrimestre, o município tinha duas equipes eSF e duas eAP; essas quatro equipes foram excluídas apenas dos modelos ajustados, que exigiam covariáveis censitárias. As amostras analíticas incluíram 5.543 municípios e 54.966 equipes eSF, e 1.064 municípios e 5.728 equipes eAP.
 
 ### Variáveis e análise estatística
 
@@ -52,7 +52,7 @@ Conforme declaração preliminar do autor, o ChatGPT foi utilizado como apoio t�
 
 A extração reuniu 132.256 linhas normalizadas, agrupadas em 33.064 combinações município × quadrimestre × tipo amplo de equipe. Não foram identificadas chaves duplicadas; as quatro classes estavam presentes em cada grupo validado. As proporções brutas de equipes Ótimo aumentaram entre os períodos observados, mas essa variação é apresentada apenas descritivamente, pois houve alteração metodológica do C5 e reprocessamento do SIAPS em 2026.
 
-A análise ajustada incluiu 5.543 municípios e 54.966 equipes eSF, após exclusão de Boa Esperança do Norte por ausência de covariáveis censitárias próprias. A análise eAP incluiu 1.064 municípios e 5.728 equipes.
+A análise ajustada incluiu 5.543 municípios e 54.966 equipes eSF. Em relação ao total descritivo de 54.968 equipes, duas foram excluídas por pertencerem a Boa Esperança do Norte, município sem covariáveis censitárias próprias. A análise eAP incluiu 1.064 municípios e 5.728 equipes; duas das 5.730 equipes do total descritivo pertenciam ao mesmo município e também foram excluídas dos modelos ajustados.
 
 ### Associação entre renda e classificação C5
 
