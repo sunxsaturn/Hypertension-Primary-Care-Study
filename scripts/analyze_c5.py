@@ -286,21 +286,22 @@ def verify_source_integrity(root: Path = ROOT) -> dict[str, Any]:
 def load_and_validate_inputs(
     c5_path: Path = C5_FILE,
     covariates_path: Path = COVARIATES_FILE,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     if not c5_path.is_file():
         raise FileNotFoundError(f"Validated SIAPS C5 dataset is missing: {c5_path}")
     if not covariates_path.is_file():
         raise FileNotFoundError(f"IBGE covariate table is missing: {covariates_path}")
-    provenance = verify_source_integrity(ROOT)
     if c5_path.resolve() != C5_FILE.resolve() or covariates_path.resolve() != COVARIATES_FILE.resolve():
         raise AnalysisError("Custom input paths are not supported with the repository source manifests.")
+    provenance = verify_source_integrity(ROOT)
     c5 = pd.read_csv(c5_path, dtype={"municipality_ibge_code": "string"})
     cov = pd.read_csv(covariates_path, dtype={"municipality_ibge_code": "string"})
     if len(c5) != provenance["c5_rows_expected"]:
         raise AnalysisError("Processed C5 row count differs from its source manifest.")
     if len(cov) != provenance["ibge_covariate_rows_expected"]:
         raise AnalysisError("Processed IBGE covariate row count differs from its source manifest.")
-    return validate_frames(c5, cov)
+    validated_c5, validated_cov = validate_frames(c5, cov)
+    return validated_c5, validated_cov, provenance
 
 
 def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
@@ -1006,7 +1007,7 @@ def create_figures(
 
 
 def run_analysis() -> dict[str, Any]:
-    c5, cov = load_and_validate_inputs()
+    c5, cov, source_integrity = load_and_validate_inputs()
     frame = build_analysis_frame(c5, cov)
     distribution, coverage = make_descriptive_tables(frame)
     cross_section = build_cross_section(frame, PRIMARY_PERIOD)
@@ -1208,6 +1209,7 @@ def run_analysis() -> dict[str, Any]:
     manifest = {
         "analysis_status": analysis_status,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "source_integrity": source_integrity,
         "primary_analysis_period": PRIMARY_PERIOD,
         "descriptive_periods": list(PERIODS),
         "longitudinal_inference_performed": False,
