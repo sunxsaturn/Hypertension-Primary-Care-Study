@@ -1,0 +1,11 @@
+quadrimester,team_type,municipalities_with_c5,municipalities_with_2022_covariates,municipalities_without_2022_covariates,states_with_c5,teams_classified,municipality_team_type_observations
+2025Q1,eSF,5540,5540,0,27,54417,5540
+2025Q1,eAP,1072,1072,0,25,5837,1072
+2025Q2,eSF,5544,5544,0,27,54680,5544
+2025Q2,eAP,1068,1068,0,25,5807,1068
+2025Q3,eSF,5543,5542,1,27,54961,5543
+2025Q3,eAP,1073,1072,1,25,5859,1073
+2026Q1,eSF,5545,5544,1,27,54968,5545
+2026Q1,eAP,1070,1069,1,25,5778,1070
+2026Q2,eSF,5544,5543,1,27,54968,5544
+2026Q2,eAP,1065,1064,1,25,5730,1065
