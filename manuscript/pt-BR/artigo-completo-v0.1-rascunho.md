@@ -62,7 +62,7 @@ A base pública utilizada apresenta apenas os rótulos amplos eSF e eAP, sem det
 
 ### Exposição principal e covariáveis
 
-A exposição principal foi o rendimento nominal mensal domiciliar per capita mediano municipal do Censo 2022, padronizado em unidades de desvio-padrão (DP). Na amostra municipal disponível, a média foi de R$ 899,45 e o desvio-padrão de R$ 349,04, em valores nominais de julho de 2022. O rendimento médio per capita foi utilizado como especificação alternativa. A macrorregião e o logaritmo da população residente municipal de 2022 foram incluídos como covariáveis de ajuste. O rendimento mediano e o rendimento médio caracterizam nível de renda, não desigualdade de renda.
+A exposição principal foi o rendimento nominal mensal domiciliar per capita mediano municipal do Censo 2022, padronizado em unidades de desvio-padrão (DP). Na amostra municipal disponível, a média foi de R$ 899,35 e o desvio-padrão de R$ 349,08, em valores nominais de julho de 2022. O rendimento médio per capita foi utilizado como especificação alternativa. A macrorregião e o logaritmo da população residente municipal de 2022 foram incluídos como covariáveis de ajuste. O rendimento mediano e o rendimento médio caracterizam nível de renda, não desigualdade de renda.
 
 ### Análise estatística
 
