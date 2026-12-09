@@ -398,13 +398,23 @@ def fit_cross_sectional_model(
 
     import statsmodels.api as sm
 
+    n_observations, n_parameters = exog.shape
+    if n_observations <= n_parameters:
+        raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
+    small_sample_factor = n_observations / (n_observations - n_parameters)
+
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         result = sm.GLM(
             endog,
             exog,
             family=sm.families.Binomial(),
-        ).fit(cov_type="HC3", maxiter=200, tol=1e-8)
+        ).fit(
+            cov_type="HC0",
+            cov_kwds={"scaling_factor": small_sample_factor},
+            maxiter=200,
+            tol=1e-8,
+        )
 
     warning_text = [str(item.message) for item in caught]
     if not bool(getattr(result, "converged", False)):
@@ -434,7 +444,7 @@ def fit_cross_sectional_model(
             "income_measure": income_column,
             "term": str(term),
             "beta_log_odds": beta,
-            "robust_se_hc3": float(standard_errors[index]),
+            "robust_se_hc0_corrected": float(standard_errors[index]),
             "p_value": float(p_values[index]),
             "ci95_lower_beta": lower,
             "ci95_upper_beta": upper,
@@ -453,12 +463,18 @@ def fit_cross_sectional_model(
         "n_observations": int(len(data)),
         "n_municipalities": municipalities,
         "n_teams": int(data["n_teams"].sum()),
-        "covariance_type": "HC3 heteroskedasticity-robust",
+        "covariance_type": "HC0 heteroskedasticity-robust",
+        "covariance_small_sample_scaling_factor": float(small_sample_factor),
+        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
         "deviance": float(result.deviance),
         "pearson_chi2": float(result.pearson_chi2),
         "df_resid": float(result.df_resid),
         "pearson_dispersion": (
             float(result.pearson_chi2 / result.df_resid)
+            if float(result.df_resid) > 0 else None
+        ),
+        "overdispersion_flag": (
+            bool(float(result.pearson_chi2 / result.df_resid) > 1.5)
             if float(result.df_resid) > 0 else None
         ),
         "adjustment_variables": [
@@ -580,17 +596,25 @@ def run_analysis() -> dict[str, Any]:
     primary_failures = []
     for team_type in TEAM_TYPES:
         subset = cross_section[cross_section["team_type"] == team_type].copy()
-        for measure, income_column, primary in (
-            ("median_primary", "income_median_z", True),
-            ("mean_sensitivity", "income_mean_z", False),
+        for measure, income_column in (
+            ("median", "income_median_z"),
+            ("mean", "income_mean_z"),
         ):
-            model_name = f"{team_type}_{measure}_{PRIMARY_PERIOD}"
-            is_primary = team_type == "eSF" and primary
+            is_primary = team_type == "eSF" and measure == "median"
+            model_role = (
+                "primary" if is_primary
+                else "sensitivity" if team_type == "eSF"
+                else "exploratory"
+            )
+            model_name = f"{team_type}_{measure}_{model_role}_{PRIMARY_PERIOD}"
             try:
                 coefficients, status = fit_cross_sectional_model(
                     subset, income_column, model_name
                 )
                 status["primary_model"] = is_primary
+                status["model_role"] = model_role
+                coefficients["primary_model"] = is_primary
+                coefficients["model_role"] = model_role
                 coefficient_frames.append(coefficients)
             except Exception as exc:
                 status = {
@@ -599,6 +623,7 @@ def run_analysis() -> dict[str, Any]:
                     "team_type": team_type,
                     "income_measure": income_column,
                     "primary_model": is_primary,
+                    "model_role": model_role,
                     "status": "not_estimated",
                     "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
                     "n_observations": int(len(subset)),
