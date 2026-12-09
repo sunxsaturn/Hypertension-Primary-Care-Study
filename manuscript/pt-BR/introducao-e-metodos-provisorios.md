@@ -130,6 +130,44 @@ Nos modelos lineares fractional logit para eSF, o rendimento mediano apresentou 
 
 O modelo binomial agrupado, que pondera municípios pelo número de equipes e estima associação para a equipe média, apresentou OR=0,73 para rendimento mediano (IC95% 0,61–0,88; p=0,00065). Contudo, a dispersão de Pearson foi 4,29, indicando sobredispersão importante. Por isso, essa estimativa foi mantida apenas como sensibilidade de estimando e não foi usada como resultado principal. A análise agrupada com rendimento médio apresentou OR=0,94 (IC95% 0,82–1,09; p=0,43).
 
+## Discussão
+
+### Principais achados
+
+Neste estudo ecológico, a associação entre rendimento domiciliar per capita mediano municipal e proporção de equipes eSF classificadas como Ótimo no C5/SIAPS em 2026Q2 foi estatisticamente detectável e não linear na especificação exploratória utilizada. As previsões marginais ajustadas foram mais altas no extremo inferior da distribuição de renda, diminuíram em torno da mediana e apresentaram elevação moderada no extremo superior. O resultado não sustenta uma relação monotônica simples na qual municípios de maior renda tenham necessariamente maior proporção de equipes Ótimo.
+
+A análise eAP apresentou padrão global semelhante, mas deve ser interpretada com maior cautela. A classificação agregada não separa os subtipos 70 e 76, embora o C5 estabeleça regra específica para a prática de visita domiciliar na eAP tipo 76. Assim, o resultado eAP não permite controlar essa diferença de composição.
+
+### Interpretação e relação com a literatura
+
+A literatura brasileira já descreveu desigualdades socioeconômicas no desempenho de equipes da APS. Na avaliação do PMAQ, Kovacs e colaboradores observaram diferenças de desempenho relacionadas ao contexto socioeconômico das equipes e municípios, com variação entre rodadas [2]. Estudos sobre o Previne Brasil e o SISAB também documentaram heterogeneidade territorial em indicadores de acompanhamento da hipertensão [3,5]. Esses antecedentes tornam inadequado interpretar a presente análise como demonstração de que a renda municipal, isoladamente, determina a qualidade do cuidado.
+
+A forma não linear observada pode refletir a combinação de condições territoriais e organizacionais não mensuradas, diferenças na composição das equipes, disponibilidade de profissionais, organização da APS, qualidade e completude dos registros e precisão das estimativas municipais de rendimento. O modelo ajustou por macrorregião e porte populacional, mas não dispõe de medidas municipais comparáveis de todos esses fatores. Portanto, as previsões devem ser lidas como associações ecológicas ajustadas, não como mecanismos explicativos.
+
+O C5 representa práticas assistenciais registradas pelas equipes para pessoas com hipertensão vinculadas. Uma classificação Ótimo não equivale a pressão arterial controlada, adesão terapêutica, redução de eventos cardiovasculares ou melhor resultado clínico individual. A interpretação deve permanecer restrita ao desempenho documental/organizacional definido pelo indicador.
+
+### Comparabilidade temporal
+
+As diferenças brutas nas distribuições de C5 entre 2025Q1 e 2026Q2 foram apresentadas apenas descritivamente. A Nota Metodológica C5 vigente foi assinada em junho de 2026, alterando a elegibilidade de grupos profissionais para aferição da pressão arterial e antropometria. Como o período 2026Q2 abrange maio a agosto e o endpoint não informa qual versão do cálculo foi aplicada a cada competência, não é possível distinguir com segurança mudanças reais no desempenho de alterações na metodologia, no registro ou em reprocessamentos retroativos.
+
+Por essa razão, não foram estimados modelos longitudinais nem tendências temporais. Mesmo a análise transversal de 2026Q2 é exploratória, pois o quadrimestre inclui meses anteriores e posteriores à assinatura da nota vigente. A ausência de metadado sobre a competência exata de implementação constitui uma limitação material da fonte.
+
+### Implicações
+
+Os resultados sugerem que rankings municipais isolados podem ocultar heterogeneidade relevante na relação entre contexto econômico e classificação de equipes. Em estudos futuros, a disponibilidade de versões de cálculo por competência, séries recalculadas sob uma metodologia única e informações municipais adicionais poderia permitir uma análise temporal mais confiável. Para avaliação de impacto clínico, seriam necessários desfechos individuais ou populacionais de controle pressórico, que não são medidos pelo C5 e não fazem parte deste estudo.
+
+## Limitações
+
+Este estudo apresenta limitações importantes. Primeiro, o desenho ecológico não permite inferir associações individuais nem estabelecer causalidade. Segundo, o rendimento domiciliar per capita mediano é uma medida municipal de nível de renda do Censo 2022, derivada do questionário da amostra e sujeita a erro amostral; não é medida direta de desigualdade e pode não representar a situação econômica de 2026. Terceiro, a análise ajustada depende de covariáveis de 2022, e municípios criados posteriormente, como Boa Esperança do Norte, foram mantidos nas descrições sem imputação de valores de outros municípios.
+
+Quarto, o C5 é sensível à qualidade, completude e oportunidade dos registros e não mede diretamente controle pressórico individual ou desfechos clínicos. Quinto, a mudança na elegibilidade de CBOs em junho de 2026, a sobreposição dessa data com 2026Q2 e a falta de identificação da versão aplicada a cada quadrimestre impediram inferência temporal e limitam a interpretação do retrato transversal de 2026Q2. Sexto, a fonte pública não permite distinguir eAP tipos 70 e 76, de modo que a análise eAP é exploratória.
+
+Sétimo, a forma spline foi selecionada após inspeção da associação nos dados e o protocolo não foi congelado prospectivamente; os testes e intervalos apresentados devem ser considerados exploratórios, sujeitos a validação independente em outra extração ou período metodologicamente harmonizado. O modelo binomial agrupado apresentou sobredispersão importante e foi mantido apenas como sensibilidade de estimando. Por fim, possíveis fatores de confusão territoriais e organizacionais não medidos, além da ausência de medidas de composição das equipes e de qualidade de registro, podem explicar parte da associação observada.
+
+## Conclusão
+
+No retrato público do C5/SIAPS referente ao segundo quadrimestre de 2026, o rendimento domiciliar per capita mediano municipal apresentou associação ecológica não linear com a proporção de equipes eSF classificadas como Ótimo. A relação não foi monotônica e não deve ser interpretada como efeito causal da renda ou como medida de controle pressórico individual. A comparação entre quadrimestres foi mantida apenas descritiva devido à alteração metodológica do C5 em 2026 e à falta de identificação da versão aplicada a cada período. Os achados são exploratórios e requerem validação em dados cuja metodologia seja comprovadamente uniforme.
+
 ## Referências
 
 1. Ministério da Saúde (BR). Secretaria de Atenção Primária à Saúde. **Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão**. Publicada em 23 set 2025; atualizada em 2 out 2026. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
