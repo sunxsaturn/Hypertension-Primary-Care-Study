@@ -1,6 +1,6 @@
 {
-  "analysis_status": "descriptive_only_primary_models_not_estimated",
-  "created_at_utc": "2026-12-09T01:23:50.584954+00:00",
+  "analysis_status": "completed_cross_sectional",
+  "created_at_utc": "2026-12-09T01:25:27.169826+00:00",
   "primary_analysis_period": "2026Q2",
   "descriptive_periods": [
     "2025Q1",
@@ -21,22 +21,7 @@
   },
   "primary_model": "equal-municipality fractional-logit GLM with 4-df natural cubic spline for median income in eSF",
   "functional_form_diagnostic": "linear fractional-logit models are reported as sensitivities; natural cubic spline is primary to avoid imposing a linear logit-income relationship",
-  "primary_model_failures": [
-    {
-      "model": "eSF_median_spline_2026Q2",
-      "model_type": "fractional-logit GLM with natural cubic spline",
-      "period": "2026Q2",
-      "team_type": "eSF",
-      "income_measure": "income_median_z",
-      "primary_model": true,
-      "model_role": "primary",
-      "status": "not_estimated",
-      "error": "AnalysisError: eSF_median_spline_2026Q2: linear income term is not represented by the natural spline basis (relative projection error=0.00493).",
-      "n_observations": 5543,
-      "n_municipalities": 5543,
-      "n_teams_described": 54966
-    }
-  ],
+  "primary_model_failures": [],
   "model_statuses": [
     {
       "model": "eSF_median_spline_2026Q2",
@@ -44,13 +29,27 @@
       "period": "2026Q2",
       "team_type": "eSF",
       "income_measure": "income_median_z",
-      "primary_model": true,
-      "model_role": "primary",
-      "status": "not_estimated",
-      "error": "AnalysisError: eSF_median_spline_2026Q2: linear income term is not represented by the natural spline basis (relative projection error=0.00493).",
+      "status": "estimated",
       "n_observations": 5543,
       "n_municipalities": 5543,
-      "n_teams_described": 54966
+      "n_teams_described": 54966,
+      "municipality_weighting": "equal weight per municipality",
+      "income_spline_df": 4,
+      "income_spline_global_wald_chi2": 53.14471664813924,
+      "income_spline_global_wald_df": 4,
+      "income_spline_global_wald_p": 7.947770584725844e-11,
+      "income_spline_nonlinearity_wald_chi2": 43.686087943375014,
+      "income_spline_nonlinearity_wald_df": 3,
+      "income_spline_nonlinearity_wald_p": 1.7596188201062709e-09,
+      "income_linear_projection_relative_error": 1.6745213876069376e-15,
+      "covariance_type": "HC0 heteroskedasticity-robust",
+      "covariance_small_sample_scaling_factor": 1.0001804402742691,
+      "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+      "pearson_dispersion_diagnostic": 0.5882025164225738,
+      "warnings": [],
+      "statsmodels_version": "0.15.0",
+      "primary_model": true,
+      "model_role": "primary"
     },
     {
       "model": "eAP_median_spline_2026Q2",
@@ -58,13 +57,27 @@
       "period": "2026Q2",
       "team_type": "eAP",
       "income_measure": "income_median_z",
-      "primary_model": false,
-      "model_role": "exploratory",
-      "status": "not_estimated",
-      "error": "AnalysisError: eAP_median_spline_2026Q2: linear income term is not represented by the natural spline basis (relative projection error=0.483).",
+      "status": "estimated",
       "n_observations": 1064,
       "n_municipalities": 1064,
-      "n_teams_described": 5728
+      "n_teams_described": 5728,
+      "municipality_weighting": "equal weight per municipality",
+      "income_spline_df": 4,
+      "income_spline_global_wald_chi2": 29.725366912922137,
+      "income_spline_global_wald_df": 4,
+      "income_spline_global_wald_p": 5.566667051553644e-06,
+      "income_spline_nonlinearity_wald_chi2": 20.836215941669625,
+      "income_spline_nonlinearity_wald_df": 3,
+      "income_spline_nonlinearity_wald_p": 0.00011385135557173557,
+      "income_linear_projection_relative_error": 3.2145140083450853e-15,
+      "covariance_type": "HC0 heteroskedasticity-robust",
+      "covariance_small_sample_scaling_factor": 1.0009407337723424,
+      "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+      "pearson_dispersion_diagnostic": 0.7962040738387285,
+      "warnings": [],
+      "statsmodels_version": "0.15.0",
+      "primary_model": false,
+      "model_role": "exploratory"
     },
     {
       "model": "eSF_median_linear_fractional_2026Q2",
@@ -217,7 +230,7 @@
       "model_role": "team_weighted_estimand_sensitivity"
     }
   ],
-  "spline_prediction_file": null,
+  "spline_prediction_file": "c5-income-spline-marginal-predictions-2026Q2.csv",
   "post_2022_municipalities_without_2022_covariates": {
     "5101837": {
       "municipality_name": "Boa Esperança do Norte - MT",
