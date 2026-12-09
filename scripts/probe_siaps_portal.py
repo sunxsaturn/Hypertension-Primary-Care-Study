@@ -279,7 +279,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                       } finally { clearTimeout(timer); }
                     }""")
 
-                    // Obtain the public territorial catalogues used by the SIAPS UI.
+                    # Obtain the public territorial catalogues used by the SIAPS UI.
                     result["public_uf_catalogue"] = await cofinancing_page.evaluate("""async () => {
                       const controller = new AbortController();
                       const timer = setTimeout(() => controller.abort(), 12000);
