@@ -4,11 +4,13 @@
 
 URL: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
 
-## Conceito
+## Conceito e nível de mensuração
 
-O C5 monitora o cuidado da pessoa com hipertensão na APS por meio de boas práticas registradas. A nota metodológica descreve atualização mensal dos registros e avaliação quadrimestral. A granularidade técnica do indicador é a equipe identificada pelo INE.
+O C5 monitora o cuidado contínuo de pessoas com hipertensão na APS por meio de práticas assistenciais registradas para pessoas vinculadas às equipes. A nota metodológica descreve atualização dos registros e avaliação quadrimestral. O cálculo de origem é realizado no nível da equipe; a identificação técnica de equipe no sistema não será extraída nem utilizada neste estudo.
 
-O indicador não é uma medida direta de pressão arterial controlada nem um desfecho clínico. A pontuação depende de práticas assistenciais registradas e pode ser influenciada por qualidade, atraso ou completude da documentação.
+A classificação do C5 é um resultado derivado de práticas registradas no acompanhamento de pessoas hipertensas vinculadas à equipe. O desfecho deste projeto é ainda mais agregado: contagens públicas de equipes nas quatro categorias de classificação por município, quadrimestre e tipo amplo de equipe (eSF/eAP). O estudo não recebe nem reconstrói registros individuais, pontuações individuais, prontuários ou identificadores de equipes.
+
+O C5 não é uma medida direta da pressão arterial controlada de cada pessoa, não estima prevalência, adesão terapêutica ou eventos clínicos. Sua mensuração depende da documentação assistencial e pode ser afetada por atraso, incompletude ou mudanças na regra de extração.
 
 ## Quatro boas práticas
 
@@ -57,3 +59,16 @@ O estudo **não** poderá estimar:
 ## Controle de versão
 
 Antes do congelamento do protocolo, arquivar no repositório a cópia da nota metodológica efetivamente utilizada, registrar data de acesso e SHA-256. Se a nota mudar, registrar a versão e avaliar se é necessária análise por período ou uma regra de harmonização.
+
+
+## Fonte pública utilizada no projeto
+
+O endpoint público identificado para o relatório de Cofinanciamento da APS — Avaliação é:
+
+`POST https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro`
+
+A resposta de teste para C5 utiliza o array `conceitoPorIndicadorQualidade`, selecionando `coTipoIndicador=104` e o rótulo “Cuidado da Pessoa com Hipertensão”. A estrutura agregada apresenta código municipal SIAPS de seis dígitos, UF, quadrimestre, tipo amplo de equipe (`eSF` ou `eAP`) e contagens para cada uma das quatro classificações. O código municipal é vinculado ao código IBGE de sete dígitos por correspondência unívoca na tabela municipal de 2022 e conferência da UF.
+
+O esquema observado não distingue subtipos de eAP 70 e 76. Portanto, não se deve atribuir uma classificação ou regra específica a esses subtipos a partir do agregado eAP. A exceção de pontuação para eAP tipo 76 é descrita como limitação do nível agregado.
+
+A identificação do endpoint e uma resposta de teste HTTP 200 não substituem a validação da série longitudinal. O conjunto será considerado apto somente depois de confirmar os cinco quadrimestres, a cobertura por município/tipo, ausência de chaves duplicadas, categorias exaustivas e integridade dos arquivos brutos e processados.
