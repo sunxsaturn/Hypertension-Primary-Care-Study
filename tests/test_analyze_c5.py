@@ -165,7 +165,8 @@ class C5AnalysisTests(unittest.TestCase):
 
     def test_metadata_mismatch_is_rejected(self) -> None:
         c5, cov = self.frames()
-        cov.loc[cov["municipality_ibge_code"] == "1100000", "uf"] = "AC"
+        code = str(cov.iloc[0]["municipality_ibge_code"])
+        c5.loc[c5["municipality_ibge_code"] == code, "uf"] = "AC"
         with self.assertRaisesRegex(module.AnalysisError, "uf values disagree"):
             module.validate_frames(c5, cov)
 
