@@ -1,6 +1,6 @@
 # Manuscrito provisório — introdução e métodos planejados
 
-> **Status editorial:** rascunho de trabalho. O endpoint público do C5 foi identificado e uma consulta nacional de teste foi inspecionada; a coleta longitudinal dos cinco quadrimestres ainda precisa terminar e passar pelas validações de cobertura, consistência e comparabilidade. Este documento não contém resultados nem conclusões analíticas e não é uma versão para submissão.
+> **Status editorial:** rascunho de trabalho. A coleta pública C5 foi concluída para cinco quadrimestres e passou pelas validações estruturais de cobertura, chaves e contagens. A análise descritiva e os modelos ajustados estão em execução/validação; este documento ainda não contém resultados inferenciais nem conclusões e não é uma versão para submissão.
 
 ## Título provisório
 
@@ -26,7 +26,7 @@ Será conduzido um estudo observacional ecológico longitudinal, com estrutura d
 
 ### Fontes de dados
 
-O desfecho será obtido do módulo público de Cofinanciamento da APS — Avaliação, relatório “Qualidade – Conceito Obtido por Indicador”. O manual descreve filtros por quadrimestre, UF e município e exportação de resultados agregados [7]. O endpoint público de consulta agregada foi identificado; o indicador C5 é selecionado pelo código 104 e pelo rótulo “Cuidado da Pessoa com Hipertensão”. A coleta longitudinal está em validação; só serão incluídos os períodos com resposta real, chaves e contagens verificadas. Não haverá acesso a áreas restritas, autenticação privilegiada, dados nominais ou identificadores de equipes/pessoas.
+O desfecho será obtido do módulo público de Cofinanciamento da APS — Avaliação, relatório “Qualidade – Conceito Obtido por Indicador”. O manual descreve filtros por quadrimestre, UF e município e exportação de resultados agregados [7]. O endpoint público de consulta agregada foi identificado; o indicador C5 é selecionado pelo código 104 e pelo rótulo “Cuidado da Pessoa com Hipertensão”. A coleta foi concluída para os cinco quadrimestres de 2025Q1 a 2026Q2. Todas as 27 UFs responderam em cada período, resultando em 132.256 linhas normalizadas e 135 arquivos brutos C5 gzip, acompanhados de manifesto e hashes. Os municípios com C5 variaram de 5.567 a 5.570 por período. Não haverá acesso a áreas restritas, autenticação privilegiada, dados nominais ou identificadores de equipes/pessoas.
 
 A exposição socioeconômica será obtida da tabela 10295 do Sistema IBGE de Recuperação Automática (SIDRA), Censo Demográfico de 2022, variável 13534, correspondente ao rendimento nominal mensal domiciliar per capita mediano, selecionando as categorias totais de sexo, cor ou raça e grupo de idade. O rendimento médio per capita (variável 13431) será considerado em análise complementar. A coleta automatizada da fonte pública já foi validada para 5.570 municípios, sem valores ausentes nas duas variáveis. Os valores são nominais, referidos a julho de 2022, e derivam do questionário da amostra do Censo; suas limitações de precisão serão consideradas.
 
