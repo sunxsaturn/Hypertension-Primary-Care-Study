@@ -320,6 +320,26 @@ def create_session() -> Any:
     return session
 
 
+def build_c5_raw_document(
+    quadrimester: str,
+    request_body: dict[str, Any],
+    c5_rows: list[dict[str, Any]],
+    retrieved_at_utc: str | None = None,
+) -> dict[str, Any]:
+    """Retain the source C5 aggregate rows only, not unrelated dashboard components."""
+    return {
+        "source_url": FILTER_ENDPOINT,
+        "screen": PUBLIC_SCREEN,
+        "retrieved_at_utc": retrieved_at_utc or datetime.now(timezone.utc).isoformat(),
+        "request_body": request_body,
+        "array": "conceitoPorIndicadorQualidade",
+        "indicator_code": C5_CODE,
+        "indicator_label": C5_LABEL,
+        "quadrimester": quadrimester,
+        "records": c5_rows,
+    }
+
+
 def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes]]:
     session = create_session()
     periods, catalogue_manifest = discover_homologated_quadrimesters(session)
@@ -339,8 +359,9 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         c5_rows = filter_c5_rows(payload, period)
         normalized = normalize_c5_rows(c5_rows, period, municipality_map)
 
+        raw_document = build_c5_raw_document(period, request_body, c5_rows)
         raw_bytes = (
-            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+            json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\n"
         ).encode("utf-8")
         digest = hashlib.sha256(raw_bytes).hexdigest()
         raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"

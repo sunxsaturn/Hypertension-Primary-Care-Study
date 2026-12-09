@@ -65,6 +65,20 @@ class SiapsC5Tests(unittest.TestCase):
             "graficos": [],
         }
 
+    def test_raw_document_preserves_only_filtered_c5_rows(self) -> None:
+        rows = module.filter_c5_rows(self.payload, "2026Q2")
+        document = module.build_c5_raw_document(
+            "2026Q2",
+            {"nuQuadrimestre": ["2026Q2"], "coMunicipioIbge": [], "uf": []},
+            rows,
+            retrieved_at_utc="2026-12-09T00:00:00+00:00",
+        )
+        self.assertEqual(document["array"], "conceitoPorIndicadorQualidade")
+        self.assertEqual(len(document["records"]), 2)
+        self.assertTrue(all(int(row["coTipoIndicador"]) == 104 for row in document["records"]))
+        self.assertNotIn("classificacaoFinalComponente", document)
+        self.assertNotIn("graficos", document)
+
     def test_filters_only_c5_rows(self) -> None:
         rows = module.filter_c5_rows(self.payload, "2026Q2")
         self.assertEqual(len(rows), 2)
