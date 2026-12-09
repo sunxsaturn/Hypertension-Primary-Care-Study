@@ -47,7 +47,7 @@ This study therefore analyzes **the distribution of team classifications**, not 
 7. Document every AI-assisted contribution and verify factual claims against primary sources.
 8. Do not declare the manuscript publication-ready while material data, methodological, or validation issues remain.
 
-See protocol/protocol-v0.3-draft.md, docs/temporal-comparability-review.md, docs/c5-indicator-definition.md, docs/data-source-register.md, and docs/ethics-and-governance.md.
+See protocol/protocol-v0.4-draft.md, docs/temporal-comparability-review.md, docs/c5-indicator-definition.md, docs/data-source-register.md, and docs/ethics-and-governance.md.
 
 
 ## Originality direction
