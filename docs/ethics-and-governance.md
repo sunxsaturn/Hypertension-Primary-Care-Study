@@ -19,9 +19,9 @@ O Ofício Circular nº 12/2023/CONEP orienta a aplicação do artigo 26 quando o
 6. Interromper a inclusão de qualquer fonte cuja natureza pública/agregada não possa ser comprovada.
 
 ## Conclusão do desenho
-Enquanto todas as condições forem mantidas, o estudo foi desenhado para enquadramento nas hipóteses de dispensa do art. 26, II e V, da Resolução CNS nº 674/2022. Não será submetido ao CEP/CONEP se todos os procedimentos permanecerem exclusivamente nesse escopo.
+O desenho foi delimitado para utilizar apenas informações de acesso público e dados já agregados sem possibilidade de identificação individual, hipóteses descritas no art. 26, II e V, da Resolução CNS nº 674/2022. Esse enquadramento não é aprovação ética nem uma decisão formal de dispensa emitida por CEP/CONEP; a aplicabilidade deve ser confirmada diante das regras da instituição responsável e da revista escolhida antes da submissão. Não se deve afirmar que houve aprovação ou dispensa formal sem documento correspondente.
 
-Isto não é uma aprovação ética nem decisão emitida por CEP/CONEP. Se fonte, granularidade ou procedimentos mudarem, o enquadramento será reavaliado antes do uso. Exigência documental de revista/instituição será verificada separadamente.
+Se fonte, granularidade ou procedimentos mudarem, o enquadramento será reavaliado antes do uso. Qualquer solicitação de documento por revista/instituição deverá ser atendida por meio da avaliação institucional pertinente, e não por declaração produzida automaticamente.
 
 ## Proteção no GitHub
 - Somente dados públicos agregados no repositório.
