@@ -56,7 +56,7 @@ Boa Esperança do Norte (MT; código IBGE 5101837), criado em 2025, não possui 
 
 A população da análise de associação foi composta pelos municípios com registro C5 público e válido em 2026Q2 e covariáveis municipais do Censo 2022 disponíveis. A base C5 inclui municípios que não dispõem de covariáveis do Censo 2022, os quais permaneceram nas descrições. Ausência de resultado municipal não foi codificada como zero.
 
-Foram incluídas apenas observações cuja origem pública, natureza agregada, classificação, município, período e tipo de equipe pudessem ser verificados. Não foram utilizados dados individuais, nominais, identificadores de pessoas ou informações de acesso restrito.
+Foram incluídas apenas observações cuja origem pública, natureza agregada, classificação, município, período e tipo de equipe pudessem ser verificados. Não foram utilizados dados individuais, nominais, identificadores de pessoas ou informações de acesso restrito. Não foi realizado cálculo amostral a priori, pois a população elegível foi definida pela inclusão exaustiva dos registros municipais públicos disponíveis no recorte especificado e com covariáveis censitárias próprias.
 
 ### Desfecho
 
@@ -72,13 +72,17 @@ A exposição principal foi o rendimento nominal mensal domiciliar per capita me
 
 Inicialmente, foram descritas a cobertura municipal e a distribuição das quatro classificações por quadrimestre e tipo de equipe. Essas tabelas não foram utilizadas para testar tendência ou estimar mudança temporal.
 
-Para o retrato de 2026Q2, o modelo principal exploratório foi uma regressão logística fracionária (fractional logit) da proporção municipal de equipes eSF classificadas como Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana padronizada foi modelada por spline cúbico natural com quatro graus de liberdade, com ajuste por macrorregião e logaritmo da população residente de 2022. A covariância foi estimada por HC0 robusta, com fator de correção n/(n−1). A ponderação igual responde à pergunta sobre o município médio, sem permitir que municípios com mais equipes determinem desproporcionalmente o resultado.
+A regressão logística fracionária modela a média condicional de uma resposta limitada ao intervalo entre zero e um por meio de uma função de ligação apropriada, sem exigir transformação ad hoc das proporções nos limites; a especificação de quasi-verossimilhança segue a abordagem de Papke e Wooldridge [11]. Para o retrato de 2026Q2, o modelo principal exploratório foi uma regressão logística fracionária (fractional logit) da proporção municipal de equipes eSF classificadas como Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana padronizada foi modelada por spline cúbico natural com quatro graus de liberdade, com ajuste por macrorregião e logaritmo da população residente de 2022. A covariância foi estimada por HC0 robusta, com fator de correção n/(n−1). A ponderação igual responde à pergunta sobre o município médio, sem permitir que municípios com mais equipes determinem desproporcionalmente o resultado.
 
 A forma spline foi adotada após inspeção dos dados e avaliação de especificações lineares; como essa escolha ocorreu após a inspeção e o protocolo não foi congelado prospectivamente, os resultados permanecem exploratórios. Foram apresentados o teste de Wald conjunto da spline e as proporções municipais ajustadas nos percentis 5, 25, 50, 75 e 95 do rendimento, com IC95%.
 
 O fractional logit linear com renda mediana foi utilizado como sensibilidade de forma funcional, e o modelo linear com rendimento médio como sensibilidade de exposição. Modelos spline e lineares em eAP foram exploratórios, dada a impossibilidade de distinguir os subtipos 70 e 76. Como sensibilidade de estimando, foram ajustados modelos binomiais agrupados para contagens Ótimo versus demais classificações, ponderando municípios pelo número de equipes. Essa sensibilidade estima associação para a equipe média e foi apresentada separadamente, não como substituta do modelo principal.
 
 Foram avaliados o posto completo da matriz de desenho, convergência, finitude dos coeficientes e erros-padrão, intervalos de confiança e estabilidade das estimativas. A dispersão de Pearson foi relatada nos modelos binomiais agrupados. Não foi feita inferência causal ou individual. Os valores de p e intervalos de confiança são exploratórios; não houve correção para multiplicidade das especificações.
+
+### Potenciais fontes de viés
+
+A validação automatizada de códigos municipais, chaves, categorias, contagens e correspondência territorial foi utilizada para reduzir erros de processamento e vinculação. A ausência de registro público não foi convertida em zero, e não foram imputadas covariáveis para municípios sem estimativa censitária própria. A análise ajustou por macrorregião e porte populacional, mas permanece sujeita a confundimento residual, erro amostral das estimativas municipais de renda, diferenças na composição das equipes e variações na qualidade e oportunidade dos registros. A alteração metodológica do C5 e o reprocessamento do SIAPS são tratados como fontes de incerteza da mensuração, não como mudanças comprovadas no cuidado.
 
 ### Ética e governança
 
@@ -88,7 +92,7 @@ O protocolo utilizou exclusivamente informações públicas e agregadas, sem rec
 
 Os dados brutos públicos foram preservados com URL, data de acesso, filtros, metadados e hashes SHA-256. A preparação das covariáveis, validações, análises, tabelas e figuras foi executada por scripts versionados. Nenhum dado, resultado, DOI ou referência deve ser considerado validado sem conferência da fonte correspondente.
 
-O artigo prevê um único autor humano, responsável pelas decisões científicas, pela verificação das fontes, pela interpretação, pela integridade e pela aprovação final. Ferramentas de inteligência artificial auxiliaram programação, organização, análise e edição linguística; não são autoras nem foram apresentadas como segundo avaliador independente. A descrição final de contribuições deverá refletir as atividades efetivamente verificadas e aprovadas pelo autor.
+O relato foi organizado com o checklist STROBE para estudos transversais como orientação de transparência, sem tratar a diretriz como instrumento de avaliação da qualidade metodológica ou substituto da validação científica [12]. O artigo prevê um único autor humano, responsável pelas decisões científicas, pela verificação das fontes, pela interpretação, pela integridade e pela aprovação final. Ferramentas de inteligência artificial auxiliaram programação, organização, análise e edição linguística; não são autoras nem foram apresentadas como segundo avaliador independente. A descrição final de contribuições deverá refletir as atividades efetivamente verificadas e aprovadas pelo autor.
 
 ## Resultados
 
@@ -96,11 +100,11 @@ O artigo prevê um único autor humano, responsável pelas decisões científica
 
 A extração pública do SIAPS foi realizada em 09/12/2026 para cinco quadrimestres (2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2). Houve resposta das 27 unidades federativas em cada período. Foram arquivados 135 extratos públicos filtrados para o indicador C5 e gerada uma base normalizada com 132.256 linhas, correspondentes a município, quadrimestre, tipo amplo de equipe e classificação. Os arquivos brutos, os dados derivados e seus hashes SHA-256 estão versionados no repositório.
 
-As covariáveis municipais do Censo 2022 foram obtidas para rendimento domiciliar per capita mediano e médio e população residente. Boa Esperança do Norte (MT), município criado após o Censo 2022, permaneceu nas descrições do C5, mas não recebeu covariáveis imputadas de outro município. Por esse motivo, a análise ajustada de 2026Q2 incluiu 5.543 municípios eSF e 1.064 municípios eAP.
+As covariáveis municipais do Censo 2022 foram obtidas para rendimento domiciliar per capita mediano e médio e população residente. Boa Esperança do Norte (MT), município criado após o Censo 2022, permaneceu nas descrições do C5, mas não recebeu covariáveis imputadas de outro município. No recorte de 2026Q2, havia registros C5 para 5.544 municípios eSF e 1.065 municípios eAP; Boa Esperança do Norte foi a única localidade sem covariáveis censitárias e foi excluída apenas dos modelos ajustados. Assim, a análise ajustada incluiu 5.543 municípios eSF e 1.064 municípios eAP.
 
 ### Distribuição descritiva das classificações
 
-A proporção bruta de equipes classificadas como Ótimo aumentou nas extrações sucessivas: entre eSF, de 28,9% em 2025Q1 para 52,9% em 2026Q2; entre eAP, de 33,3% para 61,8%. As contagens e proporções completas estão apresentadas na Tabela 1.
+As proporções brutas observadas de equipes classificadas como Ótimo foram de 28,9% nas eSF e 33,3% nas eAP em 2025Q1, e de 52,9% e 61,8%, respectivamente, em 2026Q2. As contagens e proporções completas estão apresentadas na Tabela 1; os valores são apresentados lado a lado apenas descritivamente.
 
 **Tabela 1. Proporção bruta de equipes classificadas como Ótimo por quadrimestre e tipo de equipe.**
 
@@ -113,6 +117,10 @@ A proporção bruta de equipes classificadas como Ótimo aumentou nas extraçõe
 | 2026Q2 | 54.968 | 29.101 (52,9%) | 5.730 | 3.542 (61,8%) |
 
 Essas diferenças são exclusivamente descritivas. Não foram interpretadas como melhora temporal do cuidado, pois a Nota Metodológica C5 foi alterada em junho de 2026, o período 2026Q2 atravessa a data de assinatura e a fonte pública não identifica a versão do cálculo aplicada a cada quadrimestre. A extração foi posterior ao reprocessamento SIAPS 2.2 de 2026Q2, cujo efeito específico sobre C5 não foi discriminado [7].
+
+### Seleção e tamanho da população analítica
+
+No segundo quadrimestre de 2026, havia registros C5 públicos para 5.544 municípios eSF e 1.065 municípios eAP. Um município, Boa Esperança do Norte (MT), não possuía covariáveis próprias do Censo 2022 e foi excluído apenas das análises ajustadas. As amostras analíticas compreenderam 5.543 municípios eSF e 1.064 municípios eAP. O modelo principal eSF abrangeu 54.966 equipes classificadas; o modelo exploratório eAP, 5.728 equipes. A ausência de registro C5 em outros municípios não foi tratada como ausência de equipes nem como desempenho zero.
 
 ### Associação municipal entre renda e classificação C5 em 2026Q2
 
@@ -172,6 +180,8 @@ Quarto, o C5 é sensível à qualidade, completude e oportunidade dos registros 
 
 Sétimo, a forma spline foi selecionada após inspeção da associação nos dados e o protocolo não foi congelado prospectivamente; os testes e intervalos apresentados devem ser considerados exploratórios, sujeitos a validação em outra extração ou período metodologicamente harmonizado. O modelo binomial agrupado apresentou sobredispersão importante e foi mantido apenas como sensibilidade de estimando. Por fim, possíveis fatores de confusão territoriais e organizacionais não medidos, além da ausência de medidas de composição das equipes e de qualidade de registro, podem explicar parte da associação observada.
 
+A generalização é restrita aos municípios com classificação pública C5 e covariáveis censitárias disponíveis no retrato de 2026Q2. Os resultados não podem ser extrapolados para pessoas com hipertensão, profissionais individuais, equipes sem classificação pública ou períodos calculados sob versões metodológicas diferentes.
+
 ### Implicações
 
 Os resultados sugerem que rankings municipais isolados podem ocultar heterogeneidade relevante na relação entre contexto econômico e classificação de equipes. Em estudos futuros, a disponibilidade de versões de cálculo por competência, séries recalculadas sob uma metodologia única e informações municipais adicionais poderia permitir uma análise temporal mais confiável. Para avaliação de impacto clínico, seriam necessários desfechos individuais ou populacionais de controle pressórico, que não são medidos pelo C5 e não fazem parte deste estudo.
@@ -219,3 +229,7 @@ No retrato público do C5/SIAPS referente ao segundo quadrimestre de 2026, o ren
 9. Instituto Brasileiro de Geografia e Estatística. **SIDRA: Tabela 4709 — população residente**. Censo Demográfico 2022. Disponível em: https://sidra.ibge.gov.br/tabela/4709.
 
 10. Brasil. Conselho Nacional de Saúde. Resolução nº 674, de 6 de maio de 2022. Dispõe sobre a tipificação da pesquisa e a tramitação dos protocolos de pesquisa no Sistema CEP/CONEP. Disponível em: https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2022/resolucao-no-674.pdf.
+
+11. Papke LE, Wooldridge JM. Econometric methods for fractional response variables with an application to 401(k) plan participation rates. *J Appl Econometrics*. 1996;11(6):619–632. doi:10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1.
+
+12. von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP; STROBE Initiative. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *Lancet*. 2007;370(9596):1453–1457. doi:10.1016/S0140-6736(07)61602-X.
