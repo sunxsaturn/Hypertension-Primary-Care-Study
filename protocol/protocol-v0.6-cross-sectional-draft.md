@@ -92,7 +92,7 @@ Renda e população municipais foram coletadas da API pública SIDRA do IBGE e v
 
 ## 10. Ética, autoria e IA
 
-O desenho utiliza exclusivamente informação pública e agregada, sem recrutamento, intervenção, contato, prontuários, microdados ou identificadores pessoais. O enquadramento pretendido é o art. 26, incisos II e V, da Resolução CNS nº 674/2022, condicionado à manutenção integral desse escopo. Isso não constitui decisão formal de CEP/CONEP. Qualquer uso de dados individuais, restritos ou identificáveis interromperá o projeto até nova avaliação.
+O estudo utiliza exclusivamente informações de acesso público e dados já disponibilizados de forma agregada, sem possibilidade de identificação individual, sem recrutamento, intervenção, contato, prontuários, microdados ou identificadores pessoais. Mantido integralmente esse escopo, aplica-se a dispensa de apreciação pelo Sistema CEP/CONEP prevista nos incisos II e V do art. 26 da Resolução CNS nº 674/2022. O Ofício Circular nº 12/2023/CONEP esclarece que todos os procedimentos do protocolo devem se enquadrar integralmente em um ou mais incisos do art. 26. Não houve submissão nem parecer individual de CEP/CONEP; a dispensa normativa não equivale a aprovação nem a certificado emitido por comitê. Qualquer uso de dados restritos, individuais ou potencialmente identificáveis interromperá o projeto para reavaliação do enquadramento antes de prosseguir.
 
 O artigo terá um único autor humano, responsável por decisões científicas, validação das fontes, interpretação, integridade e aprovação final. IA pode auxiliar tarefas técnicas e de linguagem, mas não será autora nem segundo avaliador independente.
 
