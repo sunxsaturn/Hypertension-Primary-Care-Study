@@ -1,6 +1,6 @@
 # Plano de análise estatística — versão revisada
 
-**Status:** os dados públicos agregados do C5 e as covariáveis municipais do IBGE foram coletados e validados estruturalmente. Os cinco quadrimestres são apresentados separadamente, sem inferência temporal. A análise de associação é transversal, no retrato oficial publicado para 2026Q2.
+**Status:** os dados públicos agregados do C5 e as covariáveis municipais do IBGE foram coletados e validados estruturalmente. Os cinco quadrimestres são descritos separadamente, sem inferência temporal. A análise de associação é transversal, no retrato oficial publicado para 2026Q2. Como a forma funcional foi avaliada após a inspeção dos dados, os modelos são exploratórios e não representam análise confirmatória pré-registrada.
 
 ## Decisão de comparabilidade temporal
 
@@ -26,16 +26,17 @@ Boa Esperança do Norte (MT; IBGE 5101837), criado em 2025, permanece em todas a
 
 ## Hierarquia e estimandos dos modelos
 
-**Modelo inferencial primário:** fractional logit (regressão logística fracionária) para a proporção de equipes eSF Ótimo em cada município, com uma observação por município e peso igual para todos os municípios. Inclui rendimento mediano padronizado, macrorregião e log(população 2022); covariância sandwich HC0 com fator de escala n/(n-1), conforme documentado para GLM no statsmodels 0.15.0.
+**Modelo primário exploratório:** fractional logit (regressão logística fracionária) da proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana entra como spline cúbico natural com quatro graus de liberdade; os ajustes são macrorregião e log(população 2022). A covariância sandwich HC0 recebe correção de pequena amostra (n/(n-p)).
 
-Essa especificação corresponde à pergunta municipal: como varia a proporção de equipes classificadas como Ótimo entre municípios com diferentes níveis de rendimento, sem deixar que municípios com mais equipes dominem a estimativa apenas pelo tamanho do denominador.
+A forma spline foi adotada após os diagnósticos funcionais da especificação linear indicarem curvatura (termo quadrático significativo e melhor ajuste da spline). Como essa escolha foi feita após a inspeção dos dados e o protocolo não foi congelado prospectivamente, o resultado será descrito como exploratório, não confirmatório. O script relata o teste de Wald conjunto dos termos da spline e gera proporções municipais ajustadas nos percentis 5, 25, 50, 75 e 95 do rendimento, com IC95%.
 
 **Sensibilidades e análises secundárias:**
-- fractional logit eSF usando rendimento médio;
-- fractional logit eAP usando rendimento mediano e médio, sempre exploratórios;
-- regressão binomial agrupada eSF com rendimento mediano e médio, ponderada pelo número de equipes classificadas no município. Essa especificação estima uma associação para a equipe média, não para o município médio; será rotulada como sensibilidade de estimando e não substitui o modelo primário.
+- fractional logit linear eSF com rendimento mediano (sensibilidade de forma funcional);
+- fractional logit linear eSF com rendimento médio (sensibilidade de exposição);
+- spline e fractional logit linear eAP, sempre exploratórios;
+- regressão binomial agrupada eSF com rendimento mediano e médio, ponderada pelo número de equipes classificadas. Essa especificação estima associação para a equipe média, não para o município médio; será rotulada como sensibilidade de estimando e não substituirá a análise municipal.
 
-O modelo binomial agrupado apresentou sobredispersão de Pearson elevada na primeira execução (aproximadamente 4,3 em eSF), reforçando a necessidade de não tratar sua estimativa como intercambiável com a análise de peso igual por município. O script registra dispersão, convergência, coeficientes, erros-padrão e IC95%.
+O modelo binomial agrupado apresentou sobredispersão de Pearson elevada na execução inicial (aproximadamente 4,3 em eSF). A estimativa ponderada não será tratada como intercambiável com a análise de peso igual por município. O script registra dispersão, convergência, coeficientes, erros-padrão e IC95%.
 
 ## Diagnósticos e critérios de aceitação
 
@@ -45,7 +46,7 @@ O modelo binomial agrupado apresentou sobredispersão de Pearson elevada na prim
 4. Conferir matriz de desenho sem deficiência de posto e pelo menos 30 municípios por modelo.
 5. Exigir convergência, estimativas e erros-padrão finitos e intervalos de confiança calculáveis.
 6. Registrar modelos não estimados em vez de ocultar falhas; um modelo eAP instável não será reportado como confirmatório.
-7. Relatar explicitamente o esquema de ponderação/estimando de cada modelo.
+7. Relatar explicitamente o esquema de ponderação/estimando de cada modelo e o teste conjunto da spline.
 8. Produzir todas as tabelas, figuras e resultados por script, sempre com hashes dos dados de entrada.
 
 A análise é ecológica e não estima controle pressórico individual, prevalência, adesão terapêutica ou efeito causal.
