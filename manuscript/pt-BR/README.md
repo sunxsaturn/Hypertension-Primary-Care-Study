@@ -1,14 +1,16 @@
 # Manuscrito em português
 
-O arquivo `introducao-e-metodos-provisorios.md` contém a versão atual de trabalho da introdução e dos métodos, alinhada ao protocolo v0.4.
+O arquivo `introducao-e-metodos-provisorios.md` agora contém a introdução, métodos, resultados, discussão, limitações e conclusão preliminares, alinhados ao protocolo v0.4 e às saídas reproduzíveis de dezembro de 2026.
 
-**Situação:** rascunho, não pronto para submissão. Os cinco quadrimestres C5 são descritos separadamente, sem inferência longitudinal. A análise da associação renda–C5 é transversal e exploratória no retrato público 2026Q2. Os resultados só serão inseridos após a conclusão da execução reproduzível e dos diagnósticos.
+**Situação:** rascunho científico com resultados reais, ainda não pronto para submissão. A análise é exploratória: os cinco quadrimestres C5 são descritos separadamente, sem inferência temporal; a associação com renda é transversal em 2026Q2; a escolha da spline ocorreu após inspeção dos dados; e eAP é exploratória.
 
-Próximas etapas internas:
-1. executar e validar o script descritivo/transversal no dataset versionado;
-2. revisar coeficientes, intervalos de confiança e diagnósticos do modelo eSF;
-3. apresentar resultados eAP apenas como exploratórios;
-4. redigir resultados, discussão, limitações, conclusão e resumo a partir das saídas verificáveis;
-5. revisar referências e instruções da revista antes de qualquer submissão.
+Pendências editoriais:
+1. preparar resumo estruturado e palavras-chave depois da escolha da revista;
+2. gerar checklist STROBE adequado ao desenho ecológico/observacional e conferir cada item;
+3. confirmar a versão final das referências e os metadados bibliográficos;
+4. incluir declaração final de autoria única, uso de IA, financiamento, conflitos de interesse e disponibilidade de dados;
+5. adaptar limite de palavras, tabelas, figuras e formatação às normas da revista;
+6. revisar a coerência final entre manuscrito, protocolo, código, manifesto e hashes.
 
-O manuscrito terá um único autor humano. As declarações de IA, financiamento, conflitos de interesse e demais itens editoriais serão preenchidos somente com informações verificadas.
+O artigo terá um único autor humano. Não se declara aprovação de CEP nem dispensa formal emitida pelo sistema; o enquadramento ético pretendido depende de permanecer integralmente no escopo de informação pública e agregada.
+
