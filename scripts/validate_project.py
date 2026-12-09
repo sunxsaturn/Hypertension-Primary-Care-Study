@@ -34,6 +34,7 @@ REQUIRED_FILES = [
     "docs/temporal-comparability-review.md",
     "docs/ibge-data-source.md",
     "protocol/protocol-v0.2-draft.md",
+    "protocol/protocol-v0.4-draft.md",
     "tests/test_project_validation.py",
     "tests/test_ibge_income.py",
     "tests/test_ibge_population.py",
