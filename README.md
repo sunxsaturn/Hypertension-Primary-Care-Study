@@ -1,12 +1,12 @@
 # Hypertension Primary Care Study
 
-**Working title:** Municipal household income and the evolution of recorded hypertension care in Brazilian primary health care: a longitudinal ecological study using public SIAPS data, 2025–2026.
+**Working title:** Municipal household income and SIAPS C5 hypertension-care team classifications in Brazilian primary health care: an ecological cross-sectional analysis of the 2026Q2 public snapshot.
 
 This repository is the single source of truth for the study protocol, data provenance, code, analyses, outputs, manuscript, supplements, and submission materials.
 
 ## Research status
 
-- **Design:** ecological longitudinal study using publicly available, aggregate municipal data.
+- **Design:** ecological municipal study. Five C5 quadrimesters are described separately; the income-association analysis is cross-sectional and exploratory at 2026Q2 because temporal comparability is not established.
 - **Topic:** municipal distribution of SIAPS C5 team classifications (care of people with hypertension) in Brazilian primary health care.
 - **Human authorship:** one human author. AI tools provide documented assistance and are not authors.
 - **Ethics:** the protocol is restricted to public information and aggregate data that do not permit individual identification. The intended basis for exemption from CEP/CONEP review is Article 26, items II and V, of CNS Resolution 674/2022. This is design-dependent, not a blanket declaration; any use of individual-level, restricted, or identifiable data stops the workflow pending a new ethics assessment.
@@ -34,7 +34,7 @@ This study therefore analyzes **the distribution of team classifications**, not 
 
 ## Current phase
 
-**Phase 1 — public aggregate data acquisition completed; analysis in validation.** Public C5 data are now collected for five homologated quadrimesters (2025Q1–2026Q2), covering 27/27 UFs in every period. The normalized file contains 132,256 municipality × quadrimester × broad team type × classification rows; 135 state-period raw C5 extracts are preserved in gzip format with a provenance manifest and SHA-256 hashes. IBGE median/mean income and 2022 population covariates cover 5,570 Census municipalities. Boa Esperança do Norte (created in 2025) remains in C5 descriptive data but has no imputed 2022 covariates and is excluded only from income-associated models. Descriptive totals are available; inferential results are not yet accepted until the analysis script passes on this real dataset. The protocol remains a draft and must not be represented as prospectively registered or finalized.
+**Phase 2 — public aggregate acquisition complete; conservative analysis plan in validation.** Five homologated C5 quadrimesters (2025Q1–2026Q2) were collected, covering all 27 UFs in every period. The normalized file contains 132,256 municipality × quadrimester × broad team type × classification rows; 135 state-period raw C5 extracts are preserved as gzip with provenance metadata and SHA-256 hashes. IBGE median/mean income and 2022 population covariates cover 5,570 Census municipalities. Because the official C5 methodology changed in June 2026 and the 2026Q2 reference period overlaps that change, the five periods are descriptive only; no longitudinal trend model is performed. Income association is estimated cross-sectionally from the public 2026Q2 snapshot, with the methodology caveat documented. Boa Esperança do Norte (created in 2025) remains in descriptive C5 results but has no imputed 2022 covariates and is excluded only from adjusted models. The protocol and manuscript remain drafts.
 
 ## Reproducibility principles
 
@@ -47,9 +47,9 @@ This study therefore analyzes **the distribution of team classifications**, not 
 7. Document every AI-assisted contribution and verify factual claims against primary sources.
 8. Do not declare the manuscript publication-ready while material data, methodological, or validation issues remain.
 
-See protocol/protocol-v0.3-draft.md, docs/c5-indicator-definition.md, docs/data-source-register.md, and docs/ethics-and-governance.md.
+See protocol/protocol-v0.3-draft.md, docs/temporal-comparability-review.md, docs/c5-indicator-definition.md, docs/data-source-register.md, and docs/ethics-and-governance.md.
 
 
 ## Originality direction
 
-A preliminary search identified public third-party C5 municipal rankings and descriptive time comparisons. A simple map/ranking or unadjusted national trend is therefore not the planned contribution. The revised question tests whether municipal median income is associated with the distribution and change in C5 classifications over quadrimesters. See docs/originality-assessment.md and protocol/protocol-v0.3-draft.md.
+A preliminary search identified public third-party C5 municipal rankings and descriptive time comparisons. A simple map/ranking or unadjusted national trend is therefore not the planned contribution. The revised question tests whether municipal median income is associated with the distribution of C5 team classifications in the published 2026Q2 snapshot. Earlier quadrimesters remain descriptive only because temporal comparability is not established. See docs/originality-assessment.md and protocol/protocol-v0.3-draft.md.
