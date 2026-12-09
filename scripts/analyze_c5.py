@@ -70,9 +70,9 @@ def validate_frames(c5: pd.DataFrame, cov: pd.DataFrame) -> tuple[pd.DataFrame, 
 
     c5["municipality_ibge_code"] = c5["municipality_ibge_code"].astype("string").str.strip()
     cov["municipality_ibge_code"] = cov["municipality_ibge_code"].astype("string").str.strip()
-    if c5["municipality_ibge_code"].isna().any() or not c5["municipality_ibge_code"].str.fullmatch(r"\\d{7}").all():
+    if c5["municipality_ibge_code"].isna().any() or not c5["municipality_ibge_code"].str.fullmatch(r"\d{7}").all():
         raise AnalysisError("C5 contains invalid seven-digit municipal IBGE codes.")
-    if cov["municipality_ibge_code"].isna().any() or not cov["municipality_ibge_code"].str.fullmatch(r"\\d{7}").all():
+    if cov["municipality_ibge_code"].isna().any() or not cov["municipality_ibge_code"].str.fullmatch(r"\d{7}").all():
         raise AnalysisError("IBGE covariates contain invalid seven-digit municipal codes.")
     if cov["municipality_ibge_code"].duplicated().any():
         raise AnalysisError("IBGE covariate table contains duplicate municipal codes.")
@@ -495,6 +495,15 @@ def run_analysis() -> dict[str, Any]:
             f"but found {sorted(observed_periods)}. Descriptive tables were written; "
             "no inferential model was fitted."
         )
+    for team_type in TEAM_TYPES:
+        type_periods = set(
+            frame.loc[frame["team_type"] == team_type, "quadrimester"].dropna().astype(str)
+        )
+        if type_periods != expected_periods:
+            raise AnalysisError(
+                f"{team_type} does not contain all five quadrimesters: {sorted(type_periods)}. "
+                "No inferential model was fitted for an incomplete type-specific panel."
+            )
 
     create_figures(distribution)
 
