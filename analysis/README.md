@@ -1,6 +1,6 @@
 # Plano de análise estatística — versão revisada
 
-**Status:** os dados públicos agregados do C5 e as covariáveis municipais do IBGE foram coletados e validados estruturalmente. A análise usa todos os cinco quadrimestres apenas para descrição separada. A associação ecológica com renda é transversal, exploratória e restrita ao retrato oficial publicado para 2026Q2. Não é realizado teste de tendência ou inferência longitudinal.
+**Status:** os dados públicos agregados do C5 e as covariáveis municipais do IBGE foram coletados e validados estruturalmente. A análise usa todos os cinco quadrimestres apenas para descrição separada. A associação ecológica com renda é transversal, exploratória e restrita ao retrato oficial publicado para 2026Q2. O modelo confirmatório é eSF com renda mediana; eSF com renda média é sensibilidade; eAP é exploratório. Não é realizado teste de tendência ou inferência longitudinal.
 
 ## Decisão de comparabilidade temporal
 
@@ -31,7 +31,7 @@ Para cada tipo amplo de equipe (eSF e eAP), será ajustado um modelo binomial ag
 - fracassos: equipes Bom + Suficiente + Regular;
 - exposição: renda mediana padronizada (modelo principal) ou renda média padronizada (sensibilidade);
 - ajustes: macrorregião e log(população 2022);
-- erros-padrão robustos HC3.
+- erros-padrão sandwich HC0 com correção de pequena amostra n/(n-p).
 
 O resultado é uma associação ecológica entre características municipais e a proporção de equipes classificadas como Ótimo no retrato 2026Q2 publicado. Não é uma associação individual, não estabelece causalidade e não mede controle pressórico individual.
 
