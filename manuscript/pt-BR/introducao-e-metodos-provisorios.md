@@ -28,9 +28,9 @@ Foi conduzido um estudo observacional ecológico longitudinal, com estrutura de 
 
 O desfecho foi coletado do endpoint público de avaliação quadrimestral do SIAPS (https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro), utilizando exclusivamente o código 104, “Cuidado da Pessoa com Hipertensão”. As requisições foram particionadas por quadrimestre e unidade federativa, sem autenticação privilegiada, cookies, listas nominais ou dados individuais. Foram incluídos 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2, com resposta bem-sucedida das 27 UFs em cada período. Os extratos C5 agregados, manifestos e hashes SHA-256 estão versionados no repositório. O manual oficial do SIAPS documenta a consulta e avaliação por quadrimestre [5].
 
-A exposição socioeconômica será obtida da tabela 10295 do Sistema IBGE de Recuperação Automática (SIDRA), Censo Demográfico de 2022, variável 13534, correspondente ao rendimento nominal mensal domiciliar per capita mediano, selecionando as categorias totais de sexo, cor ou raça e grupo de idade. O rendimento médio per capita (variável 13431) será considerado em análise complementar. A coleta automatizada da fonte pública já foi validada para 5.570 municípios, sem valores ausentes nas duas variáveis. Os valores são nominais, referidos a julho de 2022, e derivam do questionário da amostra do Censo; suas limitações de precisão serão consideradas.
+A exposição socioeconômica foi obtida da tabela 10295 do Sistema IBGE de Recuperação Automática (SIDRA), Censo Demográfico de 2022, variável 13534, correspondente ao rendimento nominal mensal domiciliar per capita mediano, selecionando as categorias totais de sexo, cor ou raça e grupo de idade. O rendimento médio per capita (variável 13431) foi reservado para análise de sensibilidade. A coleta automatizada da fonte pública já foi validada para 5.570 municípios, sem valores ausentes nas duas variáveis. Os valores são nominais, referidos a julho de 2022, e derivam do questionário da amostra do Censo; suas limitações de precisão serão consideradas.
 
-A população residente municipal de 2022 será obtida da tabela 4709 do SIDRA, variável 93. A coleta foi validada para 5.570 municípios e vinculada às variáveis de renda pelo código IBGE de sete dígitos. A população será utilizada para caracterizar o porte municipal e como covariável contextual candidata. Não será utilizada como denominador do C5 nem interpretada como estimativa populacional de 2025 ou 2026.
+A população residente municipal de 2022 foi obtida da tabela 4709 do SIDRA, variável 93. A coleta foi validada para 5.570 municípios e vinculada às variáveis de renda pelo código IBGE de sete dígitos. A população é utilizada para caracterizar o porte municipal e como covariável contextual de ajuste. Não será utilizada como denominador do C5 nem interpretada como estimativa populacional de 2025 ou 2026.
 
 ### População do estudo e elegibilidade
 
@@ -46,17 +46,17 @@ O C5 agrega a pontuação das boas práticas registradas para pessoas com hipert
 
 ### Exposição principal e covariáveis
 
-A exposição principal será o rendimento nominal mensal domiciliar per capita mediano municipal de 2022, padronizado em unidades de desvio-padrão. O rendimento médio per capita será utilizado em análise de sensibilidade. Macrorregião e logaritmo da população residente municipal de 2022 serão covariáveis contextuais candidatas, com avaliação de colinearidade e parcimônia.
+A exposição principal é o rendimento nominal mensal domiciliar per capita mediano municipal de 2022, padronizado em unidades de desvio-padrão. O rendimento médio per capita é utilizado em análise de sensibilidade. Macrorregião e logaritmo da população residente municipal de 2022 são covariáveis contextuais de ajuste.
 
-### Análise estatística planejada
+### Análise estatística
 
-Inicialmente, serão descritas a cobertura, a completude e a distribuição das classificações C5 por município, quadrimestre, região e tipo de equipe. Serão calculadas contagens e proporções das quatro categorias, desde que os denominadores sejam válidos.
+Foram descritas a cobertura, a completude e a distribuição das classificações C5 por quadrimestre e categoria de equipe. Foram calculadas contagens e proporções das quatro categorias, com denominadores definidos pela soma das classificações observadas.
 
-O modelo principal será uma GEE binomial para a proporção agregada de equipes Ótimo, ponderada pelo número total de equipes classificadas, com município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Serão incluídos rendimento mediano padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e logaritmo padronizado da população de 2022. Os modelos serão ajustados separadamente para eSF e eAP.
+O modelo principal é uma GEE binomial para a proporção agregada de equipes Ótimo, ponderada pelo número total de equipes classificadas, com município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Foram incluídos rendimento mediano padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e logaritmo padronizado da população de 2022. Os modelos são ajustados separadamente para eSF e eAP.
 
 Como as observações se repetem nos municípios, será utilizada GEE binomial, com município como unidade de agrupamento, correlação de trabalho exchangeable e erros-padrão robustos. Não foram definidos modelos mistos ou beta-binomiais como análises adicionais nesta versão do plano.
 
-Serão examinados ajuste, sobredispersão, resíduos, observações influentes, estabilidade dos coeficientes e dados ausentes por período. Ausências não serão imputadas como zero. Serão relatadas estimativas com intervalos de confiança de 95%, denominadores e limitações de precisão. Não será feita inferência causal nem inferência individual a partir de dados ecológicos. A análise inferencial foi iniciada após a coleta e inspeção descritiva; por isso, seus resultados serão caracterizados como exploratórios, e não como confirmatórios pré-registrados.
+Serão examinados ajuste, convergência, estabilidade dos coeficientes e dados ausentes por período. Ausências não serão imputadas como zero. As estimativas serão relatadas com intervalos de confiança de 95%, denominadores e limitações de precisão. Não será feita inferência causal nem inferência individual a partir de dados ecológicos. A análise inferencial foi iniciada após a coleta e inspeção descritiva; por isso, seus resultados serão caracterizados como exploratórios, e não como confirmatórios pré-registrados.
 
 ### Ética e governança
 
