@@ -836,7 +836,7 @@ def fit_fractional_spline_model(
         "income_linear_projection_relative_error": linear_span_error,
         "covariance_type": "HC0 heteroskedasticity-robust",
         "covariance_small_sample_scaling_factor": float(small_sample_factor),
-        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+        "covariance_small_sample_correction": "n/(n-1), as documented for GLM HC0 in statsmodels 0.15.0",
         "pearson_dispersion_diagnostic": (
             float(result.pearson_chi2 / result.df_resid)
             if float(result.df_resid) > 0 else None
