@@ -80,6 +80,56 @@ Os dados brutos públicos serão preservados com URL, data de acesso, filtros, m
 
 O artigo terá um único autor humano, responsável pelas decisões científicas, validação das fontes, interpretação, integridade e aprovação final. Ferramentas de inteligência artificial poderão auxiliar programação, organização, revisão de linguagem e tradução; não serão autoras nem serão apresentadas como segundo avaliador independente.
 
+## Resultados
+
+### Cobertura e base analítica
+
+A extração pública do SIAPS foi realizada em dezembro de 2026 para cinco quadrimestres (2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2). Houve resposta das 27 unidades federativas em cada período. Foram arquivados 135 extratos públicos filtrados para o indicador C5 e gerada uma base normalizada com 132.256 linhas, correspondentes a município, quadrimestre, tipo amplo de equipe e classificação. Os arquivos brutos, os dados derivados e seus hashes SHA-256 estão versionados no repositório.
+
+As covariáveis municipais do Censo 2022 foram obtidas para rendimento domiciliar per capita mediano e médio e população residente. Boa Esperança do Norte (MT), município criado após o Censo 2022, permaneceu nas descrições do C5, mas não recebeu covariáveis imputadas de outro município. Por esse motivo, a análise ajustada de 2026Q2 incluiu 5.543 municípios eSF e 1.064 municípios eAP.
+
+### Distribuição descritiva das classificações
+
+A proporção bruta de equipes classificadas como Ótimo aumentou nas extrações sucessivas: entre eSF, de 28,9% em 2025Q1 para 52,9% em 2026Q2; entre eAP, de 33,3% para 61,8%. As contagens e proporções completas estão apresentadas na Tabela 1.
+
+**Tabela 1. Proporção bruta de equipes classificadas como Ótimo por quadrimestre e tipo de equipe.**
+
+| Quadrimestre | eSF: equipes classificadas | eSF: Ótimo, n (%) | eAP: equipes classificadas | eAP: Ótimo, n (%) |
+|---|---:|---:|---:|---:|
+| 2025Q1 | 54.417 | 15.700 (28,9%) | 5.837 | 1.944 (33,3%) |
+| 2025Q2 | 54.680 | 18.275 (33,4%) | 5.807 | 2.225 (38,3%) |
+| 2025Q3 | 54.961 | 24.156 (44,0%) | 5.859 | 2.634 (45,0%) |
+| 2026Q1 | 54.968 | 26.074 (47,4%) | 5.778 | 3.018 (52,2%) |
+| 2026Q2 | 54.968 | 29.101 (52,9%) | 5.730 | 3.542 (61,8%) |
+
+Essas diferenças são exclusivamente descritivas. Não foram interpretadas como melhora temporal do cuidado, pois a Nota Metodológica C5 foi alterada em junho de 2026, o período 2026Q2 atravessa a data de assinatura e a fonte pública não identifica a versão do cálculo aplicada a cada quadrimestre.
+
+### Associação municipal entre renda e classificação C5 em 2026Q2
+
+No modelo fractional logit com peso igual por município, a spline cúbica natural da renda mediana apresentou associação global com a proporção municipal de equipes eSF Ótimo (Wald χ²=53,14; 4 graus de liberdade; p=7,95×10⁻¹¹). O teste específico de desvio da linearidade também foi estatisticamente significativo (Wald χ²=43,69; 3 graus de liberdade; p=1,76×10⁻⁹), indicando que a associação observada não foi bem representada por uma única inclinação linear na especificação utilizada.
+
+A amostra do modelo principal compreendeu 5.543 municípios e 54.966 equipes eSF. As proporções municipais ajustadas estimadas pela spline foram 78,6% no 5º percentil do rendimento mediano (R$ 416,07; IC95% 76,0–81,1), 74,9% no 25º percentil (R$ 600,00; IC95% 72,8–77,1), 63,1% na mediana (R$ 900,00; IC95% 60,6–65,5), 64,2% no 75º percentil (R$ 1.200,00; IC95% 61,7–66,8) e 66,8% no 95º percentil (R$ 1.489,95; IC95% 63,3–70,3) (Tabela 2).
+
+**Tabela 2. Proporção municipal ajustada de equipes eSF classificadas como Ótimo segundo percentis do rendimento domiciliar per capita mediano, 2026Q2.**
+
+| Percentil do rendimento | Rendimento mensal mediano (R$ nominais de 2022) | Proporção ajustada de eSF Ótimo, % (IC95%) |
+|---|---:|---:|
+| 5º | 416,07 | 78,6 (76,0–81,1) |
+| 25º | 600,00 | 74,9 (72,8–77,1) |
+| 50º | 900,00 | 63,1 (60,6–65,5) |
+| 75º | 1.200,00 | 64,2 (61,7–66,8) |
+| 95º | 1.489,95 | 66,8 (63,3–70,3) |
+
+O padrão ajustado foi não linear: as proporções previstas foram menores em torno da mediana da distribuição de renda do que nos extremos inferior e superior avaliados. Essa descrição refere-se às previsões marginais do modelo ecológico, não a diferenças individuais de cuidado nem a efeitos causais de renda.
+
+### Análises secundárias e de sensibilidade
+
+No estrato eAP, o modelo spline exploratório também apresentou associação global entre renda mediana e proporção Ótimo (Wald χ²=29,73; 4 graus de liberdade; p=5,57×10⁻⁶) e desvio da linearidade (Wald χ²=20,84; 3 graus de liberdade; p=1,14×10⁻⁴). A análise incluiu 1.064 municípios e 5.728 equipes eAP. Esses achados são exploratórios, pois a API pública não diferencia eAP tipos 70 e 76, que possuem regra diferente para a prática de visita domiciliar.
+
+Nos modelos lineares fractional logit para eSF, o rendimento mediano apresentou OR=0,88 por aumento de um desvio-padrão (IC95% 0,81–0,96; p=0,0035), e o rendimento médio apresentou OR=0,90 (IC95% 0,83–0,97; p=0,0071). Esses modelos são sensibilidades de forma funcional e exposição; não substituem a spline, cujo teste de desvio da linearidade foi significativo.
+
+O modelo binomial agrupado, que pondera municípios pelo número de equipes e estima associação para a equipe média, apresentou OR=0,73 para rendimento mediano (IC95% 0,61–0,88; p=0,00065). Contudo, a dispersão de Pearson foi 4,29, indicando sobredispersão importante. Por isso, essa estimativa foi mantida apenas como sensibilidade de estimando e não foi usada como resultado principal. A análise agrupada com rendimento médio apresentou OR=0,94 (IC95% 0,82–1,09; p=0,43).
+
 ## Referências
 
 1. Ministério da Saúde (BR). Secretaria de Atenção Primária à Saúde. **Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão**. Publicada em 23 set 2025; atualizada em 2 out 2026. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
