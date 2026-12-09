@@ -58,7 +58,7 @@ Portanto:
 
 ## 6. Especificação da análise transversal
 
-Para 2026Q2, a unidade será município × tipo amplo de equipe (eSF/eAP). A variável dependente será o número de equipes classificadas como Ótimo em relação ao total de equipes classificadas nas quatro categorias. A exposição principal será o rendimento domiciliar per capita mediano municipal do Censo 2022, padronizado em desvio-padrão. O modelo será regressão binomial agrupada, ajustada por macrorregião e logaritmo da população residente de 2022, com erros-padrão HC3. eSF e eAP serão modeladas separadamente. O rendimento médio será análise de sensibilidade.
+Para 2026Q2, a unidade será município × tipo amplo de equipe (eSF/eAP). A variável dependente será o número de equipes classificadas como Ótimo em relação ao total de equipes classificadas nas quatro categorias. A exposição principal será o rendimento domiciliar per capita mediano municipal do Censo 2022, padronizado em desvio-padrão. O modelo confirmatório será fractional logit para proporção municipal de equipes eSF Ótimo (uma observação por município, peso igual por município), ajustado por macrorregião e logaritmo da população residente de 2022. A covariância será HC0 com fator n/(n-1), conforme documentado para GLM no statsmodels 0.15.0. A regressão binomial agrupada será sensibilidade ponderada pelo número de equipes, e eAP será exploratória devido à agregação de subtipo 70/76. O rendimento médio será sensibilidade em eSF.
 
 Boa Esperança do Norte (MT; IBGE 5101837), criado após o Censo 2022, permanecerá nas descrições C5, mas não receberá covariáveis de outro município e será excluído apenas dos modelos ajustados por dados de 2022.
 
