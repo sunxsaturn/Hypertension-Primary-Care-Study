@@ -10,7 +10,7 @@
 
 A hipertensão arterial exige acompanhamento longitudinal, avaliação clínica periódica e coordenação do cuidado na Atenção Primária à Saúde (APS). Além do acesso a consultas, a organização dos serviços depende de processos consistentes de monitoramento e registro, que permitam acompanhar a continuidade das ações dirigidas às pessoas com condições crônicas. No Brasil, indicadores de desempenho da APS passaram a integrar mecanismos de monitoramento e financiamento, tornando relevante compreender não apenas a evolução de seus resultados, mas também sua distribuição entre municípios e contextos socioeconômicos.
 
-O indicador C5 do Sistema de Informação para a Atenção Primária à Saúde (SIAPS), denominado Cuidado da Pessoa com Hipertensão, classifica equipes de APS segundo práticas assistenciais registradas. A metodologia oficial contempla quatro práticas com pesos iguais e apuração quadrimestral, com regra específica para equipes de Atenção Primária do tipo 76 quanto à prática de visita domiciliar [1]. Essa classificação, entretanto, representa desempenho da equipe com base em registros de práticas e não equivale à prevalência de hipertensão, à adesão terapêutica ou ao controle individual da pressão arterial. Essa distinção é central para a interpretação epidemiológica dos dados.
+O indicador C5 do Sistema de Informação para a Atenção Primária à Saúde (SIAPS), denominado Cuidado da Pessoa com Hipertensão, classifica equipes de APS segundo práticas assistenciais registradas. A metodologia oficial contempla quatro boas práticas de 25 pontos cada: consulta com médico/enfermeiro, registro de aferição da pressão arterial, registro de peso e altura e visitas domiciliares por ACS/TACS. As classificações são Ótimo (>75 a 100), Bom (>50 a 75), Suficiente (>25 a 50) e Regular (≤25). Para eAP tipo 76, a visita domiciliar não é condicionante da pontuação [1]. Essa classificação, entretanto, representa desempenho da equipe com base em registros de práticas e não equivale à prevalência de hipertensão, à adesão terapêutica ou ao controle individual da pressão arterial. Essa distinção é central para a interpretação epidemiológica dos dados.
 
 Estudos brasileiros recentes mostram que a qualidade e a completude do cuidado à hipertensão na APS variam segundo características territoriais e dos serviços. A análise do Censo Nacional das Unidades Básicas de Saúde de 2024, com 44.938 unidades, avaliou a completude de 14 ações relacionadas à hipertensão e identificou desigualdades segundo características municipais e organizacionais [2]. Outro estudo ecológico analisou tendências de sete indicadores municipais da APS entre 2018 e 2024, com dados do SISAB, incluindo o acompanhamento de pessoas com hipertensão [3]. Além disso, análises das Pesquisas Nacionais de Saúde de 2013 e 2019 descreveram desigualdades na qualidade do cuidado segundo gênero, raça/cor e condição socioeconômica [4]. Esses trabalhos oferecem contexto importante, mas utilizam fontes, períodos, unidades de análise e desfechos diferentes do indicador C5 do SIAPS.
 
@@ -22,7 +22,7 @@ Diante disso, este estudo pretende analisar a associação entre o rendimento do
 
 ### Desenho e unidade de análise
 
-Será conduzido um estudo observacional ecológico longitudinal, com estrutura de painel municipal. A unidade de análise prevista é município × quadrimestre × tipo de equipe, caso a exportação oficial permita estratificação por tipo. Os períodos candidatos são o primeiro, segundo e terceiro quadrimestres de 2025 e o primeiro e segundo quadrimestres de 2026. A inclusão de cada período dependerá da confirmação de sua disponibilidade, homologação e comparabilidade na fonte oficial.
+Foi conduzido um estudo observacional ecológico longitudinal, com estrutura de painel municipal. A unidade de análise é município × quadrimestre × categoria de equipe disponibilizada pela fonte (eSF ou eAP). Foram incluídos 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2, todos homologados no catálogo público e com resposta das 27 UFs.
 
 ### Fontes de dados
 
@@ -40,9 +40,9 @@ Serão incluídas apenas observações cuja origem pública, natureza agregada, 
 
 ### Desfecho
 
-O desfecho primário candidato será a proporção de equipes classificadas como Ótimo no C5 entre todas as equipes classificadas no mesmo município, quadrimestre e tipo de equipe. O denominador será a soma das equipes nas categorias Ótimo, Bom, Suficiente e Regular. Esse cálculo somente será realizado após confirmar que as quatro categorias são mutuamente exclusivas e exaustivas na exportação oficial.
+O desfecho primário é a proporção de equipes classificadas como Ótimo no C5 entre todas as equipes classificadas no mesmo município, quadrimestre e categoria de equipe disponibilizada (eSF ou eAP). O denominador é a soma das contagens nas categorias Ótimo, Bom, Suficiente e Regular. A validação da base encontrou todas as quatro categorias em cada grupo e nenhuma chave duplicada.
 
-O C5 classifica as equipes de acordo com a metodologia ministerial vigente: quatro práticas de peso igual, com exceção operacional para a eAP tipo 76 quanto à prática de visita domiciliar [1]. Resultados de eSF e eAP serão estratificados sempre que possível. Não serão interpretados como prevalência, controle pressórico individual, adesão medicamentosa ou desfechos cardiovasculares.
+O C5 agrega a pontuação das boas práticas registradas para pessoas com hipertensão vinculadas à equipe. A fonte pública deste estudo apresenta apenas os rótulos eSF e eAP, sem separar subtipos de eAP; assim, não é possível verificar se todos os registros eAP correspondem ao tipo 76 nem aplicar estratificação interna. Essa limitação impede atribuir indiscriminadamente a regra de visita domiciliar a todos os registros eAP. Os modelos serão separados entre eSF e eAP. Os resultados não serão interpretados como prevalência, controle pressórico individual, adesão medicamentosa ou desfechos cardiovasculares.
 
 ### Exposição principal e covariáveis
 
@@ -54,9 +54,9 @@ Inicialmente, serão descritas a cobertura, a completude e a distribuição das 
 
 O modelo principal será uma GEE binomial para a proporção agregada de equipes Ótimo, ponderada pelo número total de equipes classificadas, com município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Serão incluídos rendimento mediano padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e logaritmo padronizado da população de 2022. Os modelos serão ajustados separadamente para eSF e eAP.
 
-Como as observações se repetirão nos municípios, será considerada uma abordagem de Equações de Estimação Generalizadas (GEE) binomial, com município como unidade de agrupamento e erros-padrão robustos. Modelos mistos ou beta-binomiais poderão ser avaliados em análises de sensibilidade, se a estrutura dos dados, a sobredispersão e os diagnósticos justificarem. eSF e eAP serão analisadas separadamente quando a fonte permitir.
+Como as observações se repetem nos municípios, será utilizada GEE binomial, com município como unidade de agrupamento, correlação de trabalho exchangeable e erros-padrão robustos. Não foram definidos modelos mistos ou beta-binomiais como análises adicionais nesta versão do plano.
 
-Serão examinados ajuste, sobredispersão, resíduos, observações influentes, estabilidade dos coeficientes e dados ausentes por período. Ausências não serão imputadas como zero. Serão relatadas estimativas com intervalos de confiança de 95%, denominadores e limitações de precisão. Não será feita inferência causal nem inferência individual a partir de dados ecológicos. A escolha final do modelo será documentada antes da análise de associação e após inspeção do esquema real da exportação.
+Serão examinados ajuste, sobredispersão, resíduos, observações influentes, estabilidade dos coeficientes e dados ausentes por período. Ausências não serão imputadas como zero. Serão relatadas estimativas com intervalos de confiança de 95%, denominadores e limitações de precisão. Não será feita inferência causal nem inferência individual a partir de dados ecológicos. A análise inferencial foi iniciada após a coleta e inspeção descritiva; por isso, seus resultados serão caracterizados como exploratórios, e não como confirmatórios pré-registrados.
 
 ### Ética e governança
 
