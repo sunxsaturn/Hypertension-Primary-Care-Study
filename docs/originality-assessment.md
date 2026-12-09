@@ -1,51 +1,69 @@
 # Avaliação preliminar de originalidade
 
-Data da busca: 2026-12-08. Status: preliminar; não substitui busca bibliográfica sistemática nem garante originalidade.
+**Busca atualizada:** 2026-12-08.  
+**Status:** busca exploratória direcionada; não é revisão sistemática, não garante originalidade e deverá ser ampliada antes do congelamento do protocolo.
 
-## Achado que elimina a pergunta descritiva simples
+## Estratégia de busca exploratória
 
-Foram localizados painéis públicos de terceiros que já exibem ranking municipal do indicador C5 do SIAPS, com resultados por município e UF, contagens por classificação e dados do 2º quadrimestre de 2026. Um dos painéis também relata mudança descritiva da proporção de equipes em Ótimo entre o 1º quadrimestre de 2025 e o 2º quadrimestre de 2026.
+Foram consultados registros e textos disponíveis em PubMed, SciELO e PubMed Central, além de buscas direcionadas na web, combinando termos em português e inglês relacionados a hipertensão, qualidade do cuidado, atenção primária, SIAPS, indicador C5, desigualdade socioeconômica, renda municipal e avaliação longitudinal. Foram priorizados trabalhos brasileiros com dados municipais, indicadores de desempenho, medidas de qualidade do cuidado e período recente.
 
-Consequência: um artigo limitado a mapear os municípios com maior/menor C5, comparar apenas uma fotografia nacional de 2026 ou apresentar tendência nacional não ajustada entre quadrimestres seria pouco original e não será mantido como pergunta principal.
+A busca não utilizou protocolo de revisão sistemática, não teve seleção duplicada e não deve ser descrita como exaustiva. Sua finalidade foi identificar estudos próximos capazes de alterar a pergunta e evitar duplicação evidente.
 
-## Literatura relacionada localizada
+## Produtos públicos que já apresentam C5
 
-### Rankings públicos do C5
-- Saúde Brasil 360 / E-Gestão, página de ranking municipal C5, baseada em dados SIAPS e IBGE: https://egestao.esus.com.br/radar-aps/indicador/c5
-- GestorGPT, página de análise e ranking municipal C5: https://gestorgpt.com.br/financiamento-aps/indicadores/hipertensao
+- **Radar APS / Saúde Brasil 360 — C5:** painel de terceiros baseado em SIAPS/Ministério da Saúde e IBGE. Na consulta exibida para o 2º quadrimestre de 2026, apresentava 5.569 municípios com equipes avaliadas, 60.698 equipes avaliadas e distribuição nacional por classificação. Também oferece ranking municipal e comparação descritiva entre quadrimestres: https://egestao.esus.com.br/radar-aps/indicador/c5
+- **GestorGPT — C5:** apresenta resumo das quatro práticas, distribuição das classificações e tendência descritiva do indicador: https://gestorgpt.com.br/financiamento-aps/indicadores/hipertensao
 
-Esses produtos são fontes de contexto e sinais de pesquisa prévia, não serão tratados como artigos científicos revisados por pares nem como fontes dos dados primários.
+Esses painéis demonstram que um mapa, ranking municipal, fotografia transversal ou tendência nacional simples não constituem contribuição suficiente. São produtos de visualização/gestão e não substituem a exportação oficial do SIAPS nem serão usados como fonte primária das análises.
 
-### Estudos científicos próximos, mas com desfecho diferente
-- “Completeness of care provision and inequalities in care for people with hypertension, diabetes, and obesity: an analysis of the Brazilian National Basic Health Units Census.” O estudo utilizou o Censo Nacional das UBS de 2024 para avaliar a completude das ações de cuidado em UBS. Não é a mesma medida do C5 do SIAPS e não responde à pergunta longitudinal municipal proposta.
+## Estudos científicos próximos
 
-## Pergunta reformulada
+### 1. Completude do cuidado em UBS — Censo Nacional das UBS de 2024
 
-Entre municípios brasileiros, a nível de rendimento domiciliar per capita municipal está associada à proporção de equipes classificadas como Ótimo no C5, e essa associação se modifica ao longo dos quadrimestres disponíveis entre 2025 e 2026?
+Facchini LA, Tomasi E, Thumé E, Nedel FB, Venturin B, Flores-Quispe MDP, et al. Completeness of care provision and inequalities in care for people with hypertension, diabetes, and obesity: an analysis of the Brazilian National Basic Health Units Census. *Cad Saude Publica*. 2026;42(Suppl 2):e00239325. doi: [10.1590/0102-311XEN239325](https://doi.org/10.1590/0102-311XEN239325).
 
-A contribuição potencial será:
-1. análise longitudinal municipal;
-2. exposição socioeconômica municipal predefinida (rendimento domiciliar per capita mediano do Censo 2022);
-3. interação entre rendimento domiciliar per capita e quadrimestre;
-4. estratificação por tipo de equipe, se a exportação pública fornecer essa dimensão, dada a regra específica da eAP tipo 76.
+Estudo transversal com 44.938 UBS, baseado no Censo Nacional das UBS de 2024. Avaliou a completude de 14 ações de cuidado relacionadas à hipertensão e desigualdades segundo características municipais e dos serviços. É altamente relevante para a discussão sobre qualidade e desigualdade na APS, mas utiliza outro instrumento, outro desfecho e outra unidade de análise; não analisa a série municipal do indicador C5 do SIAPS.
 
-## Condições para prosseguir
+### 2. Tendência dos indicadores após o Previne Brasil — SISAB, 2018–2024
 
-A pergunta somente será mantida se o SIAPS público disponibilizar contagens mutuamente exclusivas das classificações C5 por município e quadrimestre; a série incluir períodos comparáveis suficientes; a dimensão do tipo de equipe estiver disponível ou houver justificativa aceitável; a tabela municipal de Gini puder ser extraída por API oficial; e a busca bibliográfica ampliada não localizar estudo equivalente.
+Melo HC, Barros RD. Prevent Brazil Program: trend in primary health care indicators after performance-based financing. *Cad Saude Publica*. 2026;42:e00210825. doi: [10.1590/0102-311XEN210825](https://doi.org/10.1590/0102-311XEN210825).
 
-Se a extração C5 pública não permitir painel municipal, o estudo não seguirá com C5 como desfecho. Não serão utilizados endpoints individualizados/restritos para salvar o projeto.
+Estudo ecológico com séries temporais interrompidas e dados municipais do SISAB de 2018 a 2024. Entre sete indicadores, incluiu acompanhamento de pessoas com hipertensão. É o estudo mais próximo quanto ao uso de indicadores municipais e dimensão temporal. A distinção do projeto atual deverá ser explícita: indicador C5 do SIAPS sob a metodologia de financiamento/qualidade vigente, distribuição de classificações de equipes, associação com rendimento municipal e período 2025–2026. Não se deve reivindicar novidade apenas por ser ecológico ou longitudinal.
 
-## Limitações previstas
+### 3. Qualidade do cuidado segundo gênero, raça e condição socioeconômica — PNS 2013 e 2019
 
-- O rendimento domiciliar per capita mediano municipal do Censo 2022 vem de resultados preliminares da amostra e poderá ter limitações de precisão e cobertura.
-- O período de cinco quadrimestres é curto para inferência temporal de longo prazo.
-- O C5 mede práticas registradas para pessoas hipertensas vinculadas a equipes; não mede diretamente pressão arterial controlada, adesão ou desfecho clínico.
-- A análise ecológica não permite inferir associações individuais.
-- Produtos de ranking podem ter usado regras de processamento diferentes; não serão tratados como validação independente do SIAPS.
+Albuquerque PVC, Tomasi E. Assessing hypertension care quality in Brazil: gender, race, and socioeconomic intersection in public and private services, 2013 and 2019 national health surveys. *BMC Health Serv Res*. 2024;24:939. doi: [10.1186/s12913-024-11358-5](https://doi.org/10.1186/s12913-024-11358-5).
 
+Estudo transversal com dados das Pesquisas Nacionais de Saúde de 2013 e 2019, com foco em desigualdades de qualidade do cuidado segundo gênero, raça/cor e condição socioeconômica. É relevante para contextualizar iniquidades no cuidado à hipertensão, mas utiliza dados individuais de inquérito e não a classificação agregada das equipes pelo C5.
 
-## Correção de granularidade da exposição socioeconômica — 2026-12-08
+## Pergunta reformulada e contribuição potencial
 
-A tabela SIDRA 10301 do Censo 2022, variável 13418, não oferece nível municipal: seus níveis territoriais publicados são Brasil, Grande Região e UF. Ela não pode sustentar uma exposição municipal de Gini.
+**Pergunta candidata:** entre municípios brasileiros, o rendimento domiciliar per capita mediano está associado à proporção de equipes classificadas como Ótimo no C5, e essa associação varia entre os quadrimestres públicos comparáveis de 2025–2026?
 
-O estudo não usará Gini municipal do Censo 2022. A exposição foi alterada para rendimento domiciliar per capita mediano municipal, tabela SIDRA 10295, variável 13534, com rendimento médio (13431) como medida complementar. Essa variável tem abrangência municipal N6 (5.570 localidades) e mede nível de rendimento, não desigualdade. A troca da exposição exige revisão do enquadramento bibliográfico e do protocolo antes de qualquer análise.
+A contribuição potencial não é descrever novamente o desempenho nacional, mas estimar a associação entre o contexto econômico municipal e a distribuição das classificações C5 ao longo do tempo, com ajuste contextual parcimonioso e estratificação por tipo de equipe quando possível. O estudo deve distinguir claramente desempenho documental/organizacional da equipe de controle pressórico individual.
+
+## Condições para manter a pergunta
+
+1. Confirmar que a fonte oficial pública disponibiliza contagens agregadas, mutuamente exclusivas, por município, quadrimestre, classificação e tipo de equipe.
+2. Confirmar comparabilidade metodológica dos quadrimestres e registrar reprocessamentos.
+3. Confirmar cobertura municipal, dados ausentes e critérios de elegibilidade das equipes.
+4. Não combinar eSF e eAP sem estratificação ou harmonização justificada, considerando a regra específica da eAP tipo 76.
+5. Ampliar a busca bibliográfica e verificar trabalhos publicados ou aceitos próximos à data de congelamento do protocolo.
+6. Congelar pergunta, exposições, desfechos e plano analítico antes de examinar associações.
+
+Se a exportação pública do C5 não permitir um painel municipal comparável, o estudo deverá ser reformulado ou interrompido. Não serão usados endpoints restritos, nominais ou individualizados para contornar essa limitação.
+
+## Dados socioeconômicos já obtidos
+
+O Gini municipal do Censo 2022 não será usado: a tabela SIDRA 10301, variável 13418, não oferece nível territorial municipal. A exposição foi substituída pelo rendimento domiciliar per capita mediano municipal, tabela SIDRA 10295, variável 13534, com rendimento médio (13431) como medida complementar. A coleta pública foi validada para 5.570 municípios, sem ausência nas duas variáveis. São valores nominais de 2022 provenientes do questionário da amostra e não representam desigualdade de renda.
+
+A população residente municipal do Censo 2022 foi obtida pela SIDRA tabela 4709, variável 93, e vinculada por código IBGE de sete dígitos. Esses dados caracterizam o porte municipal; não substituem estimativas populacionais de 2025–2026 nem serão usados como denominador do C5.
+
+## Limitações de originalidade e interpretação
+
+- A literatura brasileira já aborda desigualdades na qualidade da APS e tendências de indicadores de hipertensão; a contribuição deve ser descrita de modo estreito e verificável.
+- Os painéis públicos já disponibilizam rankings e tendências descritivas de C5.
+- O rendimento mediano municipal mede nível de renda, não desigualdade, e é uma estimativa amostral de 2022.
+- A série 2025–2026 é curta e pode conter reprocessamentos da fonte.
+- O C5 representa boas práticas registradas em equipes elegíveis, não controle pressórico individual, adesão, prevalência ou desfecho cardiovascular.
+- O desenho ecológico não permite inferência individual nem causal.
