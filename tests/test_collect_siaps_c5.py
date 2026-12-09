@@ -83,6 +83,28 @@ class SiapsC5Tests(unittest.TestCase):
             {"Ótimo", "Bom", "Suficiente", "Regular"},
         )
 
+    def test_post_2022_municipality_has_no_borrowed_2022_covariates(self) -> None:
+        municipality = module.POST_CENSUS_MUNICIPALITIES["510183"]
+        self.assertEqual(municipality["municipality_ibge_code"], "5101837")
+        self.assertEqual(municipality["municipality_name"], "Boa Esperança do Norte - MT")
+        self.assertEqual(municipality["uf"], "MT")
+        self.assertEqual(municipality["region"], "Centro-Oeste")
+        self.assertNotIn("population_resident_2022", municipality)
+        self.assertNotIn("median_household_income_pc_2022_brl_nominal", municipality)
+        self.assertNotIn("mean_household_income_pc_2022_brl_nominal", municipality)
+
+        row = {
+            **self.rows[0],
+            "sgUf": "MT",
+            "coMunicipioIbge": "510183",
+        }
+        normalized = module.normalize_c5_rows([row], "2026Q2", {
+            **self.covariates,
+            "510183": municipality,
+        })
+        self.assertEqual({item["municipality_ibge_code"] for item in normalized}, {"5101837"})
+        self.assertTrue(all(item["municipality_name"] == "Boa Esperança do Norte - MT" for item in normalized))
+
     def test_state_partition_rejects_cross_state_rows(self) -> None:
         payload = {
             "conceitoPorIndicadorQualidade": [
