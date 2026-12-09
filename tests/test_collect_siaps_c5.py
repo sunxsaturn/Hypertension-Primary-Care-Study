@@ -127,7 +127,7 @@ class SiapsC5Tests(unittest.TestCase):
             module.normalize_c5_rows(rows, "2026Q2", self.covariates)
 
     def test_wrong_period_is_rejected(self) -> None:
-        with self.assertRaisesRegex(module.SourceValidationError, "does not match request"):
+        with self.assertRaisesRegex(module.SourceValidationError, "does not match requested periods"):
             module.filter_c5_rows(self.payload, "2025Q3")
 
 

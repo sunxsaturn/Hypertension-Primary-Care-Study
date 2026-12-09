@@ -231,10 +231,12 @@ def extract_c5_rows_by_period(
             )
         period = str(item.get("nuQuadrimestre", "")).strip()
         if period not in quadrimesters:
-            continue
+            raise SourceValidationError(
+                f"SIAPS C5 row period {period!r} does not match requested periods {sorted(quadrimesters)!r}."
+            )
 
         municipality_code = str(item.get("coMunicipioIbge", "")).strip()
-        if not re.fullmatch(r"\\d{6}", municipality_code):
+        if not re.fullmatch(r"\d{6}", municipality_code):
             raise SourceValidationError(
                 f"Invalid six-digit SIAPS municipality code: {municipality_code!r}"
             )
