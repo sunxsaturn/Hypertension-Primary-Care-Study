@@ -57,4 +57,7 @@ O pipeline GitHub Actions executa a coleta pública, validação, análise e ger
 7. Registrar alterações de método, fonte e código.
 8. Não declarar o manuscrito pronto sem validação científica e aprovação do autor humano.
 
-Consulte protocol/protocol-v0.4-draft.md, docs/data-source-register.md, docs/ethics-and-governance.md e analysis/README.md.
+Manuscrito integral em manuscript/pt-BR/artigo-completo-v0.1-rascunho.md. Protocolo pós-análise em protocol/protocol-v0.5-post-analysis-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
+
+
+**Limite temporal essencial:** todos os quadrimestres históricos foram recuperados em uma única extração em 09/12/2026. As notas de versão do SIAPS documentam correções de apresentação/cobertura; as diferenças entre períodos não devem ser interpretadas como melhora confirmada do cuidado.
