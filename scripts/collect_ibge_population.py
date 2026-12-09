@@ -152,7 +152,7 @@ def main() -> int:
         "table_id": TABLE_ID,
         "period": PERIOD,
         "variable_id": VARIABLE_ID,
-        "variable_label": str(payload[0].get("D2N", "População residente")),
+        "variable_label": variable_label,
         "geographic_level": "N6 / Município",
         "municipal_rows": len(rows),
         "population_sum": sum(population_values),
