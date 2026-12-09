@@ -1,6 +1,6 @@
 {
   "analysis_status": "completed_cross_sectional",
-  "created_at_utc": "2026-12-09T08:24:24.762936+00:00",
+  "created_at_utc": "2026-12-09T09:18:48.327014+00:00",
   "source_integrity": {
     "c5_sha256": "b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d",
     "c5_rows_expected": 132256,
@@ -30,7 +30,7 @@
   "data": {
     "c5_file": "c5_municipio_quadrimestre.csv",
     "c5_sha256": "b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d",
-    "c5_manifest_sha256": "91251066d066cd059fd642e90c69e6c8851190a6059d6a825353b5fb627647ff",
+    "c5_manifest_sha256": "4f2c7b3c29f839b206527f1d5388667f31103e6914ee8d368cbd53a9e29c98e2",
     "ibge_covariates_file": "ibge_municipal_covariates_2022.csv",
     "ibge_covariates_sha256": "8cd8c7d8d8d61ea58f6bd1119eba46b2a1031869942da1dfd36c1fd5ece62fd2"
   },
