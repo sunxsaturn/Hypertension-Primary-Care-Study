@@ -82,11 +82,12 @@ Renda e população municipais foram coletadas da API pública SIDRA do IBGE e v
 
 1. Validar códigos IBGE, metadados, chaves únicas, quatro categorias e contagens inteiras não negativas.
 2. Descrever contagens e proporções por quadrimestre e tipo de equipe, sem testar tendência ou mudança temporal.
-3. Para 2026Q2, estimar separadamente em eSF e eAP modelos binomiais agrupados com sucessos = equipes Ótimo e fracassos = equipes Bom + Suficiente + Regular.
-4. O modelo primário eSF incluirá rendimento mediano padronizado, macrorregião e log(população 2022), com covariância sandwich robusta HC0 e correção de pequena amostra n/(n-p).
-5. O rendimento médio será sensibilidade em eSF. Modelos eAP serão exploratórios, sem interpretação confirmatória.
-6. Serão avaliados tamanho amostral municipal, posto completo da matriz de desenho, convergência, erros-padrão, intervalos de confiança e estabilidade dos coeficientes.
-7. Será relatada dispersão de Pearson; valores acima de 1,5 sinalizam sobredispersão e limitam a interpretação. A covariância HC0 robusta com fator n/(n-p) será usada, não HC3, pois HC1/HC2/HC3 não são implementados para GLM no statsmodels 0.15.0. Serão relatadas razões de chances e IC95%. Não haverá inferência causal ou individual.
+3. Para 2026Q2, calcular a proporção municipal de equipes eSF Ótimo entre todas as equipes classificadas; eAP será analisada separadamente como exploração.
+4. **Modelo primário:** fractional logit para a proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual por município. Incluirá rendimento mediano padronizado, macrorregião e log(população 2022), com covariância sandwich robusta HC0 e correção de pequena amostra n/(n-p).
+5. O rendimento médio será sensibilidade no fractional logit eSF. Modelos fractional logit eAP com rendimento mediano e médio serão exploratórios.
+6. Como sensibilidade de estimando, ajustar modelos binomiais agrupados com sucessos = equipes Ótimo e fracassos = Bom + Suficiente + Regular, ponderando implicitamente os municípios pelo número de equipes classificadas. Essa análise estima a associação para a equipe média, não para o município médio, e não substituirá o modelo principal.
+7. Serão avaliados posto completo da matriz de desenho, convergência, erros-padrão, intervalos de confiança, influência e estabilidade. A dispersão de Pearson será relatada nos modelos binomiais agrupados; sobredispersão elevada será tratada como limitação.
+8. Serão relatadas razões de chances e IC95%. Não haverá inferência causal ou individual.
 
 ## 10. Ética, autoria e IA
 
