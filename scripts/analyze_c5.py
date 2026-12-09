@@ -596,6 +596,200 @@ def fit_grouped_binomial_model(
     return pd.DataFrame(coefficients), status
 
 
+
+def fit_fractional_spline_model(
+    data: pd.DataFrame,
+    income_column: str,
+    income_raw_column: str,
+    model_name: str,
+) -> tuple[pd.DataFrame, dict[str, Any], pd.DataFrame]:
+    """Fit an equal-municipality fractional logit with a natural cubic income spline."""
+    from patsy import build_design_matrices, dmatrix
+    from scipy.special import expit
+    import statsmodels.api as sm
+
+    data = data.reset_index(drop=True).copy()
+    municipalities = int(data["municipality_ibge_code"].nunique())
+    if municipalities < MIN_MUNICIPALITIES_FOR_MODEL:
+        raise AnalysisError(
+            f"{model_name}: only {municipalities} municipalities; "
+            f"minimum is {MIN_MUNICIPALITIES_FOR_MODEL}."
+        )
+    if data["team_type"].nunique() != 1:
+        raise AnalysisError("Each spline model must contain exactly one team type.")
+    if set(data["quadrimester"].astype(str)) != {PRIMARY_PERIOD}:
+        raise AnalysisError(f"Spline model must use {PRIMARY_PERIOD} only.")
+
+    base_design = build_cross_sectional_design(data, income_column).drop(columns=["income_z"])
+    spline_design = dmatrix(
+        "cr(x, df=4, constraints='center') - 1",
+        {"x": pd.to_numeric(data[income_column], errors="coerce").to_numpy(dtype=float)},
+        return_type="dataframe",
+    )
+    spline_columns = [f"income_spline_{index + 1}" for index in range(spline_design.shape[1])]
+    spline_design.columns = spline_columns
+    exog = pd.concat([base_design, spline_design], axis=1).astype(float)
+    values = exog.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or np.linalg.matrix_rank(values) != values.shape[1]:
+        raise AnalysisError(f"{model_name}: spline design matrix is non-finite or rank deficient.")
+
+    endog = pd.to_numeric(data["proportion_optimo"], errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(endog).all() or (endog < 0).any() or (endog > 1).any():
+        raise AnalysisError("Fractional-logit response must be finite and lie between 0 and 1.")
+
+    n_observations, n_parameters = exog.shape
+    if n_observations <= n_parameters:
+        raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
+    small_sample_factor = n_observations / (n_observations - n_parameters)
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        result = sm.GLM(
+            endog,
+            exog,
+            family=sm.families.Binomial(),
+        ).fit(
+            cov_type="HC0",
+            cov_kwds={"scaling_factor": small_sample_factor},
+            maxiter=300,
+            tol=1e-8,
+        )
+    warning_text = [str(item.message) for item in caught]
+    if not bool(getattr(result, "converged", False)):
+        raise AnalysisError(f"{model_name}: spline fractional-logit did not converge.")
+
+    params = np.asarray(result.params, dtype=float)
+    standard_errors = np.asarray(result.bse, dtype=float)
+    p_values = np.asarray(result.pvalues, dtype=float)
+    intervals = np.asarray(result.conf_int(), dtype=float)
+    covariance = np.asarray(result.cov_params(), dtype=float)
+    if (
+        not np.isfinite(params).all()
+        or not np.isfinite(standard_errors).all()
+        or not np.isfinite(p_values).all()
+        or not np.isfinite(intervals).all()
+        or not np.isfinite(covariance).all()
+        or (standard_errors <= 0).any()
+    ):
+        raise AnalysisError(f"{model_name}: spline model returned non-finite estimates.")
+
+    restriction = np.zeros((len(spline_columns), len(exog.columns)), dtype=float)
+    for index, column in enumerate(spline_columns):
+        restriction[index, exog.columns.get_loc(column)] = 1.0
+    global_income_test = result.wald_test(restriction, scalar=True)
+    global_chi2 = float(np.asarray(global_income_test.statistic).squeeze())
+    global_p = float(np.asarray(global_income_test.pvalue).squeeze())
+
+    coefficients: list[dict[str, Any]] = []
+    for index, term in enumerate(exog.columns):
+        if term in spline_columns:
+            continue
+        beta = float(params[index])
+        lower = float(intervals[index, 0])
+        upper = float(intervals[index, 1])
+        coefficients.append({
+            "model": model_name,
+            "model_type": "fractional-logit GLM with natural cubic spline",
+            "period": PRIMARY_PERIOD,
+            "team_type": str(data["team_type"].iloc[0]),
+            "income_measure": income_column,
+            "term": str(term),
+            "term_role": "adjustment_or_intercept",
+            "beta_log_odds": beta,
+            "robust_se_hc0_corrected": float(standard_errors[index]),
+            "p_value": float(p_values[index]),
+            "ci95_lower_beta": lower,
+            "ci95_upper_beta": upper,
+            "odds_ratio": float(np.exp(np.clip(beta, -50, 50))),
+            "ci95_lower_or": float(np.exp(np.clip(lower, -50, 50))),
+            "ci95_upper_or": float(np.exp(np.clip(upper, -50, 50))),
+        })
+    coefficients.append({
+        "model": model_name,
+        "model_type": "fractional-logit GLM with natural cubic spline",
+        "period": PRIMARY_PERIOD,
+        "team_type": str(data["team_type"].iloc[0]),
+        "income_measure": income_column,
+        "term": "income_spline_global_wald_test",
+        "term_role": "joint_test_of_income_spline",
+        "beta_log_odds": np.nan,
+        "robust_se_hc0_corrected": np.nan,
+        "p_value": global_p,
+        "ci95_lower_beta": np.nan,
+        "ci95_upper_beta": np.nan,
+        "odds_ratio": np.nan,
+        "ci95_lower_or": np.nan,
+        "ci95_upper_or": np.nan,
+        "wald_chi2": global_chi2,
+        "wald_df": int(len(spline_columns)),
+    })
+
+    # Marginally standardized predicted municipal proportions at selected
+    # income percentiles, averaging over the observed region/population mix.
+    quantile_levels = (0.05, 0.25, 0.50, 0.75, 0.95)
+    standardized_values = data[income_column].quantile(quantile_levels)
+    raw_income_values = data[income_raw_column].quantile(quantile_levels)
+    predictions: list[dict[str, Any]] = []
+    design_info = spline_design.design_info
+    for quantile, z_value, raw_value in zip(quantile_levels, standardized_values, raw_income_values):
+        new_spline = build_design_matrices(
+            [design_info],
+            {"x": np.repeat(float(z_value), len(data))},
+            return_type="dataframe",
+        )[0]
+        new_spline.columns = spline_columns
+        new_design = pd.concat([base_design, new_spline.reset_index(drop=True)], axis=1)
+        new_design = new_design[exog.columns].astype(float)
+        new_values = new_design.to_numpy(dtype=float)
+        linear_predictor = new_values @ params
+        fitted = expit(linear_predictor)
+        predicted_mean = float(np.mean(fitted))
+        gradient = np.mean((fitted * (1.0 - fitted))[:, None] * new_values, axis=0)
+        variance = float(gradient @ covariance @ gradient.T)
+        se_mean = float(np.sqrt(max(0.0, variance)))
+        predictions.append({
+            "model": model_name,
+            "period": PRIMARY_PERIOD,
+            "team_type": str(data["team_type"].iloc[0]),
+            "income_measure": income_raw_column,
+            "income_percentile": int(round(quantile * 100)),
+            "income_z": float(z_value),
+            "income_brl_nominal_2022": float(raw_value),
+            "adjusted_mean_municipal_proportion_optimo": predicted_mean,
+            "ci95_lower": max(0.0, predicted_mean - 1.96 * se_mean),
+            "ci95_upper": min(1.0, predicted_mean + 1.96 * se_mean),
+            "n_municipalities": municipalities,
+            "weighting": "equal weight per municipality",
+        })
+
+    status = {
+        "model": model_name,
+        "model_type": "fractional-logit GLM with natural cubic spline",
+        "period": PRIMARY_PERIOD,
+        "team_type": str(data["team_type"].iloc[0]),
+        "income_measure": income_column,
+        "status": "estimated",
+        "n_observations": int(len(data)),
+        "n_municipalities": municipalities,
+        "n_teams_described": int(data["n_teams"].sum()),
+        "municipality_weighting": "equal weight per municipality",
+        "income_spline_df": len(spline_columns),
+        "income_spline_global_wald_chi2": global_chi2,
+        "income_spline_global_wald_df": len(spline_columns),
+        "income_spline_global_wald_p": global_p,
+        "covariance_type": "HC0 heteroskedasticity-robust",
+        "covariance_small_sample_scaling_factor": float(small_sample_factor),
+        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+        "pearson_dispersion_diagnostic": (
+            float(result.pearson_chi2 / result.df_resid)
+            if float(result.df_resid) > 0 else None
+        ),
+        "warnings": warning_text,
+        "statsmodels_version": __import__("statsmodels").__version__,
+    }
+    return pd.DataFrame(coefficients), status, pd.DataFrame(predictions)
+
+
 def create_figures(
     distribution: pd.DataFrame,
     cross_section: pd.DataFrame,
