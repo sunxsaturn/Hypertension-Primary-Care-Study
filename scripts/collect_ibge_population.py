@@ -133,7 +133,7 @@ def main() -> int:
     processed_hash = hashlib.sha256(processed_path.read_bytes()).hexdigest()
 
     population_values = [int(row["population_resident_2022"]) for row in rows]
-    variable_code_key = _header_key(payload[0], r"Variável\\s*\\(Código\\)")
+    variable_code_key = _header_key(payload[0], r"Variável\s*\(Código\)")
     variable_name_key = _header_key(payload[0], r"^Variável$")
     variable_label = next(
         (
