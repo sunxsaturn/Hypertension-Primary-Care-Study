@@ -45,28 +45,33 @@ jobs:
           python -m pip install -r requirements-automation.txt
 
       - name: Collect municipal median and mean income from public IBGE SIDRA API
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
       - name: Collect municipal population from public IBGE SIDRA API
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_population.py 2>&1 | tee artifacts/ibge-population-collection.log
 
       - name: Join municipal IBGE covariates by official code
+        if: github.ref == 'refs/heads/main'
         run: |
           python scripts/prepare_ibge_covariates.py
 
       - name: Collect public municipal C5 classifications from SIAPS
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_siaps_c5.py 2>&1 | tee artifacts/siaps-c5-collection.log
 
       - name: Probe public C5 aggregate API
+        if: github.ref == 'refs/heads/main'
         id: c5_api_probe
         continue-on-error: true
         run: |
@@ -81,6 +86,7 @@ jobs:
           python scripts/validate_project.py
 
       - name: Run reproducible C5 descriptive and GEE analysis
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
