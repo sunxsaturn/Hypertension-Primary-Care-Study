@@ -1,6 +1,6 @@
 # Plano de análise estatística — versão candidata
 
-**Status:** nenhuma análise do desfecho foi executada. O plano permanece condicionado à obtenção e validação da exportação pública agregada do C5.
+**Status:** base C5 adquirida e validada estruturalmente para cinco quadrimestres. A análise reproduzível está em execução/validação sobre os dados reais; nenhum resultado inferencial é declarado antes da conclusão dos modelos e diagnósticos.
 
 ## Unidade de análise
 
