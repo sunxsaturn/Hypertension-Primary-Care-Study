@@ -1,4 +1,4 @@
-# Rendimento domiciliar per capita mediano e classificação das equipes no cuidado à hipertensão: estudo ecológico transversal no Brasil, 2026
+# Rendimento domiciliar per capita mediano e classificação das equipes de Saúde da Família no cuidado à hipertensão: estudo ecológico transversal no Brasil em 2026
 
 **Modalidade proposta:** Artigo original.
 
