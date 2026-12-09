@@ -30,7 +30,7 @@ The outcome was obtained from the public PHC Co-Financing module — Assessment,
 
 Municipal median nominal monthly per-capita household income for 2022 was obtained from table 10295 of the Brazilian Institute of Geography and Statistics' Automatic Retrieval System (SIDRA), variable 13534 [8]. Mean per-capita income (variable 13431) was used in a sensitivity analysis. Municipal resident population in 2022 was obtained from SIDRA table 4709, variable 93 [9]. Covariates were linked using the seven-digit IBGE municipality code.
 
-For 2026Q2, C5 records were available for 5,544 eSF municipalities and 1,065 eAP municipalities. Boa Esperança do Norte, in Mato Grosso, was created after the 2022 Census and therefore had no separate census covariates. Its C5 counts were retained in descriptive analyses without imputation, and the municipality was excluded only from adjusted models. The analytical samples included 5,543 eSF municipalities and 1,064 eAP municipalities.
+For 2026Q2, C5 records were available for 5,544 eSF municipalities and 1,065 eAP municipalities. Boa Esperança do Norte, in Mato Grosso, was created after the 2022 Census and therefore had no separate census covariates. Its C5 counts were retained in descriptive analyses without imputation. In this period, the municipality had two eSF teams and two eAP teams; these four teams were excluded only from adjusted models requiring census covariates. The analytical samples included 5,543 municipalities and 54,966 eSF teams, and 1,064 municipalities and 5,728 eAP teams.
 
 ### Variables and statistical analysis
 
@@ -64,7 +64,7 @@ The extraction comprised 132,256 normalized rows, grouped into 33,064 municipali
 | 2026Q1 | 54,968 | 26,074 (47.4%) | 5,778 | 3,018 (52.2%) |
 | 2026Q2 | 54,968 | 29,101 (52.9%) | 5,730 | 3,542 (61.8%) |
 
-The adjusted analysis included 5,543 municipalities and 54,966 eSF teams, after excluding Boa Esperança do Norte because it had no municipality-specific census covariates. The eAP analysis included 1,064 municipalities and 5,728 teams.
+The adjusted analysis included 5,543 municipalities and 54,966 eSF teams. Of the 54,968 teams in the descriptive total, two belonged to Boa Esperança do Norte, a municipality without its own census covariates. The eAP analysis included 1,064 municipalities and 5,728 teams; two of the 5,730 teams in the descriptive total also belonged to that municipality and were excluded from adjusted models.
 
 **Table 2. Municipal characteristics in the sample with C5 and available census covariates, 2026Q2.**
 
