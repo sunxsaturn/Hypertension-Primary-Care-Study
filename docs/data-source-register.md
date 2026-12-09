@@ -40,12 +40,14 @@ A população residente de 2022 é usada para caracterizar o porte municipal e a
 Os arquivos brutos devem permanecer inalterados. Para cada coleta, conservar URL, data/hora, filtros, versão da fonte, nome do arquivo e SHA-256. Dados ausentes permanecem ausentes; ausência de observação C5 nunca será convertida em zero. É proibido adicionar microdados, prontuários, listas nominais ou identificadores pessoais.
 
 
-## SIAPS C5 public API — validated
-- Public screen: https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre
-- Endpoint: `POST https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro`
-- National request body for one period: `{"nuQuadrimestre":["2026Q2"],"coMunicipioIbge":[],"uf":[]}`
-- The national request returned HTTP 200 with 126,892 aggregate array entries across the response structures. The `conceitoPorIndicadorQualidade` array contains C5 where `coTipoIndicador=104`.
-- C5 rows contain municipality (six-digit SIAPS code), UF, quadrimester, team type, indicator label, and four classification counts.
-- The national response passed a recursive scan for person-level and team identifiers (no CPF/CNS/patient fields/CNES/INE).
-- An explicit list of all 27 UFs exceeded the probe timeout; the national request with empty UF and municipality filters succeeded.
-- The automated collector now queries each pre-specified homologated quadrimester nationally, filters C5, maps municipal codes via the official IBGE table, and stores raw responses, normalized data, and SHA-256 manifests.
+## SIAPS C5 public aggregate API — identified; longitudinal collection pending
+
+- Tela pública: https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre
+- Endpoint público: `POST https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro`
+- Consulta nacional testada para `2026Q2`: `{"nuQuadrimestre":["2026Q2"],"coMunicipioIbge":[],"uf":[]}`.
+- O teste nacional retornou HTTP 200 e confirmou a presença de C5 no array `conceitoPorIndicadorQualidade`, pelo código `coTipoIndicador=104`.
+- Os registros C5 inspecionados apresentam código municipal SIAPS de seis dígitos, UF, quadrimestre, tipo amplo de equipe (`eSF`/`eAP`), rótulo do indicador e quatro contagens de classificação.
+- O código municipal SIAPS é vinculado ao código IBGE municipal de sete dígitos por correspondência única dos seis primeiros dígitos, com conferência da UF. Chaves sem correspondência, ambíguas ou discordantes interrompem a coleta.
+- A verificação de segurança foi aplicada aos registros C5 que serão retidos, e não a componentes não relacionados retornados no mesmo payload. Não serão armazenados outros arrays do painel, nomes de equipes, CNES, INE ou dados pessoais.
+- A consulta de teste comprova a rota e o esquema inicial, mas não comprova a cobertura completa dos cinco quadrimestres. A coleta longitudinal automatizada está em execução; a base só será aceita após validação de todas as requisições, cobertura e consistência das quatro categorias, e manifesto de proveniência/hash.
+- A dimensão pública observada distingue eSF e eAP, mas não demonstrou separar os subtipos de eAP 70 e 76.
