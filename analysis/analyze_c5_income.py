@@ -131,6 +131,8 @@ def build_panel(c5:pd.DataFrame,cov:pd.DataFrame)->pd.DataFrame:
     for category,name in COUNTS.items():
         if category not in wide.columns:
             raise AnalysisValidationError(f"Missing classification: {category}")
+    wide=wide.rename(columns=COUNTS)
+    for name in COUNTS.values():
         wide[name]=wide[name].astype("int64")
     count_names=list(COUNTS.values())
     wide["n_teams"]=wide[count_names].sum(axis=1)
