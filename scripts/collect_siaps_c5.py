@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,6 +30,14 @@ C5_LABEL = "Cuidado da Pessoa com Hipertensão"
 TARGET_QUADRIMESTERS = ("2025Q1", "2025Q2", "2025Q3", "2026Q1", "2026Q2")
 TIMEOUT = (20, 90)
 MAX_RESPONSE_BYTES = 100 * 1024 * 1024
+MAX_TRANSIENT_RETRIES = 1
+RETRY_DELAY_SECONDS = 3
+UF_CODES = (
+    "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO",
+    "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR",
+    "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO",
+)
+UF_CHUNK_SIZE = 5
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 METADATA_DIR = Path("data/metadata")
@@ -350,132 +359,113 @@ def build_c5_raw_document(
 
 
 def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes]]:
-    import requests
-
     session = create_session()
     periods, catalogue_manifest = discover_homologated_quadrimesters(session)
     municipality_map = build_six_digit_ibge_map()
+    uf_groups = split_uf_codes()
 
     all_rows: list[dict[str, str]] = []
     raw_files: dict[str, bytes] = {}
     period_summaries: list[dict[str, Any]] = []
-    batches = [[period] for period in periods]
-    batch_modes: list[dict[str, Any]] = []
 
-    def request_and_normalize(
-        batch: list[str],
-        request_body: dict[str, Any],
-        payload: Any,
-        response_status: int,
-        batch_fallback: bool,
-    ) -> None:
-        selected_by_period = extract_c5_rows_by_period(payload, set(batch))
-        missing = [period for period in batch if not selected_by_period.get(period)]
-        if missing:
-            raise SourceValidationError(
-                "SIAPS batch response omitted C5 records for: " + ", ".join(missing)
-            )
+    for period in periods:
+        print(f"SIAPS C5: collecting {period} in {len(uf_groups)} UF groups", flush=True)
+        period_rows: list[dict[str, Any]] = []
+        request_records: list[dict[str, Any]] = []
+        period_http_statuses: list[int] = []
+        total_response_bytes = 0
+        retries_used = 0
 
-        for period in batch:
-            c5_rows = selected_by_period[period]
-            normalized = normalize_c5_rows(c5_rows, period, municipality_map)
-            retrieved_at = datetime.now(timezone.utc).isoformat()
-            raw_document = build_c5_raw_document(
-                period, request_body, c5_rows, retrieved_at_utc=retrieved_at
-            )
-            raw_bytes = (
-                json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\\n"
-            ).encode("utf-8")
-            digest = hashlib.sha256(raw_bytes).hexdigest()
-            raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
-            raw_files[raw_name] = raw_bytes
-
-            municipalities = {row["municipality_ibge_code"] for row in normalized}
-            states = {row["uf"] for row in normalized}
-            team_types = sorted({row["team_type"] for row in normalized})
-            classification_totals = {
-                classification: sum(
-                    int(row["team_count"])
-                    for row in normalized
-                    if row["classification"] == classification
-                )
-                for classification, _ in CLASSIFICATION_FIELDS
+        for group_index, uf_group in enumerate(uf_groups, start=1):
+            body = {
+                "nuQuadrimestre": [period],
+                "coMunicipioIbge": [],
+                "uf": uf_group,
             }
-            period_summaries.append({
-                "quadrimester": period,
-                "http_status": response_status,
-                "request_mode": "batch" if len(batch) > 1 and not batch_fallback else "single_period",
-                "request_batch": batch,
-                "response_sha256": digest,
-                "raw_file": raw_name,
-                "c5_aggregate_rows": len(c5_rows),
-                "normalized_rows": len(normalized),
-                "municipalities": len(municipalities),
-                "states": sorted(states),
-                "state_count": len(states),
-                "team_types": team_types,
-                "classification_team_totals": classification_totals,
-            })
-            all_rows.extend(normalized)
-
-    for batch in batches:
-        body = {
-            "nuQuadrimestre": list(batch),
-            "coMunicipioIbge": [],
-            "uf": [],
-        }
-        print(f"SIAPS C5: requesting national batch {batch}", flush=True)
-        try:
-            response, payload = request_json(session, FILTER_ENDPOINT, body=body)
             print(
-                f"SIAPS C5: received HTTP {response.status_code}, "
-                f"{len(response.content)} bytes for {batch}",
+                f"SIAPS C5: {period} request {group_index}/{len(uf_groups)} UFs={','.join(uf_group)}",
                 flush=True,
             )
-            selected = extract_c5_rows_by_period(payload, set(batch))
-            missing = [period for period in batch if not selected.get(period)]
-            if missing:
-                raise SourceValidationError(
-                    "SIAPS batch response omitted C5 records for: " + ", ".join(missing)
-                )
-            request_and_normalize(
-                batch, body, payload, response.status_code, batch_fallback=False
+            response, payload, retry_count = request_json_with_retry(
+                session, FILTER_ENDPOINT, body=body
             )
-            batch_modes.append({
-                "periods": batch,
-                "mode": "batch",
+            selected = extract_c5_rows_by_period(payload, {period})[period]
+            validate_requested_uf_rows(selected, uf_group)
+            if len(response.content) > MAX_RESPONSE_BYTES:
+                raise SourceValidationError(
+                    f"SIAPS response exceeded the {MAX_RESPONSE_BYTES}-byte safety limit."
+                )
+            print(
+                f"SIAPS C5: {period} UFs={','.join(uf_group)} HTTP {response.status_code}, "
+                f"{len(response.content)} bytes, {len(selected)} C5 rows",
+                flush=True,
+            )
+
+            period_rows.extend(selected)
+            period_http_statuses.append(response.status_code)
+            total_response_bytes += len(response.content)
+            retries_used += retry_count
+            request_records.append({
+                "request_body": body,
+                "requested_ufs": uf_group,
                 "http_status": response.status_code,
+                "response_bytes": len(response.content),
+                "c5_rows": len(selected),
+                "transient_retries": retry_count,
             })
-        except (requests.RequestException, SourceValidationError) as batch_error:
-            if len(batch) == 1:
-                raise
-            # Some SIAPS versions may limit multi-period queries. Fall back to
-            # individual national requests, preserving complete-period coverage.
-            fallback_statuses = []
-            for period in batch:
-                single_body = {
-                    "nuQuadrimestre": [period],
-                    "coMunicipioIbge": [],
-                    "uf": [],
-                }
-                print(f"SIAPS C5: falling back to individual period {period}", flush=True)
-                single_response, single_payload = request_json(
-                    session, FILTER_ENDPOINT, body=single_body
-                )
-                request_and_normalize(
-                    [period],
-                    single_body,
-                    single_payload,
-                    single_response.status_code,
-                    batch_fallback=True,
-                )
-                fallback_statuses.append(single_response.status_code)
-            batch_modes.append({
-                "periods": batch,
-                "mode": "individual_fallback",
-                "batch_error": f"{type(batch_error).__name__}: {str(batch_error)[:400]}",
-                "fallback_http_statuses": fallback_statuses,
-            })
+
+        if not period_rows:
+            raise SourceValidationError(f"No C5 records returned for quadrimester {period}.")
+
+        normalized = normalize_c5_rows(period_rows, period, municipality_map)
+        retrieved_at = datetime.now(timezone.utc).isoformat()
+        requested_ufs = [uf for group in uf_groups for uf in group]
+        raw_document = build_c5_raw_document(
+            period,
+            [record["request_body"] for record in request_records],
+            requested_ufs,
+            period_rows,
+            retrieved_at_utc=retrieved_at,
+        )
+        raw_bytes = (
+            json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\\n"
+        ).encode("utf-8")
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
+        raw_files[raw_name] = raw_bytes
+
+        municipalities = {row["municipality_ibge_code"] for row in normalized}
+        states = {row["uf"] for row in normalized}
+        team_types = sorted({row["team_type"] for row in normalized})
+        classification_totals = {
+            classification: sum(
+                int(row["team_count"])
+                for row in normalized
+                if row["classification"] == classification
+            )
+            for classification, _ in CLASSIFICATION_FIELDS
+        }
+        period_summaries.append({
+            "quadrimester": period,
+            "request_mode": "partitioned_by_uf",
+            "http_statuses": period_http_statuses,
+            "request_count": len(request_records),
+            "request_details": request_records,
+            "requested_uf_count": len(requested_ufs),
+            "received_ufs": sorted(states),
+            "missing_ufs": sorted(set(UF_CODES) - states),
+            "total_response_bytes": total_response_bytes,
+            "transient_retries": retries_used,
+            "filtered_c5_sha256": digest,
+            "raw_file": raw_name,
+            "c5_aggregate_rows": len(period_rows),
+            "normalized_rows": len(normalized),
+            "municipalities": len(municipalities),
+            "state_count": len(states),
+            "team_types": team_types,
+            "classification_team_totals": classification_totals,
+        })
+        all_rows.extend(normalized)
 
     keys = [
         (
@@ -495,11 +485,11 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "api_endpoint": FILTER_ENDPOINT,
         "indicator_code": C5_CODE,
         "indicator_label": C5_LABEL,
-        "request_scope": "national public aggregate municipal data; no UF or municipality restriction",
+        "request_scope": "public aggregate municipality-level data partitioned across all 27 UFs; no municipality-specific IDs or authentication",
         "request_body_template": {
-            "nuQuadrimestre": ["one homologated period per national request"],
+            "nuQuadrimestre": ["one homologated period per request"],
             "coMunicipioIbge": [],
-            "uf": [],
+            "uf": ["non-overlapping UF subset; all 27 UFs requested"],
         },
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "ibge_mapping_file": IBGE_COVARIATES.name,
@@ -507,13 +497,13 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "ibge_municipalities_available_for_mapping": len(municipality_map),
         "classification_order": [name for name, _ in CLASSIFICATION_FIELDS],
         "period_catalogue": catalogue_manifest,
-        "request_batches": batch_modes,
+        "uf_groups": uf_groups,
         "periods": sorted(period_summaries, key=lambda item: item["quadrimester"]),
         "total_normalized_rows": len(all_rows),
         "data_scope": "public aggregate municipality × quadrimester × team type × C5 classification counts",
         "person_level_data": False,
         "team_identifiers_included": False,
-        "raw_retention": "Only the source C5 aggregate rows are retained, not unrelated dashboard aggregates or charts.",
+        "raw_retention": "Only source C5 aggregate rows are retained; unrelated dashboard arrays and charts are discarded.",
         "interpretation": "C5 team classification counts; not individual hypertension control or patient outcomes",
     }
     return all_rows, manifest, raw_files
