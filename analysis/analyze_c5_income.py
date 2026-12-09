@@ -120,8 +120,14 @@ def build_panel(c5:pd.DataFrame,cov:pd.DataFrame)->pd.DataFrame:
     if cov[POP].isna().any() or (cov[POP]<=0).any():
         raise AnalysisValidationError("Population must be present and positive.")
 
+    metadata_columns=["municipality_name","uf","region"]
+    inconsistent=c5.groupby("municipality_ibge_code")[metadata_columns].nunique().gt(1).any(axis=1)
+    if inconsistent.any():
+        raise AnalysisValidationError("Municipality name, UF or region changes across C5 rows.")
+    municipality_metadata=c5[["municipality_ibge_code",*metadata_columns]].drop_duplicates()
     wide=c5.pivot(index=GROUP,columns="classification",values="team_count").reset_index()
     wide.columns.name=None
+    wide=wide.merge(municipality_metadata,on="municipality_ibge_code",how="left",validate="many_to_one")
     for category,name in COUNTS.items():
         if category not in wide.columns:
             raise AnalysisValidationError(f"Missing classification: {category}")
