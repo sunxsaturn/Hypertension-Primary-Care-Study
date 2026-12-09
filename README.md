@@ -14,7 +14,7 @@ This repository is the single source of truth for the study protocol, data prove
 
 ## Important measurement boundary
 
-The official C5 methodology calculates a team-level score from care practices documented for people with hypertension linked to the team. Each of four practices contributes 25 points, with a defined exception for the home-visit practice in eAP type 76. The public SIAPS co-financing dashboard exports aggregate counts of valid teams by C5 classification at municipal level, quadrimester, and team type.
+The official C5 methodology derives team performance from care practices documented for people with hypertension linked to the team. Each of four practice domains contributes 25 points, with a defined exception for the home-visit practice in eAP type 76. The study uses only public aggregate counts of teams by C5 classification, municipality, quadrimester, and broad team type (eSF/eAP); the public field observed does not distinguish eAP subtypes 70 and 76.
 
 This study therefore analyzes **the distribution of team classifications**, not people, hypertension prevalence, individual blood-pressure control, or clinical outcomes. The C5 classification is not a substitute for measured blood-pressure control. eSF and eAP results will be stratified; they will not be pooled without a defensible harmonization.
 
@@ -34,7 +34,7 @@ This study therefore analyzes **the distribution of team classifications**, not 
 
 ## Current phase
 
-**Phase 0 — data feasibility and protocol development.** No results have been analyzed. The protocol is a draft and must not be represented as prospectively registered or finalized. The first technical gate is to verify the public SIAPS CSV/XLSX export schema, national coverage, and a reproducible public acquisition method.
+**Phase 0 — data feasibility and protocol development.** IBGE income and population covariates have been collected and harmonized for 5,570 municipalities. The public SIAPS C5 aggregate endpoint has been identified and a national test response inspected. The full five-quadrimester C5 acquisition is being adapted to smaller UF batches after a national response timed out; no C5 analytical dataset or inferential results are accepted until all requests and validation checks pass. The protocol remains a draft and must not be represented as prospectively registered or finalized.
 
 ## Reproducibility principles
 
