@@ -6,7 +6,7 @@ URL: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/
 
 ## Conceito
 
-O C5 monitora o cuidado da pessoa com hipertensão na APS por meio de boas práticas registradas. A nota metodológica descreve atualização mensal dos registros e avaliação quadrimestral. A granularidade técnica do indicador é a equipe identificada pelo INE.
+O C5 monitora o cuidado da pessoa com hipertensão na APS por meio de boas práticas registradas. A nota metodológica descreve atualização mensal dos registros e avaliação quadrimestral. A granularidade técnica original do indicador é a equipe identificada pelo INE; este estudo recebe somente a distribuição municipal agregada, sem INE.
 
 O indicador não é uma medida direta de pressão arterial controlada nem um desfecho clínico. A pontuação depende de práticas assistenciais registradas e pode ser influenciada por qualidade, atraso ou completude da documentação.
 
@@ -19,7 +19,7 @@ A nota técnica atribui 25 pontos a cada prática:
 3. Registro de peso e altura no mesmo atendimento/registro elegível, dentro dos últimos doze meses, conforme a redação e regra operacional da nota vigente.
 4. Pelo menos duas visitas domiciliares realizadas por ACS/TACS, com intervalo mínimo de 30 dias, nos últimos doze meses.
 
-**Exceção:** para equipe de Atenção Primária (eAP), tipo 76, a prática 4 não é considerada como condicionante de pontuação. Os resultados e a interpretação por tipo de equipe devem respeitar essa regra. Não combinar eSF e eAP sem estratificação ou harmonização explicitamente justificada.
+**Exceção:** para equipe de Atenção Primária (eAP), tipo 76, a prática 4 não é considerada como condicionante de pontuação. A extração pública deste estudo contém apenas os grupos amplos eSF e eAP; o campo/subtipo que permitiria isolar a eAP 76 não está presente na base processada. Portanto, não se presume que todos os registros eAP sejam tipo 76, nem se atribui a eles uma regra não verificável. A possível mistura de subtipos e a impossibilidade de estratificá-los serão registradas como limitação. Não combinar eSF e eAP sem estratificação ou harmonização explicitamente justificada.
 
 ## Classificações oficiais
 
@@ -32,7 +32,7 @@ A nota vigente descreve os seguintes intervalos:
 | Suficiente | >25 a 50 |
 | Regular | ≤25 |
 
-Os limites são aplicados à pontuação do indicador conforme a nota oficial. A análise deste estudo não recalculará o escore individual de pessoas nem o escore de cada INE a partir de prontuários. Utilizará somente a distribuição agregada de equipes por classificação que o painel público disponibilizar.
+Os limites são aplicados ao percentual do indicador de cada equipe conforme a nota oficial. A nota descreve a soma da pontuação obtida nas boas práticas e o denominador de pessoas com hipertensão vinculadas à equipe. A análise deste estudo não recalculará o escore individual de pessoas nem o escore de cada INE a partir de prontuários. Utilizará somente a distribuição agregada de equipes por classificação disponibilizada publicamente.
 
 ## O que o projeto poderá medir
 
