@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = [
     "README.md",
+    "protocol/protocol-v0.4-draft.md",
+    "analysis/analyze_c5_income.py",
+    "tests/test_c5_analysis.py",
     "protocol/protocol-v0.1.md",
     "docs/data-source-register.md",
     "docs/ethics-and-governance.md",
@@ -123,7 +126,8 @@ def validate_data(path: Path) -> list[str]:
 
 def main() -> int:
     errors = validate_layout() + validate_data(DATA_FILE)
-    for script in (ROOT / "scripts").glob("*.py"):
+    python_files = list((ROOT / "scripts").glob("*.py")) + list((ROOT / "analysis").glob("*.py"))
+    for script in python_files:
         try:
             compile(script.read_text(encoding="utf-8"), str(script), "exec")
         except SyntaxError as exc:
