@@ -29,7 +29,8 @@ PUBLIC_SCREEN = "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestr
 C5_CODE = 104
 C5_LABEL = "Cuidado da Pessoa com Hipertensão"
 TARGET_QUADRIMESTERS = ("2025Q1", "2025Q2", "2025Q3", "2026Q1", "2026Q2")
-TIMEOUT = (15, 75)\nMAX_WORKERS = 6
+TIMEOUT = (15, 75)
+MAX_WORKERS = 6
 MAX_RESPONSE_BYTES = 100 * 1024 * 1024
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
@@ -404,7 +405,7 @@ def prepare_state_export(
         selected,
     )
     raw_bytes = (
-        json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\\n"
+        json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\n"
     ).encode("utf-8")
     content_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     compressed = gzip.compress(raw_bytes, compresslevel=9, mtime=0)
