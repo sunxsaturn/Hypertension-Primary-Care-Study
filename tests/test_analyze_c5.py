@@ -189,6 +189,37 @@ class C5AnalysisTests(unittest.TestCase):
         self.assertTrue(np.isfinite(float(income_row["odds_ratio"])))
         self.assertGreater(float(income_row["ci95_upper_or"]), 0)
 
+    def test_fractional_logit_spline_primary_model_and_marginal_predictions(self) -> None:
+        c5, cov = self.frames()
+        c5, cov = module.validate_frames(c5, cov)
+        panel = module.build_analysis_frame(c5, cov)
+        data = module.build_cross_section(panel)
+        data = data[data["team_type"] == "eSF"].copy()
+        coefficients, status, predictions = module.fit_fractional_spline_model(
+            data,
+            "income_median_z",
+            "median_household_income_pc_2022_brl_nominal",
+            "eSF_median_spline_test",
+        )
+        self.assertEqual(status["status"], "estimated")
+        self.assertEqual(status["municipality_weighting"], "equal weight per municipality")
+        self.assertEqual(status["income_spline_df"], 4)
+        self.assertTrue(0.0 <= status["income_spline_global_wald_p"] <= 1.0)
+        self.assertEqual(len(predictions), 5)
+        self.assertEqual(
+            set(predictions["income_percentile"]),
+            {5, 25, 50, 75, 95},
+        )
+        self.assertTrue(
+            predictions["adjusted_mean_municipal_proportion_optimo"].between(0, 1).all()
+        )
+        self.assertTrue((predictions["ci95_lower"] <= predictions["ci95_upper"]).all())
+        global_test = coefficients[
+            coefficients["term"] == "income_spline_global_wald_test"
+        ].iloc[0]
+        self.assertTrue(np.isfinite(float(global_test["wald_chi2"])))
+        self.assertGreaterEqual(float(global_test["wald_df"]), 1)
+
     def test_grouped_binomial_is_team_weighted_sensitivity(self) -> None:
         c5, cov = self.frames()
         c5, cov = module.validate_frames(c5, cov)
