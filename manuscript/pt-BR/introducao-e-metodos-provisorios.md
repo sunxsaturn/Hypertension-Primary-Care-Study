@@ -1,4 +1,6 @@
-# Manuscrito provisório — introdução e métodos planejados
+# Documento histórico — introdução e métodos preliminares
+
+> A versão integral mais recente está em [artigo-completo-v0.1-rascunho.md](artigo-completo-v0.1-rascunho.md). Este arquivo é mantido como registro da primeira redação e não deve ser usado isoladamente para submissão.
 
 > **Status editorial (9 de dezembro de 2026):** rascunho de trabalho atualizado após aquisição e validação estrutural da base pública agregada C5. As tabelas descritivas preliminares foram calculadas; as estimativas inferenciais automatizadas ainda exigem conferência de modelo, pressupostos e interpretação pelo único autor. O protocolo v0.4 é posterior à coleta e não constitui pré-registro.
 
@@ -68,7 +70,7 @@ Os dados brutos públicos serão preservados sem alteração, com URL, data de a
 
 O artigo terá um único autor humano, responsável pelas decisões científicas, validação das fontes, interpretação, integridade e aprovação final. Ferramentas de inteligência artificial poderão auxiliar programação, organização, revisão de linguagem e tradução; não serão autoras nem serão apresentadas como segundo avaliador independente.
 
-## Resultados descritivos preliminares
+## Resultados descritivos preliminares — versão anterior ao manuscrito integral
 
 A validação estrutural da base processada identificou 132.256 linhas, sem chaves duplicadas, contagens negativas ou não inteiras, e sem grupos incompletos quanto às quatro classificações. A unidade de análise agregada produziu 33.064 grupos município × quadrimestre × tipo de equipe. Seis grupos não puderam ser vinculados às covariáveis municipais do Censo de 2022 por se referirem a Boa Esperança do Norte (MT), município criado após o Censo; essas observações permanecem nas descrições C5 e não recebem renda ou população imputadas.
 
