@@ -83,11 +83,12 @@ Renda e população municipais foram coletadas da API pública SIDRA do IBGE e v
 1. Validar códigos IBGE, metadados, chaves únicas, quatro categorias e contagens inteiras não negativas.
 2. Descrever contagens e proporções por quadrimestre e tipo de equipe, sem testar tendência ou mudança temporal.
 3. Para 2026Q2, calcular a proporção municipal de equipes eSF Ótimo entre todas as equipes classificadas; eAP será analisada separadamente como exploração.
-4. **Modelo primário:** fractional logit para a proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual por município. Incluirá rendimento mediano padronizado, macrorregião e log(população 2022), com covariância sandwich HC0 e fator de escala n/(n-1), conforme documentado para GLM no statsmodels 0.15.0.
-5. O rendimento médio será sensibilidade no fractional logit eSF. Modelos fractional logit eAP com rendimento mediano e médio serão exploratórios.
-6. Como sensibilidade de estimando, ajustar modelos binomiais agrupados com sucessos = equipes Ótimo e fracassos = Bom + Suficiente + Regular, ponderando implicitamente os municípios pelo número de equipes classificadas. Essa análise estima a associação para a equipe média, não para o município médio, e não substituirá o modelo principal.
-7. Serão avaliados posto completo da matriz de desenho, convergência, erros-padrão, intervalos de confiança, influência e estabilidade. A dispersão de Pearson será relatada nos modelos binomiais agrupados; sobredispersão elevada será tratada como limitação.
-8. Serão relatadas razões de chances e IC95%. Não haverá inferência causal ou individual.
+4. **Modelo primário exploratório:** fractional logit para a proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual por município. A renda mediana será modelada por spline cúbico natural com quatro graus de liberdade, com macrorregião e log(população 2022) como ajustes; covariância sandwich robusta HC0 com correção de pequena amostra n/(n-p).
+5. A forma spline foi adotada após diagnósticos da especificação linear indicarem curvatura e melhor ajuste para a spline. Como a escolha foi feita após inspeção dos dados e o protocolo não foi congelado prospectivamente, a análise é exploratória e não confirmatória. Serão apresentados teste de Wald conjunto e proporções municipais ajustadas nos percentis 5, 25, 50, 75 e 95 do rendimento, com IC95%.
+6. Fractional logit linear eSF com renda mediana (sensibilidade de forma funcional) e renda média (sensibilidade de exposição). Modelos spline e lineares eAP serão exploratórios.
+7. Como sensibilidade de estimando, ajustar modelos binomiais agrupados com sucessos = equipes Ótimo e fracassos = Bom + Suficiente + Regular, ponderando implicitamente os municípios pelo número de equipes classificadas. Essa análise estima a associação para a equipe média, não para o município médio, e não substituirá o modelo principal.
+8. Serão avaliados posto completo da matriz de desenho, convergência, erros-padrão, intervalos de confiança, influência e estabilidade. A dispersão de Pearson será relatada nos modelos binomiais agrupados; sobredispersão elevada será tratada como limitação.
+9. Serão relatadas razões de chances quando aplicáveis, teste conjunto da spline e IC95%. Não haverá inferência causal ou individual.
 
 ## 10. Ética, autoria e IA
 
