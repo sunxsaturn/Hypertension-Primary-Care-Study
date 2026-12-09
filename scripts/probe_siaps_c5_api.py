@@ -42,14 +42,15 @@ def get_json(session: requests.Session, url: str, params: dict[str, Any] | None 
 
 
 def walk_keys(value: Any, path: str = "") -> list[str]:
+    """Return paths of forbidden identifiers only when they carry a value."""
     findings: list[str] = []
     if isinstance(value, list):
-        for index, child in enumerate(value[:20]):
+        for index, child in enumerate(value[:100]):
             findings.extend(walk_keys(child, f"{path}[{index}]"))
     elif isinstance(value, dict):
         for key, child in value.items():
             current = f"{path}.{key}" if path else key
-            if FORBIDDEN_KEY.search(str(key)):
+            if FORBIDDEN_KEY.search(str(key)) and child not in (None, "", [], {}):
                 findings.append(current)
             findings.extend(walk_keys(child, current))
     return findings
@@ -113,16 +114,6 @@ def main() -> int:
     endpoints = [
         ("public_quadrimesters", f"{BASE}/filtros/competencias", None),
         ("public_indicators", f"{BASE}/filtros/componentes", None),
-        (
-            "c5_national_general",
-            f"{BASE}/componente/indicador-quadrimestre/geral",
-            {"nuQuadrimestre": QUADRIMESTER, "indicadores": C5_INDICATOR},
-        ),
-        (
-            "c5_national_general_repeated_params",
-            f"{BASE}/componente/indicador-quadrimestre/geral",
-            [("nuQuadrimestre", QUADRIMESTER), ("indicadores", C5_INDICATOR)],
-        ),
     ]
 
     for label, url, params in endpoints:
@@ -132,22 +123,48 @@ def main() -> int:
         except requests.RequestException as exc:
             probes.append({"label": label, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
 
-    # Public filtered endpoint. Parameters are based on the public dashboard
-    # configuration in its own JavaScript bundle; the request contains aggregate
-    # filters only. No login, cookies, team IDs, CNES, or INE are supplied.
-    filter_params = {
-        "nuQuadrimestre": QUADRIMESTER,
-        "indicadores": C5_INDICATOR,
-    }
-    try:
-        status, content_type, payload = get_json(
-            session,
-            f"{BASE}/componente/indicador-quadrimestre/filtro",
-            filter_params,
-        )
-        probes.append(describe("c5_public_filter_get", status, content_type, payload))
-    except requests.RequestException as exc:
-        probes.append({"label": "c5_public_filter_get", "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
+    # The public dashboard sends an aggregate filter payload to this POST route.
+    # Values below come from the public catalogues: SP and the SIAPS municipality
+    # code (six digits) for São Paulo. No team, CNES, INE, user, or person ID is sent.
+    filter_url = f"{BASE}/componente/indicador-quadrimestre/filtro"
+    test_filters = [
+        (
+            "c5_public_filter_municipality",
+            {
+                "uf": ["SP"],
+                "nuQuadrimestre": [QUADRIMESTER],
+                "coMunicipioIbge": ["355030"],
+            },
+        ),
+        (
+            "c5_public_filter_state",
+            {
+                "uf": ["SP"],
+                "nuQuadrimestre": [QUADRIMESTER],
+                "coMunicipioIbge": [],
+            },
+        ),
+    ]
+
+    for label, body in test_filters:
+        try:
+            response = session.post(
+                filter_url,
+                json=body,
+                timeout=TIMEOUT,
+                allow_redirects=True,
+            )
+            content_type = response.headers.get("content-type", "")
+            try:
+                payload = response.json()
+            except ValueError:
+                payload = None
+            description = describe(label, response.status_code, content_type, payload)
+            description["request_body"] = body
+            description["response_body_preview"] = safe_preview(payload)
+            probes.append(description)
+        except requests.RequestException as exc:
+            probes.append({"label": label, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
 
     result = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -158,7 +175,7 @@ def main() -> int:
         "policy": "public aggregate API probes only; no authentication, cookies, nominal lists, CNES, or INE",
         "probes": probes,
         "working_aggregate_endpoint_found": any(
-            item.get("safe_for_aggregate_use") and item.get("label", "").startswith("c5_")
+            item.get("safe_for_aggregate_use") and item.get("label", "").startswith("c5_public_filter_")
             for item in probes
         ),
     }
