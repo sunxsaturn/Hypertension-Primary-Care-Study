@@ -1,0 +1,96 @@
+{
+  "generated_at_utc": "2026-12-09T07:46:07.710827+00:00",
+  "source_provenance": {
+    "retrieved_at_utc": "2026-12-09T07:44:44.950911+00:00",
+    "periods": [
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2026Q1",
+      "2026Q2"
+    ],
+    "processed_sha256": "b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d",
+    "ibge_covariates_sha256": "8cd8c7d8d8d61ea58f6bd1119eba46b2a1031869942da1dfd36c1fd5ece62fd2",
+    "raw_file_count_verified": 135,
+    "manifest_rows": 132256,
+    "person_level_data": false,
+    "team_identifiers_included": false
+  },
+  "panel_rows": 33064,
+  "municipalities": 5570,
+  "groups_missing_2022_covariates": 6,
+  "periods": [
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2026Q1",
+    "2026Q2"
+  ],
+  "team_types_separate": [
+    "eSF",
+    "eAP"
+  ],
+  "primary_outcome": "proportion of C5 classified teams in Ótimo",
+  "primary_exposure": "median_household_income_pc_2022_brl_nominal",
+  "sensitivity_exposure": "mean_household_income_pc_2022_brl_nominal",
+  "model": "binomial GEE; municipality cluster; exchangeable; robust sandwich",
+  "median_models": {
+    "exposure": "rendimento mediano",
+    "income_mean": 899.4462470820615,
+    "income_sd": 349.0378212137436,
+    "models": {
+      "eSF": {
+        "formula": "proportion_optimo ~ income_z * C(quadrimester) + population_log_z + C(region)",
+        "covariance": "exchangeable",
+        "standard_errors": "robust sandwich",
+        "complete_case_municipalities": 5544,
+        "municipality_period_observations": 27713,
+        "classified_teams": 273988,
+        "converged": true
+      },
+      "eAP": {
+        "formula": "proportion_optimo ~ income_z * C(quadrimester) + population_log_z + C(region)",
+        "covariance": "exchangeable",
+        "standard_errors": "robust sandwich",
+        "complete_case_municipalities": 1114,
+        "municipality_period_observations": 5345,
+        "classified_teams": 29005,
+        "converged": true
+      }
+    }
+  },
+  "mean_sensitivity_models": {
+    "exposure": "rendimento médio",
+    "income_mean": 1211.7016017238284,
+    "income_sd": 493.3082148772649,
+    "models": {
+      "eSF": {
+        "formula": "proportion_optimo ~ income_z * C(quadrimester) + population_log_z + C(region)",
+        "covariance": "exchangeable",
+        "standard_errors": "robust sandwich",
+        "complete_case_municipalities": 5544,
+        "municipality_period_observations": 27713,
+        "classified_teams": 273988,
+        "converged": true
+      },
+      "eAP": {
+        "formula": "proportion_optimo ~ income_z * C(quadrimester) + population_log_z + C(region)",
+        "covariance": "exchangeable",
+        "standard_errors": "robust sandwich",
+        "complete_case_municipalities": 1114,
+        "municipality_period_observations": 5345,
+        "classified_teams": 29005,
+        "converged": true
+      }
+    }
+  },
+  "software": {
+    "python": "3.12.16",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "aggregate team classifications only; no individual clinical outcomes; not causal"
+}
