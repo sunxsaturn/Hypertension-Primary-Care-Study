@@ -1,47 +1,26 @@
 # Dados
 
-Somente dados públicos e agregados. Nunca adicionar dados individuais, nominais, prontuários, identificadores de cidadãos ou arquivos restritos.
+Somente fontes públicas e dados agregados. São proibidos dados individuais, nominais, prontuários, identificadores de cidadãos/equipes ou arquivos restritos.
 
-- raw/: cópias imutáveis dos arquivos públicos originais, quando licenças e tamanho permitirem.
-- processed/: dados agregados derivados por scripts.
-- metadata/: origem, filtros, data/hora, versão da fonte e SHA-256.
+- raw/: extratos públicos originais, preservados sem alteração e comprimidos.
+- processed/: bases agregadas derivadas por scripts versionados.
+- metadata/: fonte, filtros, datas, versões, inventário e SHA-256.
 
-## Esquema normalizado esperado
-O arquivo futuro data/processed/c5_municipio_quadrimestre.csv deverá conter:
-- municipality_ibge_code: código municipal IBGE de sete dígitos.
-- municipality_name: nome do município.
-- uf: sigla da UF.
-- region: macrorregião.
-- quadrimester: quadrimestre SIAPS.
-- team_type: tipo de equipe informado na exportação.
-- classification: Regular, Suficiente, Bom ou Ótimo.
-- team_count: contagem inteira não negativa de equipes.
+## SIAPS C5
 
-Esse é o esquema de destino, não uma afirmação de que o arquivo público já usa esses nomes. O adaptador será definido após inspeção de um arquivo oficial real. Ausência não significa zero.
+A coleta usa a API pública de avaliação quadrimestral do SIAPS, filtrando coTipoIndicador=104 e o indicador “Cuidado da Pessoa com Hipertensão”. As consultas são feitas por um quadrimestre e uma UF, sem autenticação ou identificadores pessoais/de equipe. Um período só é aceito quando as 27 UFs respondem com sucesso.
 
+O arquivo data/processed/c5_municipio_quadrimestre.csv contém município IBGE, nome, UF, região, quadrimestre, tipo de equipe, classificação e contagem de equipes. Cada grupo município × período × tipo contém quatro linhas para Ótimo, Bom, Suficiente e Regular, inclusive contagens zero explícitas.
 
-## Dados socioeconômicos
-A coleta SIDRA 10295 deverá gerar `data/processed/ibge_municipal_household_income_2022.csv` com:
-- municipality_ibge_code
-- municipality_name
-- median_household_income_pc_2022_brl_nominal
-- mean_household_income_pc_2022_brl_nominal
+Os arquivos gzip e seus hashes estão em data/raw/; o manifesto está em data/metadata/siaps_c5_manifest.json. Ausência de observação nunca é convertida em zero.
 
-Valores ausentes devem permanecer vazios, nunca convertidos em zero. A unidade é BRL nominal, referência 2022.
+## Covariáveis IBGE
 
+- SIDRA 10295: rendimento domiciliar per capita mediano (13534) e médio (13431), 2022.
+- SIDRA 4709: população residente (93), 2022.
+- A vinculação é feita por código IBGE de sete dígitos.
+- Municípios criados após o Censo 2022 não recebem covariáveis imputadas ou emprestadas.
 
-## C5 dataset
+## Interpretação
 
-The collector `scripts/collect_siaps_c5.py` queries the public SIAPS consolidated quarterly assessment endpoint. It keeps only `conceitoPorIndicadorQualidade` rows where `coTipoIndicador=104` and the indicator label is "Cuidado da Pessoa com Hipertensão".
-
-The public SIAPS API uses a six-digit municipality code. It is mapped to the official seven-digit IBGE code using the unique six-digit prefix in the public 2022 municipal covariate table. Missing or ambiguous matches stop the collection.
-
-Processed file: `data/processed/c5_municipio_quadrimestre.csv`
-
-Each municipality × quadrimester × team type has exactly four rows: Ótimo, Bom, Suficiente, and Regular, including explicit zero counts. This enables completeness checks and grouped-binomial analyses without interpreting missing data as zero.
-
-Raw public aggregate API responses are stored in `data/raw/`; the retrieval manifest and hashes are stored in `data/metadata/siaps_c5_manifest.json`. Patient records and CNES/INE identifiers are prohibited.
-
-
-### SIAPS raw C5 files
-Raw responses are partitioned by state and quadrimester, filtered to the public C5 classification array, and stored as gzip-compressed JSON. Every state request is recorded in the SIAPS manifest. A state with a successful response and no valid C5 rows is documented as having no returned rows; missing states or failed HTTP requests stop the entire period and are not imputed.
+O C5 representa classificação de equipes baseada em práticas registradas. Não representa controle pressórico individual, prevalência de hipertensão ou eventos cardiovasculares. eSF e eAP são estratificadas nas análises.
