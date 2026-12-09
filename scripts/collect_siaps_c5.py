@@ -53,6 +53,20 @@ FORBIDDEN_KEY = re.compile(
 )
 USER_AGENT = "Hypertension-Primary-Care-Study/0.5 (public aggregate research)"
 
+# Boa Esperança do Norte was created in 2025 and is in the current IBGE
+# municipal register, but was not a separate municipality in the 2022 Census.
+# Retain it in C5 descriptive data without assigning another municipality's
+# 2022 income or population to it.
+POST_CENSUS_MUNICIPALITIES = {
+    "510183": {
+        "municipality_ibge_code": "5101837",
+        "municipality_name": "Boa Esperança do Norte - MT",
+        "uf": "MT",
+        "region": "Centro-Oeste",
+        "post_2022_municipality": "true",
+    },
+}
+
 
 class SourceValidationError(RuntimeError):
     """Raised when SIAPS data cannot safely be used as public aggregate data."""
@@ -171,6 +185,14 @@ def build_six_digit_ibge_map(
                     f"{six_digit_code}"
                 )
             mapping[six_digit_code] = row
+
+    for six_digit_code, municipality in POST_CENSUS_MUNICIPALITIES.items():
+        if six_digit_code in mapping:
+            raise ValueError(
+                f"Post-2022 municipality code {six_digit_code} unexpectedly exists in "
+                "the 2022 Censo covariate table."
+            )
+        mapping[six_digit_code] = municipality
 
     if len(mapping) < 5000:
         raise ValueError(
@@ -596,6 +618,15 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "ibge_mapping_file": IBGE_COVARIATES.name,
         "ibge_mapping_key": "SIAPS six-digit municipality code = prefix of official IBGE seven-digit code",
         "ibge_municipalities_available_for_mapping": len(municipality_map),
+        "post_2022_municipalities_without_2022_census_covariates": [
+            {
+                "six_digit_siaps_code": code,
+                "municipality_ibge_code": value["municipality_ibge_code"],
+                "municipality_name": value["municipality_name"],
+                "reason": "municipality created after the 2022 Census; no municipality-level 2022 covariates",
+            }
+            for code, value in POST_CENSUS_MUNICIPALITIES.items()
+        ],
         "ufs_requested": ufs,
         "concurrent_state_requests": MAX_WORKERS,
         "classification_order": [name for name, _ in CLASSIFICATION_FIELDS],
