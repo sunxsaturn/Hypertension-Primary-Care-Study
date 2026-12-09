@@ -22,7 +22,7 @@ class C5AnalysisTests(unittest.TestCase):
         self.municipalities = 60
 
         for index in range(self.municipalities):
-            code = f"110{index:03d}0"
+            code = f"110{index:02d}00"
             name = f"Municipio {index:03d} - RO"
             median_income = float(700 + index * 17 + rng.normal(0, 35))
             mean_income = median_income * float(1.7 + rng.normal(0, 0.04))
@@ -165,7 +165,7 @@ class C5AnalysisTests(unittest.TestCase):
 
     def test_metadata_mismatch_is_rejected(self) -> None:
         c5, cov = self.frames()
-        cov.loc[cov["municipality_ibge_code"] == "11000000", "uf"] = "AC"
+        cov.loc[cov["municipality_ibge_code"] == "1100000", "uf"] = "AC"
         with self.assertRaisesRegex(module.AnalysisError, "uf values disagree"):
             module.validate_frames(c5, cov)
 
