@@ -778,7 +778,8 @@ def fit_fractional_spline_model(
 
     # Marginally standardized predicted municipal proportions at selected
     # income percentiles, averaging over the observed region/population mix.
-    quantile_levels = (0.05, 0.25, 0.50, 0.75, 0.95)
+    # Dense grid for a continuous spline plot plus exact reporting percentiles.
+    quantile_levels = tuple(sorted(set(np.linspace(0.05, 0.95, 101).tolist() + [0.25, 0.50, 0.75])))
     standardized_values = data[income_column].quantile(quantile_levels)
     raw_income_values = data[income_raw_column].quantile(quantile_levels)
     predictions: list[dict[str, Any]] = []
@@ -804,7 +805,7 @@ def fit_fractional_spline_model(
             "period": PRIMARY_PERIOD,
             "team_type": str(data["team_type"].iloc[0]),
             "income_measure": income_raw_column,
-            "income_percentile": int(round(quantile * 100)),
+            "income_percentile": float(quantile * 100),
             "income_z": float(z_value),
             "income_brl_nominal_2022": float(raw_value),
             "adjusted_mean_municipal_proportion_optimo": predicted_mean,
@@ -1090,6 +1091,15 @@ def run_analysis() -> dict[str, Any]:
             RESULTS_DIR / "c5-income-spline-marginal-predictions-2026Q2.csv",
             index=False,
         )
+        key_percentiles = spline_predictions[
+            spline_predictions["income_percentile"].isin([5.0, 25.0, 50.0, 75.0, 95.0])
+        ].copy()
+        if len(key_percentiles) != 5 * key_percentiles["team_type"].nunique():
+            raise AnalysisError("Could not extract all five prespecified income percentiles.")
+        key_percentiles.to_csv(
+            RESULTS_DIR / "c5-income-spline-key-percentiles-2026Q2.csv",
+            index=False,
+        )
 
     analysis_status = (
         "descriptive_only_primary_models_not_estimated"
@@ -1131,6 +1141,7 @@ def run_analysis() -> dict[str, Any]:
         "primary_model_failures": primary_failures,
         "model_statuses": model_statuses,
         "spline_prediction_file": "c5-income-spline-marginal-predictions-2026Q2.csv" if not spline_predictions.empty else None,
+        "spline_key_percentiles_file": "c5-income-spline-key-percentiles-2026Q2.csv" if not spline_predictions.empty else None,
         "post_2022_municipalities_without_2022_covariates": POST_CENSUS_MUNICIPALITIES,
         "model_exclusion_rule": (
             "All available C5 periods are described separately. Cross-sectional 2026Q2 "

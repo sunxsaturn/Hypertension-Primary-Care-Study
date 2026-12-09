@@ -28,7 +28,7 @@ Boa Esperança do Norte (MT; IBGE 5101837), criado em 2025, permanece em todas a
 
 **Modelo primário exploratório:** fractional logit (regressão logística fracionária) da proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana entra como spline cúbico natural com quatro graus de liberdade; os ajustes são macrorregião e log(população 2022). A covariância sandwich HC0 recebe correção de pequena amostra (n/(n-p)).
 
-A forma spline foi adotada após os diagnósticos funcionais da especificação linear indicarem curvatura (termo quadrático significativo e melhor ajuste da spline). Como essa escolha foi feita após a inspeção dos dados e o protocolo não foi congelado prospectivamente, o resultado será descrito como exploratório, não confirmatório. O script relata o teste de Wald conjunto dos termos da spline e gera proporções municipais ajustadas nos percentis 5, 25, 50, 75 e 95 do rendimento, com IC95%.
+A forma spline foi adotada após os diagnósticos funcionais da especificação linear indicarem curvatura (termo quadrático significativo e melhor ajuste da spline). Como essa escolha foi feita após a inspeção dos dados e o protocolo não foi congelado prospectivamente, o resultado será descrito como exploratório, não confirmatório. O script relata (a) o teste de Wald conjunto dos termos da spline, que avalia a contribuição global da renda, e (b) um teste de Wald robusto para desvio da linearidade, que compara a função spline com a subclasse de funções lineares. Gera uma grade densa de previsões ajustadas entre os percentis 5 e 95 para a figura contínua e uma tabela separada nos percentis 5, 25, 50, 75 e 95, todos com IC95%. A seleção da spline ocorreu após a inspeção dos dados e permanece exploratória.
 
 **Sensibilidades e análises secundárias:**
 - fractional logit linear eSF com rendimento mediano (sensibilidade de forma funcional);
@@ -50,3 +50,6 @@ O modelo binomial agrupado apresentou sobredispersão de Pearson elevada na exec
 8. Produzir todas as tabelas, figuras e resultados por script, sempre com hashes dos dados de entrada.
 
 A análise é ecológica e não estima controle pressórico individual, prevalência, adesão terapêutica ou efeito causal.
+
+
+The spline prediction output includes a dense grid from the 5th to 95th income percentiles for a continuous curve and exact rows at the 5th, 25th, 50th, 75th and 95th percentiles for tabular reporting. Files: `results/c5-income-spline-marginal-predictions-2026Q2.csv` and `results/c5-income-spline-key-percentiles-2026Q2.csv`.

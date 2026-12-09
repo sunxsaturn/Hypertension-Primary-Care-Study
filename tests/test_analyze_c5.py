@@ -208,11 +208,15 @@ class C5AnalysisTests(unittest.TestCase):
         self.assertEqual(status["income_spline_nonlinearity_wald_df"], 3)
         self.assertTrue(0.0 <= status["income_spline_nonlinearity_wald_p"] <= 1.0)
         self.assertLess(status["income_linear_projection_relative_error"], 1e-8)
-        self.assertEqual(len(predictions), 5)
-        self.assertEqual(
-            set(predictions["income_percentile"]),
-            {5, 25, 50, 75, 95},
+        self.assertGreaterEqual(len(predictions), 100)
+        self.assertTrue(
+            {5.0, 25.0, 50.0, 75.0, 95.0}.issubset(
+                set(predictions["income_percentile"].astype(float))
+            )
         )
+        income_grid = predictions.sort_values("income_percentile")["income_brl_nominal_2022"].to_numpy(dtype=float)
+        self.assertGreaterEqual(len(income_grid), 100)
+        self.assertTrue((np.diff(income_grid) > 0).all())
         self.assertTrue(
             predictions["adjusted_mean_municipal_proportion_optimo"].between(0, 1).all()
         )
