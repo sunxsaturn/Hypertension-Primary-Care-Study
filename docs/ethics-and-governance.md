@@ -18,8 +18,12 @@ O Ofício Circular nº 12/2023/CONEP orienta a aplicação do artigo 26 quando o
 5. Registrar URL, data, filtros e natureza agregada de cada arquivo.
 6. Interromper a inclusão de qualquer fonte cuja natureza pública/agregada não possa ser comprovada.
 
-## Conclusão do desenho
-O estudo utiliza exclusivamente informações de acesso público e dados já disponibilizados de forma agregada, sem possibilidade de identificação individual. Mantido integralmente esse escopo, o desenho se enquadra nas hipóteses dos incisos II e V do art. 26 da Resolução CNS nº 674/2022, que dispensam tais pesquisas de apreciação pelo Sistema CEP/CONEP. O Ofício Circular nº 12/2023/CONEP orienta que todos os procedimentos do protocolo devem se enquadrar integralmente em um ou mais incisos do art. 26. Portanto, para o escopo atualmente documentado, não está prevista submissão do projeto à apreciação de um CEP/CONEP. Essa dispensa normativa não é aprovação ética nem certificado individual emitido por comitê; o autor deverá conservar o protocolo, o registro das fontes públicas/agregadas e a justificativa de enquadramento, e responder com transparência a eventuais exigências institucionais ou editoriais legítimas.
+## Situação ética e institucional — confirmação pendente
+O estudo utiliza exclusivamente informações de acesso público e dados disponibilizados de forma agregada, sem possibilidade de identificação individual. O artigo 26, incisos II e V, da Resolução CNS nº 674/2022 prevê hipóteses de dispensa de apreciação pelo Sistema CEP/CONEP para pesquisas que se enquadrem exclusivamente nessas situações. O Ofício Circular nº 12/2023/CONEP orienta a aplicação do artigo 26 e exige que o protocolo se enquadre integralmente nas hipóteses pertinentes.
+
+Com base no escopo documentado, o estudo parece compatível com essas hipóteses, mas o projeto não possui parecer nem certificado individual de dispensa. O autor informou que desconhece eventual exigência de sua instituição. Portanto, não se deve afirmar de forma definitiva que a instituição dispensa análise, nem declarar aprovação ou dispensa formal. Antes da submissão, o autor deverá confirmar a exigência com a instância institucional pertinente, quando aplicável, e verificar também as exigências da revista escolhida. Devem ser preservados o protocolo, o registro das fontes públicas/agregadas e a justificativa de enquadramento.
+
+Qualquer inclusão de dados restritos, individuais ou potencialmente identificáveis exige interromper a atividade e reavaliar o enquadramento antes de prosseguir.
 
 Se a fonte, granularidade ou procedimento mudar, especialmente com inclusão de dados restritos, individuais ou potencialmente identificáveis, a atividade será interrompida e o enquadramento reavaliado antes do uso. Não se deve afirmar que houve parecer ou aprovação de CEP/CONEP.
 
