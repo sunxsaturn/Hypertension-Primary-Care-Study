@@ -6,6 +6,20 @@
 
 **Rendimento domiciliar per capita e classificação de equipes no cuidado à pessoa com hipertensão na Atenção Primária à Saúde: análise ecológica transversal do C5/SIAPS, 2º quadrimestre de 2026.**
 
+**Resumo**
+
+**Introdução:** O indicador C5 do Sistema de Informação para a Atenção Primária à Saúde (SIAPS) classifica equipes segundo práticas registradas no cuidado à pessoa com hipertensão. A relação entre contexto econômico municipal e distribuição dessas classificações ainda requer avaliação no retrato público do indicador.
+
+**Objetivo:** Estimar a associação entre rendimento domiciliar per capita mediano municipal e proporção de equipes de Saúde da Família (eSF) classificadas como Ótimo no C5 no segundo quadrimestre de 2026.
+
+**Métodos:** Estudo ecológico transversal com dados públicos agregados do SIAPS e covariáveis municipais do Censo Demográfico de 2022. Foram descritos separadamente cinco quadrimestres; devido a mudanças metodológicas do C5 em 2026, não se realizou inferência temporal. A análise principal incluiu 5.543 municípios com dados eSF e covariáveis completas. Utilizou-se fractional logit com peso igual por município, renda mediana modelada por spline cúbico natural de quatro graus de liberdade e ajuste por macrorregião e logaritmo da população de 2022. A escolha da spline ocorreu após inspeção dos dados, caracterizando análise exploratória.
+
+**Resultados:** O modelo eSF identificou associação global entre renda mediana e proporção municipal de equipes Ótimo (Wald χ²=53,14; 4 gl; p=7,95×10⁻¹¹) e desvio da linearidade (Wald χ²=43,69; 3 gl; p=1,76×10⁻⁹). As proporções ajustadas foram 78,6% no 5º percentil de renda (IC95% 76,0–81,1), 63,1% na mediana (IC95% 60,6–65,5) e 66,8% no 95º percentil (IC95% 63,3–70,3). A análise eAP também mostrou associação global, mas foi exploratória devido à ausência de distinção pública entre os subtipos 70 e 76.
+
+**Conclusão:** No retrato público de 2026Q2, observou-se associação ecológica não linear entre rendimento municipal e classificação C5 das equipes eSF. Os achados não estabelecem causalidade nem representam controle pressórico individual. A mudança metodológica do C5 durante 2026 e a seleção pós-inspeção da forma spline exigem interpretação exploratória e validação em dados metodologicamente harmonizados.
+
+**Palavras-chave:** Hipertensão; Atenção Primária à Saúde; Avaliação de Serviços de Saúde; Fatores Socioeconômicos; Estudos Ecológicos.
+
 ## Introdução
 
 A hipertensão arterial exige acompanhamento longitudinal, avaliação clínica periódica e coordenação do cuidado na Atenção Primária à Saúde (APS). Além do acesso a consultas, a organização dos serviços depende de processos consistentes de monitoramento e registro, que permitam acompanhar a continuidade das ações dirigidas às pessoas com condições crônicas. No Brasil, indicadores de desempenho da APS integram mecanismos de monitoramento e financiamento, tornando relevante compreender como os resultados registrados se distribuem entre municípios com diferentes contextos socioeconômicos.
