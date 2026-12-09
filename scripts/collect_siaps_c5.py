@@ -338,18 +338,67 @@ def create_session() -> Any:
     return session
 
 
+def split_uf_codes(uf_codes: tuple[str, ...] = UF_CODES, chunk_size: int = UF_CHUNK_SIZE) -> list[list[str]]:
+    """Partition all Brazilian UFs into non-overlapping request groups."""
+    if chunk_size < 1:
+        raise ValueError("UF chunk size must be positive.")
+    if len(uf_codes) != len(set(uf_codes)):
+        raise ValueError("UF catalogue contains duplicate codes.")
+    if set(uf_codes) != set(UF_CODES):
+        raise ValueError("UF catalogue must contain exactly the 27 Brazilian UFs.")
+    return [list(uf_codes[index:index + chunk_size]) for index in range(0, len(uf_codes), chunk_size)]
+
+
+def validate_requested_uf_rows(rows: list[dict[str, Any]], requested_ufs: list[str]) -> None:
+    """Reject rows outside the territorial filter supplied to the public API."""
+    requested = set(requested_ufs)
+    unexpected = sorted({str(row.get("sgUf", "")).strip().upper() for row in rows} - requested)
+    if unexpected:
+        raise SourceValidationError(
+            f"SIAPS returned C5 rows outside requested UFs {requested_ufs}: {unexpected}"
+        )
+
+
+def request_json_with_retry(
+    session: Any,
+    url: str,
+    *,
+    body: dict[str, Any],
+) -> tuple[Any, Any, int]:
+    """Retry only transient network/server failures, never auth/client errors."""
+    import requests
+
+    for attempt in range(MAX_TRANSIENT_RETRIES + 1):
+        try:
+            response, payload = request_json(session, url, body=body)
+            return response, payload, attempt
+        except requests.RequestException as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            retryable = (
+                isinstance(exc, (requests.Timeout, requests.ConnectionError))
+                or status == 429
+                or (isinstance(status, int) and status >= 500)
+            )
+            if not retryable or attempt >= MAX_TRANSIENT_RETRIES:
+                raise
+            time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+    raise RuntimeError("Unreachable retry state.")
+
+
 def build_c5_raw_document(
     quadrimester: str,
-    request_body: dict[str, Any],
+    request_bodies: list[dict[str, Any]],
+    requested_ufs: list[str],
     c5_rows: list[dict[str, Any]],
     retrieved_at_utc: str | None = None,
 ) -> dict[str, Any]:
-    """Retain the source C5 aggregate rows only, not unrelated dashboard components."""
+    """Retain only C5 aggregate rows; omit unrelated dashboard arrays and charts."""
     return {
         "source_url": FILTER_ENDPOINT,
         "screen": PUBLIC_SCREEN,
         "retrieved_at_utc": retrieved_at_utc or datetime.now(timezone.utc).isoformat(),
-        "request_body": request_body,
+        "request_bodies": request_bodies,
+        "requested_ufs": requested_ufs,
         "array": "conceitoPorIndicadorQualidade",
         "indicator_code": C5_CODE,
         "indicator_label": C5_LABEL,
@@ -391,10 +440,6 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
             )
             selected = extract_c5_rows_by_period(payload, {period})[period]
             validate_requested_uf_rows(selected, uf_group)
-            if len(response.content) > MAX_RESPONSE_BYTES:
-                raise SourceValidationError(
-                    f"SIAPS response exceeded the {MAX_RESPONSE_BYTES}-byte safety limit."
-                )
             print(
                 f"SIAPS C5: {period} UFs={','.join(uf_group)} HTTP {response.status_code}, "
                 f"{len(response.content)} bytes, {len(selected)} C5 rows",
@@ -485,7 +530,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "api_endpoint": FILTER_ENDPOINT,
         "indicator_code": C5_CODE,
         "indicator_label": C5_LABEL,
-        "request_scope": "public aggregate municipality-level data partitioned across all 27 UFs; no municipality-specific IDs or authentication",
+        "request_scope": "public aggregate municipal data partitioned across all 27 UFs; no municipality-specific IDs or authentication",
         "request_body_template": {
             "nuQuadrimestre": ["one homologated period per request"],
             "coMunicipioIbge": [],
