@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -70,6 +73,91 @@ class C5AnalysisTests(unittest.TestCase):
 
     def frames(self):
         return pd.DataFrame(self.c5_rows), pd.DataFrame(self.covariate_rows)
+
+    def test_source_integrity_verifies_raw_and_processed_hashes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            metadata = root / "data" / "metadata"
+            processed = root / "data" / "processed"
+            raw = root / "data" / "raw"
+            metadata.mkdir(parents=True)
+            processed.mkdir(parents=True)
+            raw.mkdir(parents=True)
+
+            def write(path: Path, payload: bytes) -> str:
+                path.write_bytes(payload)
+                return hashlib.sha256(payload).hexdigest()
+
+            c5_processed = b"municipality,period\\n"
+            cov_processed = b"municipality,income\\n"
+            income_processed = b"municipality,income\\n"
+            population_processed = b"municipality,population\\n"
+            c5_hash = write(processed / "c5_municipio_quadrimestre.csv", c5_processed)
+            cov_hash = write(processed / "ibge_municipal_covariates_2022.csv", cov_processed)
+            income_hash = write(processed / "ibge_municipal_household_income_2022.csv", income_processed)
+            population_hash = write(processed / "ibge_municipal_population_2022.csv", population_processed)
+
+            income_raw_name = "income-source.json"
+            population_raw_name = "population-source.json"
+            income_raw_hash = write(raw / income_raw_name, b"income source")
+            population_raw_hash = write(raw / population_raw_name, b"population source")
+
+            raw_files = []
+            for period in module.PERIODS:
+                for index in range(27):
+                    filename = f"siaps_{period}_{index:02d}.json.gz"
+                    payload = f"{period}-{index}".encode()
+                    digest = write(raw / filename, payload)
+                    raw_files.append({
+                        "filename": filename,
+                        "sha256": digest,
+                        "bytes": len(payload),
+                    })
+
+            periods = [
+                {
+                    "quadrimester": period,
+                    "states_requested": 27,
+                    "states_responded": 27,
+                }
+                for period in module.PERIODS
+            ]
+            (metadata / "siaps_c5_manifest.json").write_text(json.dumps({
+                "processed_file": "c5_municipio_quadrimestre.csv",
+                "processed_sha256": c5_hash,
+                "processed_rows": 1,
+                "person_level_data": False,
+                "team_identifiers_included": False,
+                "periods": periods,
+                "raw_files": raw_files,
+            }), encoding="utf-8")
+
+            (metadata / "ibge_municipal_covariates_2022.json").write_text(json.dumps({
+                "output_file": "ibge_municipal_covariates_2022.csv",
+                "output_sha256": cov_hash,
+                "municipal_rows": 1,
+            }), encoding="utf-8")
+            (metadata / "ibge_municipal_household_income_2022.json").write_text(json.dumps({
+                "processed_csv_file": "ibge_municipal_household_income_2022.csv",
+                "processed_csv_sha256": income_hash,
+                "raw_json_file": income_raw_name,
+                "raw_json_sha256": income_raw_hash,
+            }), encoding="utf-8")
+            (metadata / "ibge_municipal_population_2022.json").write_text(json.dumps({
+                "processed_csv_file": "ibge_municipal_population_2022.csv",
+                "processed_csv_sha256": population_hash,
+                "raw_json_file": population_raw_name,
+                "raw_json_sha256": population_raw_hash,
+            }), encoding="utf-8")
+
+            provenance = module.verify_source_integrity(root)
+            self.assertEqual(provenance["c5_raw_files_verified"], 135)
+            self.assertEqual(provenance["c5_rows_expected"], 1)
+            self.assertTrue(provenance["aggregate_only"])
+
+            (raw / raw_files[0]["filename"]).write_bytes(b"changed source")
+            with self.assertRaisesRegex(module.AnalysisError, "SHA-256 mismatch"):
+                module.verify_source_integrity(root)
 
     def test_builds_descriptive_panel_and_q2_cross_section(self) -> None:
         c5, cov = self.frames()
