@@ -67,9 +67,11 @@ class SiapsC5Tests(unittest.TestCase):
 
     def test_raw_document_preserves_only_filtered_c5_rows(self) -> None:
         rows = module.filter_c5_rows(self.payload, "2026Q2")
+        request_body = {"nuQuadrimestre": ["2026Q2"], "coMunicipioIbge": [], "uf": ["SP"]}
         document = module.build_c5_raw_document(
             "2026Q2",
-            {"nuQuadrimestre": ["2026Q2"], "coMunicipioIbge": [], "uf": []},
+            [request_body],
+            ["SP"],
             rows,
             retrieved_at_utc="2026-12-09T00:00:00+00:00",
         )
@@ -78,6 +80,24 @@ class SiapsC5Tests(unittest.TestCase):
         self.assertTrue(all(int(row["coTipoIndicador"]) == 104 for row in document["records"]))
         self.assertNotIn("classificacaoFinalComponente", document)
         self.assertNotIn("graficos", document)
+
+    def test_uf_groups_cover_all_27_states_once(self) -> None:
+        groups = module.split_uf_codes()
+        flattened = [uf for group in groups for uf in group]
+        self.assertEqual(set(flattened), set(module.UF_CODES))
+        self.assertEqual(len(flattened), 27)
+        self.assertEqual(len(flattened), len(set(flattened)))
+        self.assertTrue(all(1 <= len(group) <= module.UF_CHUNK_SIZE for group in groups))
+
+    def test_uf_partition_rejects_duplicates_and_incomplete_catalogue(self) -> None:
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            module.split_uf_codes(("SP", "SP"))
+        with self.assertRaisesRegex(ValueError, "exactly the 27"):
+            module.split_uf_codes(("SP", "RJ"))
+
+    def test_response_cannot_contain_unrequested_state(self) -> None:
+        with self.assertRaisesRegex(module.SourceValidationError, "outside requested UFs"):
+            module.validate_requested_uf_rows(self.rows, ["RJ"])
 
     def test_filters_only_c5_rows(self) -> None:
         rows = module.filter_c5_rows(self.payload, "2026Q2")
