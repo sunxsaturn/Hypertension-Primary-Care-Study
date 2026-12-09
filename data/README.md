@@ -34,7 +34,7 @@ Valores ausentes devem permanecer vazios, nunca convertidos em zero. A unidade �
 
 The collector `scripts/collect_siaps_c5.py` queries the public SIAPS consolidated quarterly assessment endpoint. It keeps only `conceitoPorIndicadorQualidade` rows where `coTipoIndicador=104` and the indicator label is "Cuidado da Pessoa com Hipertensão".
 
-The public SIAPS API uses a six-digit municipality code. It is mapped to the official seven-digit IBGE code using the unique six-digit prefix in the public 2022 municipal covariate table. Missing or ambiguous matches stop the collection.
+The public SIAPS API uses a six-digit municipality code. It is mapped to the official seven-digit IBGE code using the unique six-digit prefix in the public 2022 municipal covariate table. Missing or ambiguous matches stop the collection, except for explicitly verified municipalities created after the 2022 Census. Boa Esperança do Norte (MT; 5101837), created in 2025, is retained in C5 descriptive data with its current IBGE code but has no 2022 income/population imputed. It is excluded only from models requiring those 2022 covariates. Other unmatched codes remain fatal errors.
 
 Processed file: `data/processed/c5_municipio_quadrimestre.csv`
 
