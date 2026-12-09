@@ -1,6 +1,6 @@
 # Manuscrito provisório — introdução e métodos planejados
 
-> **Status editorial:** rascunho de trabalho. A base C5 ainda não foi obtida e validada; por isso, este documento não contém resultados, conclusões ou afirmações de execução analítica. A redação final dos métodos depende da exportação pública oficial e do congelamento do protocolo.
+> **Status editorial (9 de dezembro de 2026):** rascunho de trabalho atualizado após aquisição e validação estrutural da base pública agregada C5. As tabelas descritivas preliminares foram calculadas; as estimativas inferenciais automatizadas ainda exigem conferência de modelo, pressupostos e interpretação pelo único autor. O protocolo v0.4 é posterior à coleta e não constitui pré-registro.
 
 ## Título provisório
 
@@ -26,7 +26,7 @@ Será conduzido um estudo observacional ecológico longitudinal, com estrutura d
 
 ### Fontes de dados
 
-O desfecho será obtido do painel público do SIAPS, no módulo Cofinanciamento da APS — Avaliação, relatório “Qualidade – Conceito Obtido por Indicador”. O manual oficial descreve consultas por quadrimestre, unidade federativa e município, além da exportação de resultados agregados em CSV ou XLSX [5]. Será utilizado exclusivamente o indicador C5, sem acesso a áreas restritas, autenticação privilegiada, registros nominais ou dados individuais.
+O desfecho foi coletado do endpoint público de avaliação quadrimestral do SIAPS (https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro), utilizando exclusivamente o código 104, “Cuidado da Pessoa com Hipertensão”. As requisições foram particionadas por quadrimestre e unidade federativa, sem autenticação privilegiada, cookies, listas nominais ou dados individuais. Foram incluídos 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2, com resposta bem-sucedida das 27 UFs em cada período. Os extratos C5 agregados, manifestos e hashes SHA-256 estão versionados no repositório. O manual oficial do SIAPS documenta a consulta e avaliação por quadrimestre [5].
 
 A exposição socioeconômica será obtida da tabela 10295 do Sistema IBGE de Recuperação Automática (SIDRA), Censo Demográfico de 2022, variável 13534, correspondente ao rendimento nominal mensal domiciliar per capita mediano, selecionando as categorias totais de sexo, cor ou raça e grupo de idade. O rendimento médio per capita (variável 13431) será considerado em análise complementar. A coleta automatizada da fonte pública já foi validada para 5.570 municípios, sem valores ausentes nas duas variáveis. Os valores são nominais, referidos a julho de 2022, e derivam do questionário da amostra do Censo; suas limitações de precisão serão consideradas.
 
@@ -34,7 +34,7 @@ A população residente municipal de 2022 será obtida da tabela 4709 do SIDRA, 
 
 ### População do estudo e elegibilidade
 
-A população analítica será composta pelos municípios com dados C5 públicos e válidos em cada quadrimestre incluído. O banco socioeconômico auxiliar abrange 5.570 municípios, mas isso não implica que todos terão observação C5 em todos os períodos. Municípios sem resultado público em determinado quadrimestre não serão classificados como zero e não serão considerados como equipes sem desempenho.
+A população analítica compreende os municípios com dados C5 públicos e válidos em cada quadrimestre incluído. A extração reuniu 132.256 linhas normalizadas em 33.064 grupos município × quadrimestre × tipo de equipe, abrangendo uma união de 5.570 códigos municipais. Cada quadrimestre teve resposta bem-sucedida das 27 UFs. Municípios sem resultado público em determinado quadrimestre não serão classificados como zero.
 
 Serão incluídas apenas observações cuja origem pública, natureza agregada, classificação, período, município e tipo de equipe possam ser verificados. Arquivos com dados individuais, nominais, identificadores de pessoas ou informações de acesso restrito serão excluídos e interromperão a coleta.
 
@@ -52,7 +52,7 @@ A exposição principal será o rendimento nominal mensal domiciliar per capita 
 
 Inicialmente, serão descritas a cobertura, a completude e a distribuição das classificações C5 por município, quadrimestre, região e tipo de equipe. Serão calculadas contagens e proporções das quatro categorias, desde que os denominadores sejam válidos.
 
-O modelo principal candidato será uma regressão binomial agrupada para a contagem de equipes Ótimo em relação ao total de equipes classificadas, com rendimento mediano padronizado, quadrimestre como variável categórica e interação entre rendimento e quadrimestre. Macrorregião e logaritmo da população de 2022 serão considerados como covariáveis contextuais.
+O modelo principal será uma GEE binomial para a proporção agregada de equipes Ótimo, ponderada pelo número total de equipes classificadas, com município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Serão incluídos rendimento mediano padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e logaritmo padronizado da população de 2022. Os modelos serão ajustados separadamente para eSF e eAP.
 
 Como as observações se repetirão nos municípios, será considerada uma abordagem de Equações de Estimação Generalizadas (GEE) binomial, com município como unidade de agrupamento e erros-padrão robustos. Modelos mistos ou beta-binomiais poderão ser avaliados em análises de sensibilidade, se a estrutura dos dados, a sobredispersão e os diagnósticos justificarem. eSF e eAP serão analisadas separadamente quando a fonte permitir.
 
@@ -67,6 +67,29 @@ O protocolo está limitado a informações públicas e agregadas, sem recrutamen
 Os dados brutos públicos serão preservados sem alteração, com URL, data de acesso, filtros, metadados e hashes SHA-256. A preparação das covariáveis, validações, análises, tabelas e figuras será executada por scripts versionados. Nenhum dado, resultado, DOI ou referência será inventado.
 
 O artigo terá um único autor humano, responsável pelas decisões científicas, validação das fontes, interpretação, integridade e aprovação final. Ferramentas de inteligência artificial poderão auxiliar programação, organização, revisão de linguagem e tradução; não serão autoras nem serão apresentadas como segundo avaliador independente.
+
+## Resultados descritivos preliminares
+
+A validação estrutural da base processada identificou 132.256 linhas, sem chaves duplicadas, contagens negativas ou não inteiras, e sem grupos incompletos quanto às quatro classificações. A unidade de análise agregada produziu 33.064 grupos município × quadrimestre × tipo de equipe. Seis grupos não puderam ser vinculados às covariáveis municipais do Censo de 2022 por se referirem a Boa Esperança do Norte (MT), município criado após o Censo; essas observações permanecem nas descrições C5 e não recebem renda ou população imputadas.
+
+**Tabela 1. Distribuição nacional das classificações C5 por período e tipo de equipe.**
+
+| Período | Tipo | Equipes classificadas | Ótimo, n (%) | Bom, n (%) | Suficiente, n (%) | Regular, n (%) |
+|---|---|---:|---:|---:|---:|---:|
+| 2025Q1 | eSF | 54.417 | 15.700 (28,85) | 33.336 (61,26) | 4.525 (8,32) | 856 (1,57) |
+| 2025Q1 | eAP | 5.837 | 1.944 (33,30) | 1.176 (20,15) | 119 (2,04) | 2.598 (44,51) |
+| 2025Q2 | eSF | 54.680 | 18.275 (33,42) | 32.130 (58,76) | 3.815 (6,98) | 460 (0,84) |
+| 2025Q2 | eAP | 5.807 | 2.225 (38,32) | 1.229 (21,16) | 100 (1,72) | 2.253 (38,80) |
+| 2025Q3 | eSF | 54.961 | 24.156 (43,95) | 28.110 (51,15) | 2.393 (4,35) | 302 (0,55) |
+| 2025Q3 | eAP | 5.859 | 2.634 (44,96) | 1.119 (19,10) | 76 (1,30) | 2.030 (34,65) |
+| 2026Q1 | eSF | 54.968 | 26.074 (47,43) | 26.931 (48,99) | 1.801 (3,28) | 162 (0,29) |
+| 2026Q1 | eAP | 5.778 | 3.018 (52,23) | 1.109 (19,19) | 60 (1,04) | 1.591 (27,53) |
+| 2026Q2 | eSF | 54.968 | 29.101 (52,94) | 24.382 (44,36) | 1.380 (2,51) | 105 (0,19) |
+| 2026Q2 | eAP | 5.730 | 3.542 (61,82) | 1.017 (17,75) | 55 (0,96) | 1.116 (19,48) |
+
+Entre 2025Q1 e 2026Q2, a proporção de equipes classificadas como Ótimo aumentou de 28,85% para 52,94% nas eSF e de 33,30% para 61,82% nas eAP. Essa variação é descritiva. Não demonstra melhora do controle pressórico individual nem identifica sua causa; diferenças de registro, elegibilidade, composição das equipes, reprocessamento e alterações operacionais devem ser consideradas.
+
+As estimativas ajustadas da associação entre rendimento municipal e C5 serão incluídas após execução e verificação dos modelos GEE. Nenhuma associação causal ou interpretação individual será apresentada.
 
 ## Referências
 
