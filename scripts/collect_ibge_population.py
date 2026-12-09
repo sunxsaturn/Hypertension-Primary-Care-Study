@@ -133,6 +133,18 @@ def main() -> int:
     processed_hash = hashlib.sha256(processed_path.read_bytes()).hexdigest()
 
     population_values = [int(row["population_resident_2022"]) for row in rows]
+    variable_code_key = _header_key(payload[0], r"Variável\\s*\\(Código\\)")
+    variable_name_key = _header_key(payload[0], r"^Variável$")
+    variable_label = next(
+        (
+            str(row.get(variable_name_key, "")).strip()
+            for row in payload[1:]
+            if str(row.get(variable_code_key, "")).strip() == VARIABLE_ID
+        ),
+        "",
+    )
+    if "população residente" not in variable_label.casefold():
+        raise ValueError(f"Unexpected SIDRA population variable label: {variable_label!r}")
     manifest = {
         "source": "IBGE SIDRA — Censo Demográfico 2022, table 4709",
         "source_url": SOURCE_URL,
