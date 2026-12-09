@@ -1,0 +1,20 @@
+{
+  "source": "IBGE SIDRA — Censo Demográfico 2022, table 4709",
+  "source_url": "https://apisidra.ibge.gov.br/values/t/4709/n6/all/v/93/p/2022",
+  "retrieved_at_utc": "2026-12-09T00:18:14.177040+00:00",
+  "table_id": "4709",
+  "period": "2022",
+  "variable_id": "93",
+  "variable_label": "Variável",
+  "geographic_level": "N6 / Município",
+  "municipal_rows": 5570,
+  "population_sum": 203080756,
+  "population_min": 833,
+  "population_max": 11451999,
+  "raw_json_file": "ibge_sidra_4709_population_2022_ec3c169ff4e6.json",
+  "raw_json_sha256": "ec3c169ff4e6f59641c3ec681aabe2b96b65edf2273e2f319eaa37d565413558",
+  "processed_csv_file": "ibge_municipal_population_2022.csv",
+  "processed_csv_sha256": "e7b4175a9a8d08d0f12d61049ed00ff5c164dec5d6206dee022a828b79bc3028",
+  "data_scope": "public aggregate municipal statistics",
+  "census_reference": "Censo Demográfico 2022"
+}

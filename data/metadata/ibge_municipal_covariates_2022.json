@@ -1,0 +1,13 @@
+{
+  "created_at_utc": "2026-12-09T00:18:15.826062+00:00",
+  "output_file": "ibge_municipal_covariates_2022.csv",
+  "output_sha256": "8cd8c7d8d8d61ea58f6bd1119eba46b2a1031869942da1dfd36c1fd5ece62fd2",
+  "municipal_rows": 5570,
+  "source_files": [
+    "ibge_municipal_household_income_2022.csv",
+    "ibge_municipal_population_2022.csv"
+  ],
+  "merge_key": "municipality_ibge_code",
+  "uf_region_source": "first two digits of IBGE seven-digit municipality code",
+  "note": "Median and mean per-capita income are nominal July 2022 and not inequality measures."
+}
