@@ -41,3 +41,7 @@ Processed file: `data/processed/c5_municipio_quadrimestre.csv`
 Each municipality × quadrimester × team type has exactly four rows: Ótimo, Bom, Suficiente, and Regular, including explicit zero counts. This enables completeness checks and grouped-binomial analyses without interpreting missing data as zero.
 
 Raw public aggregate API responses are stored in `data/raw/`; the retrieval manifest and hashes are stored in `data/metadata/siaps_c5_manifest.json`. Patient records and CNES/INE identifiers are prohibited.
+
+
+### SIAPS raw C5 files
+Raw responses are partitioned by state and quadrimester, filtered to the public C5 classification array, and stored as gzip-compressed JSON. Every state request is recorded in the SIAPS manifest. A state with a successful response and no valid C5 rows is documented as having no returned rows; missing states or failed HTTP requests stop the entire period and are not imputed.

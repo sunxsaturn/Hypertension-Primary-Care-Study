@@ -54,3 +54,7 @@ A tabela SIDRA 10301 não disponibiliza Gini municipal. O pipeline passa a colet
 
 ## Pipeline scheduling and C5 probe
 The scheduled workflow now runs the direct public C5 API probe before installing Playwright. Browser inspection remains a diagnostic fallback, with its own bounded installation step. Newer commits cancel obsolete pipeline runs to avoid a long-running portal probe blocking current validation and source collection.
+
+
+## SIAPS C5 network reliability
+A national request returned 42 MB for 2025Q1 but timed out at 90 seconds for 2025Q2. The collector now partitions the public request by UF (one quadrimester × one UF), uses bounded concurrency and HTTP retries, and stores only C5 aggregate rows in compressed raw extracts. A period is rejected if any UF request fails; successful empty responses are logged separately from failed/missing states.

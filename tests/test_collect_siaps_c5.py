@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import gzip
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -65,20 +67,6 @@ class SiapsC5Tests(unittest.TestCase):
             "graficos": [],
         }
 
-    def test_raw_document_preserves_only_filtered_c5_rows(self) -> None:
-        rows = module.filter_c5_rows(self.payload, "2026Q2")
-        document = module.build_c5_raw_document(
-            "2026Q2",
-            {"nuQuadrimestre": ["2026Q2"], "coMunicipioIbge": [], "uf": []},
-            rows,
-            retrieved_at_utc="2026-12-09T00:00:00+00:00",
-        )
-        self.assertEqual(document["array"], "conceitoPorIndicadorQualidade")
-        self.assertEqual(len(document["records"]), 2)
-        self.assertTrue(all(int(row["coTipoIndicador"]) == 104 for row in document["records"]))
-        self.assertNotIn("classificacaoFinalComponente", document)
-        self.assertNotIn("graficos", document)
-
     def test_filters_only_c5_rows(self) -> None:
         rows = module.filter_c5_rows(self.payload, "2026Q2")
         self.assertEqual(len(rows), 2)
@@ -94,6 +82,38 @@ class SiapsC5Tests(unittest.TestCase):
             {row["classification"] for row in normalized},
             {"Ótimo", "Bom", "Suficiente", "Regular"},
         )
+
+    def test_state_partition_rejects_cross_state_rows(self) -> None:
+        payload = {
+            "conceitoPorIndicadorQualidade": [
+                {**self.rows[0], "sgUf": "RJ"}
+            ]
+        }
+        with self.assertRaisesRegex(module.SourceValidationError, "another UF"):
+            module.prepare_state_export(
+                payload, "2026Q2", "SP", self.covariates
+            )
+
+    def test_state_partition_accepts_empty_aggregate_response(self) -> None:
+        payload = {"conceitoPorIndicadorQualidade": []}
+        normalized, filename, compressed, summary = module.prepare_state_export(
+            payload, "2026Q2", "SP", self.covariates
+        )
+        self.assertEqual(normalized, [])
+        self.assertTrue(filename.endswith(".json.gz"))
+        source = json.loads(gzip.decompress(compressed).decode("utf-8"))
+        self.assertEqual(source["records"], [])
+        self.assertEqual(summary["c5_rows"], 0)
+
+    def test_state_partition_preserves_only_c5_rows(self) -> None:
+        normalized, filename, compressed, summary = module.prepare_state_export(
+            self.payload, "2026Q2", "SP", self.covariates
+        )
+        self.assertEqual(len(normalized), 8)
+        source = json.loads(gzip.decompress(compressed).decode("utf-8"))
+        self.assertEqual(len(source["records"]), 2)
+        self.assertTrue(all(row["coTipoIndicador"] == 104 for row in source["records"]))
+        self.assertEqual(summary["municipalities_with_c5"], 1)
 
     def test_forbidden_identifier_field_is_rejected(self) -> None:
         unsafe = {

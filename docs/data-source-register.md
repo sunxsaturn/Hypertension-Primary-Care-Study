@@ -49,3 +49,7 @@ Os arquivos brutos devem permanecer inalterados. Para cada coleta, conservar URL
 - The national response passed a recursive scan for person-level and team identifiers (no CPF/CNS/patient fields/CNES/INE).
 - An explicit list of all 27 UFs exceeded the probe timeout; the national request with empty UF and municipality filters succeeded.
 - The automated collector now queries each pre-specified homologated quadrimester nationally, filters C5, maps municipal codes via the official IBGE table, and stores raw responses, normalized data, and SHA-256 manifests.
+
+
+## SIAPS acquisition — state-partitioned
+The national no-UF request previously returned an approximately 42 MB response for 2025Q1 and timed out for 2025Q2. The current collector partitions requests into one quadrimester × one UF, uses six concurrent public requests, records all 27 state responses and retries transient HTTP failures. Each response is reduced to C5 rows and stored as a deterministic gzip-compressed JSON extract. A quadrimester is committed only if all 27 UFs responded successfully; an empty C5 array is recorded as zero returned rows for that state, never converted into municipality-level zero counts.
