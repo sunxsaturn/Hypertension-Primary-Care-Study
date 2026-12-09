@@ -28,6 +28,8 @@ REQUIRED_FILES = [
     "scripts/collect_siaps_c5.py",
     "tests/test_collect_siaps_c5.py",
     "scripts/prepare_ibge_covariates.py",
+    "scripts/analyze_c5.py",
+    "tests/test_analyze_c5.py",
     "docs/originality-assessment.md",
     "docs/ibge-data-source.md",
     "protocol/protocol-v0.2-draft.md",
