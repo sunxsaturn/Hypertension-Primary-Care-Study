@@ -398,7 +398,7 @@ def fit_fractional_logit_model(
     n_observations, n_parameters = exog.shape
     if n_observations <= n_parameters:
         raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
-    small_sample_factor = n_observations / (n_observations - n_parameters)
+    small_sample_factor = n_observations / (n_observations - 1)
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -464,7 +464,7 @@ def fit_fractional_logit_model(
         "municipality_weighting": "equal weight per municipality",
         "covariance_type": "HC0 heteroskedasticity-robust",
         "covariance_small_sample_scaling_factor": float(small_sample_factor),
-        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+        "covariance_small_sample_correction": "n/(n-1), as documented for GLM HC0 in statsmodels 0.15.0",
         "deviance": float(result.deviance),
         "pearson_chi2": float(result.pearson_chi2),
         "df_resid": float(result.df_resid),
@@ -508,7 +508,7 @@ def fit_grouped_binomial_model(
     n_observations, n_parameters = exog.shape
     if n_observations <= n_parameters:
         raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
-    small_sample_factor = n_observations / (n_observations - n_parameters)
+    small_sample_factor = n_observations / (n_observations - 1)
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -573,7 +573,7 @@ def fit_grouped_binomial_model(
         "municipality_weighting": "denominator-weighted by number of classified teams",
         "covariance_type": "HC0 heteroskedasticity-robust",
         "covariance_small_sample_scaling_factor": float(small_sample_factor),
-        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+        "covariance_small_sample_correction": "n/(n-1), as documented for GLM HC0 in statsmodels 0.15.0",
         "deviance": float(result.deviance),
         "pearson_chi2": float(result.pearson_chi2),
         "df_resid": float(result.df_resid),
