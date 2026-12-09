@@ -26,7 +26,7 @@ Boa Esperança do Norte (MT; IBGE 5101837), criado em 2025, permanece em todas a
 
 ## Hierarquia e estimandos dos modelos
 
-**Modelo primário exploratório:** fractional logit (regressão logística fracionária) da proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana entra como spline cúbico natural com quatro graus de liberdade; os ajustes são macrorregião e log(população 2022). A covariância sandwich HC0 recebe correção de pequena amostra (n/(n-p)).
+**Modelo primário exploratório:** fractional logit (regressão logística fracionária) da proporção municipal de equipes eSF Ótimo, com uma observação por município e peso igual para todos os municípios. A renda mediana entra como spline cúbico natural com quatro graus de liberdade; os ajustes são macrorregião e log(população 2022). A covariância sandwich HC0 recebe fator de correção HC0 n/(n-1), conforme calculado pelo script.
 
 A forma spline foi adotada após os diagnósticos funcionais da especificação linear indicarem curvatura (termo quadrático significativo e melhor ajuste da spline). Como essa escolha foi feita após a inspeção dos dados e o protocolo não foi congelado prospectivamente, o resultado será descrito como exploratório, não confirmatório. O script relata (a) o teste de Wald conjunto dos termos da spline, que avalia a contribuição global da renda, e (b) um teste de Wald robusto para desvio da linearidade, que compara a função spline com a subclasse de funções lineares. Gera uma grade densa de previsões ajustadas entre os percentis 5 e 95 para a figura contínua e uma tabela separada nos percentis 5, 25, 50, 75 e 95, todos com IC95%. A seleção da spline ocorreu após a inspeção dos dados e permanece exploratória.
 
