@@ -1,11 +1,12 @@
+
 # Manuscrito em português
 
-**Versão vigente:** [artigo-completo-v1.1-para-revisao-autoral.md](artigo-completo-v1.1-para-revisao-autoral.md)
+**Versão de trabalho para a RESS:** [artigo-RESS-v1.2-submissao-cega.md](artigo-RESS-v1.2-submissao-cega.md)
 
-A versão 1.1 incorpora o título escolhido e os metadados fornecidos pelo autor: formação declarada como estudante de Medicina, afiliação de pesquisador independente, localidade, e-mail correspondente e ORCID. Também registra ausência de financiamento e de conflitos de interesse e a inexistência de agradecimentos adicionais. O desenho ecológico transversal exploratório e os resultados analíticos foram preservados.
+O manuscrito foi condensado para a modalidade Artigo original da *Epidemiologia e Serviços de Saúde: revista do SUS* (RESS), com título sem siglas, resumo estruturado, justificativa ética, IMRD, disponibilidade de dados e declaração de uso de IA. O texto está preparado para avaliação cega, sem nome, e-mail, ORCID ou afiliação.
 
-A autoria permanece humana e única. Nome bibliográfico registrado: Maurício Nascimento Giamassi. A declaração de contribuições e o escopo do uso de ChatGPT estão marcados como provisórios para confirmação; o autor ainda não aprovou o manuscrito. A exigência institucional de ética é desconhecida e deve ser confirmada antes da submissão. A revista permanece em aberto.
+**Verificação editorial inicial:** 2.746 palavras no documento completo (a contagem oficial da RESS exclui resumo, tabelas, figuras e referências); resumo de 199 palavras; 14 referências; três tabelas. O texto permanece sujeito à revisão final, à conferência dos requisitos formais e à conversão para DOCX.
 
-A versão 0.3 permanece no histórico do repositório. A versão 0.1 (análise longitudinal GEE) foi supersedida e não deve ser usada para submissão. O protocolo vigente está em `protocol/protocol-v0.6-cross-sectional-draft.md`.
+A versão integral 1.1 permanece arquivada; a versão concisa 1.2 para revisão autoral está em [artigo-RESS-v1.2-revisao-autoral.md](artigo-RESS-v1.2-revisao-autoral.md). Metadados de autoria devem ser preenchidos no sistema ScholarOne e não anexados ao manuscrito cego; ver [metadata-submission-RESS.md](metadata-submission-RESS.md).
 
-**Pendências antes de submissão:** confirmar/corrigir contribuições autorais e tarefas de IA; confirmar exigências institucionais e editoriais de ética; revisar fontes, referências, código e resultados; selecionar a revista; concluir a tradução integral para inglês; adaptar manuscritos e checklist às normas da revista; aprovar pessoalmente a versão final.
+**Pendências antes da submissão:** confirmar contribuições CRediT e critérios ICMJE; aprovar a versão final; confirmar a exigência institucional de ética; criar depósito de dados/código com DOI; resolver anonimização do link público do GitHub; preencher checklists STROBE e RECORD após paginação; converter para DOCX conforme instruções da RESS.
