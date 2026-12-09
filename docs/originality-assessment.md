@@ -1,6 +1,6 @@
 # Avaliação preliminar de originalidade
 
-**Busca atualizada:** 2026-12-08.  
+**Busca atualizada:** 2026-12-09.  
 **Status:** busca exploratória direcionada; não é revisão sistemática, não garante originalidade e deverá ser ampliada antes do congelamento do protocolo.
 
 ## Estratégia de busca exploratória
@@ -67,3 +67,16 @@ A população residente municipal do Censo 2022 foi obtida pela SIDRA tabela 470
 - A série 2025–2026 é curta e pode conter reprocessamentos da fonte.
 - O C5 representa boas práticas registradas em equipes elegíveis, não controle pressórico individual, adesão, prevalência ou desfecho cardiovascular.
 - O desenho ecológico não permite inferência individual nem causal.
+
+
+## Atualização bibliográfica — 2026-12-09
+
+A verificação das publicações recentes confirma que a pergunta deve ser delimitada com cuidado:
+
+- Melo HC, Barros RD. *Prevent Brazil Program: trend in primary health care indicators after performance-based financing*. **Cadernos de Saúde Pública**. 2026;42:e00210825. DOI: 10.1590/0102-311XEN210825. Publicado eletronicamente em 30/11/2026. Estudo ecológico com séries interrompidas e dados municipais do SISAB entre 2018 e 2024; incluiu indicador de hipertensão, com foco em aferição pressórica no semestre. É próximo por usar indicadores municipais e séries temporais, mas não analisa as classificações do indicador C5 do SIAPS, nem sua associação com rendimento domiciliar municipal mediano no período 2025–2026.
+- Facchini LA, Tomasi E, Thumé E, et al. *Completeness of care provision and inequalities in care for people with hypertension, diabetes, and obesity: an analysis of the Brazilian National Basic Health Units Census*. **Cadernos de Saúde Pública**. 2026;42(Suppl 2):e00239325. DOI: 10.1590/0102-311XEN239325. Estudo transversal do Censo Nacional das UBS de 2024, com 44.938 unidades; examinou 14 ações de cuidado da hipertensão e encontrou baixa completude do conjunto de ações. É relevante para desigualdades e qualidade do cuidado, mas usa outra fonte, unidade e desfecho.
+- Ministério da Saúde. Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão. Publicada em 23/09/2025 e atualizada em 02/10/2026. Define o C5 como indicador de acompanhamento do cuidado contínuo, contemplando consultas, aferição de pressão, visitas domiciliares e avaliação antropométrica.
+
+A contribuição possível deste estudo deve ser formulada estritamente como uma análise ecológica da associação entre contexto econômico municipal e distribuição das classificações de equipes no C5, em cinco quadrimestres de 2025–2026, com estratificação eSF/eAP. Não se deve afirmar que a literatura anterior não estudou desigualdades, qualidade da APS ou indicadores de hipertensão. A pesquisa não mede resultado clínico individual e não permite atribuição causal.
+
+A busca permanece exploratória e não equivale a revisão sistemática nem garante prioridade de publicação. A alegação de originalidade ficará limitada à combinação específica de fonte C5, período, unidade municipal e exposição econômica descrita no protocolo.
