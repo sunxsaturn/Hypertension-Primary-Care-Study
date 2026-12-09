@@ -27,7 +27,7 @@ PUBLIC_SCREEN = "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestr
 C5_CODE = 104
 C5_LABEL = "Cuidado da Pessoa com Hipertensão"
 TARGET_QUADRIMESTERS = ("2025Q1", "2025Q2", "2025Q3", "2026Q1", "2026Q2")
-TIMEOUT = (20, 150)
+TIMEOUT = (20, 90)
 MAX_RESPONSE_BYTES = 100 * 1024 * 1024
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
@@ -359,7 +359,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
     all_rows: list[dict[str, str]] = []
     raw_files: dict[str, bytes] = {}
     period_summaries: list[dict[str, Any]] = []
-    batches = [periods[index:index + 3] for index in range(0, len(periods), 3)]
+    batches = [[period] for period in periods]
     batch_modes: list[dict[str, Any]] = []
 
     def request_and_normalize(
@@ -497,7 +497,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
         "indicator_label": C5_LABEL,
         "request_scope": "national public aggregate municipal data; no UF or municipality restriction",
         "request_body_template": {
-            "nuQuadrimestre": ["up to three homologated periods per request"],
+            "nuQuadrimestre": ["one homologated period per national request"],
             "coMunicipioIbge": [],
             "uf": [],
         },
