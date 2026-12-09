@@ -95,7 +95,7 @@ A coleta automatizada está sendo executada e ainda deverá passar por validaç�
 Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendimento mediano), com nível territorial N6 (município) e categorias totais de sexo, cor/raça e grupo de idade. Coleta validada em 5.570 municípios; arquivos brutos, processados e manifestos com SHA-256 estão em data/raw/, data/processed/ e data/metadata/.
 
 ### IBGE/SIDRA — população
-Tabela 4709, período 2022, variável 93 (população residente), nível N6. A coleta e a junção por código IBGE de sete dígitos foram automatizadas para os mesmos 5.570 municípios. A população será usada para caracterizar o porte municipal e como covariável contextual candidata; não será o denominador do C5 nem substitui estimativas populacionais de 2025–2026.
+Tabela 4709, período 2022, variável 93 (população residente), nível N6. A coleta e a junção por código IBGE de sete dígitos foram automatizadas para 5.570 municípios. Boa Esperança do Norte (MT; código 5101837), criado em 2025, não existia como município separado no Censo 2022. Sua classificação C5 será preservada nas descrições, mas não receberá rendimento ou população de 2022 de outro território e será excluída apenas dos modelos que exigem essas covariáveis. A população será usada para caracterizar o porte municipal e como covariável contextual candidata; não será o denominador do C5 nem substitui estimativas populacionais de 2025–2026.
 
 ## 10. Plano analítico candidato
 
