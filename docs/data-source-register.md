@@ -56,3 +56,8 @@ Os arquivos brutos devem permanecer inalterados. Para cada coleta, conservar URL
 
 ## SIAPS acquisition — state-partitioned
 The national no-UF request previously returned an approximately 42 MB response for 2025Q1 and timed out for 2025Q2. The current collector partitions requests into one quadrimester × one UF, uses six concurrent public requests, records all 27 state responses and retries transient HTTP failures. Each response is reduced to C5 rows and stored as a deterministic gzip-compressed JSON extract. A quadrimester is committed only if all 27 UFs responded successfully; an empty C5 array is recorded as zero returned rows for that state, never converted into municipality-level zero counts.
+
+
+## Decisão de comparabilidade C5 — 2026-12-09
+
+A Nota Metodológica C5 vigente, assinada em 19/06/2026 e 21/06/2026, ampliou a elegibilidade de CBOs para pressão arterial e antropometria e retirou o CBO 5151-05 da regra específica de aferição da pressão. Como 2026Q2 cobre maio–agosto de 2026 e a API não informa a versão da regra aplicada por quadrimestre, os cinco períodos coletados não serão analisados como série longitudinal. As diferenças serão apenas descritivas. A associação com renda será transversal no retrato público 2026Q2, explicitamente exploratória. Ver docs/temporal-comparability-review.md.
