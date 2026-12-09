@@ -315,7 +315,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                         const payload = await response.json();
                         const rows = Array.isArray(payload) ? payload : (payload?.data || []);
                         const saoPaulo = rows.find(x =>
-                          String(x.coMunicipioIbge ?? x.coMunicipio ?? x.codigo ?? '') === '3550308' ||
+                          String(x.coMunicipioIbge ?? x.coMunicipio ?? x.codigo ?? '') === '355030' ||
                           (x.noMunicipio || x.nome || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase() === 'sao paulo');
                         return {
                           status: response.status,
