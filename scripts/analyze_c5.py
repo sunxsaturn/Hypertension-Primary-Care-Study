@@ -33,6 +33,17 @@ CLASSIFICATIONS = ("Regular", "Suficiente", "Bom", "Ótimo")
 OUTCOME_CLASS = "Ótimo"
 MIN_CLUSTERS_FOR_GEE = 30
 
+# Officially verified municipalities created after the 2022 Census.
+# They remain in C5 descriptive results but are excluded from income models
+# because no municipality-level 2022 covariates exist for them.
+POST_CENSUS_MUNICIPALITIES = {
+    "5101837": {
+        "municipality_name": "Boa Esperança do Norte - MT",
+        "uf": "MT",
+        "region": "Centro-Oeste",
+    },
+}
+
 C5_REQUIRED = {
     "municipality_ibge_code", "municipality_name", "uf", "region",
     "quadrimester", "team_type", "classification", "team_count",
@@ -107,11 +118,27 @@ def validate_frames(c5: pd.DataFrame, cov: pd.DataFrame) -> tuple[pd.DataFrame, 
         suffixes=("_c5", "_ibge"),
         indicator=True,
     )
-    if not (checked_metadata["_merge"] == "both").all():
-        raise AnalysisError("Some C5 municipal codes failed to map to the IBGE covariate table.")
+    missing_covariate_rows = checked_metadata[checked_metadata["_merge"] == "left_only"]
+    for row in missing_covariate_rows.to_dict("records"):
+        code = str(row["municipality_ibge_code"])
+        expected = POST_CENSUS_MUNICIPALITIES.get(code)
+        if expected is None:
+            raise AnalysisError(
+                f"C5 municipal code {code} has no 2022 covariates and is not a "
+                "verified post-2022 municipality."
+            )
+        for column in ("municipality_name", "uf", "region"):
+            observed = row.get(f"{column}_c5")
+            if observed != expected[column]:
+                raise AnalysisError(
+                    f"Post-2022 municipality {code} has unexpected {column}: {observed!r}"
+                )
+    matched_metadata = checked_metadata[checked_metadata["_merge"] == "both"]
     for column in ("municipality_name", "uf", "region"):
-        if (checked_metadata[f"{column}_c5"] != checked_metadata[f"{column}_ibge"]).any():
-            raise AnalysisError(f"C5 and IBGE {column} values disagree for one or more municipalities.")
+        if (matched_metadata[f"{column}_c5"] != matched_metadata[f"{column}_ibge"]).any():
+            raise AnalysisError(
+                f"C5 and IBGE {column} values disagree for one or more municipalities."
+            )
 
     key_columns = [
         "municipality_ibge_code", "quadrimester", "team_type", "classification"
@@ -178,7 +205,11 @@ def load_and_validate_inputs(
 
 
 def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
-    """Build one row per municipality × period × broad team type."""
+    """Build one row per municipality × period × broad team type.
+
+    Post-2022 municipalities stay in the descriptive panel with missing 2022
+    income/population covariates; they are not assigned neighbouring values.
+    """
     grouped = c5.pivot_table(
         index=["municipality_ibge_code", "quadrimester", "team_type"],
         columns="classification",
@@ -192,6 +223,18 @@ def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
             raise AnalysisError(f"Missing C5 class in normalized panel: {category}")
         grouped[category] = grouped[category].astype("int64")
 
+    municipal_metadata = c5[
+        ["municipality_ibge_code", "municipality_name", "uf", "region"]
+    ].drop_duplicates()
+    if municipal_metadata["municipality_ibge_code"].duplicated().any():
+        raise AnalysisError("C5 municipal metadata are inconsistent within municipality codes.")
+    grouped = grouped.merge(
+        municipal_metadata,
+        on="municipality_ibge_code",
+        how="left",
+        validate="many_to_one",
+    )
+
     grouped["n_teams"] = grouped[list(CLASSIFICATIONS)].sum(axis=1)
     grouped["n_optimo"] = grouped[OUTCOME_CLASS]
     grouped["n_not_optimo"] = grouped["n_teams"] - grouped["n_optimo"]
@@ -199,17 +242,23 @@ def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
         raise AnalysisError("Invalid grouped-binomial success/failure denominators.")
     grouped["proportion_optimo"] = grouped["n_optimo"] / grouped["n_teams"]
 
+    covariate_columns = [
+        "municipality_ibge_code",
+        "population_resident_2022",
+        "median_household_income_pc_2022_brl_nominal",
+        "mean_household_income_pc_2022_brl_nominal",
+        "income_median_z",
+        "income_mean_z",
+        "log_population_2022",
+    ]
     frame = grouped.merge(
-        cov[list(COVARIATE_REQUIRED) + [
-            "income_median_z", "income_mean_z", "log_population_2022"
-        ]],
+        cov[covariate_columns],
         on="municipality_ibge_code",
         how="left",
         validate="many_to_one",
         indicator=True,
     )
-    if not (frame["_merge"] == "both").all():
-        raise AnalysisError("Some C5 observations failed to match IBGE covariates.")
+    frame["has_2022_covariates"] = frame["_merge"].eq("both")
     frame = frame.drop(columns="_merge")
     frame["quadrimester"] = pd.Categorical(
         frame["quadrimester"], categories=PERIODS, ordered=True
@@ -251,7 +300,12 @@ def make_descriptive_tables(
                 "quadrimester": period,
                 "team_type": team_type,
                 "municipalities_with_c5": n_municipalities,
-                "municipalities_without_c5_in_ibge_frame": int(len(cov) - n_municipalities),
+                "municipalities_without_c5_in_ibge_frame": int(
+                    len(cov) + len(POST_CENSUS_MUNICIPALITIES) - n_municipalities
+                ),
+                "municipalities_with_c5_without_2022_covariates": int(
+                    subset.loc[~subset["has_2022_covariates"], "municipality_ibge_code"].nunique()
+                ),
                 "states_with_c5": int(subset["uf"].nunique()),
                 "teams_classified": n_teams,
                 "observations": int(len(subset)),
@@ -528,9 +582,28 @@ def run_analysis() -> dict[str, Any]:
             ("mean_sensitivity", "income_mean_z", False),
         ):
             model_name = f"{team_type}_{measure}"
+            model_subset = subset.dropna(
+                subset=[income_column, "log_population_2022", "region"]
+            ).copy()
+            excluded_codes = sorted(
+                set(subset["municipality_ibge_code"])
+                - set(model_subset["municipality_ibge_code"])
+            )
             try:
-                coefficients, status = fit_gee_model(subset, income_column, model_name)
+                observed_model_periods = set(
+                    model_subset["quadrimester"].dropna().astype(str)
+                )
+                if observed_model_periods != set(PERIODS):
+                    raise AnalysisError(
+                        f"Complete-case model panel lacks periods: "
+                        f"{sorted(set(PERIODS) - observed_model_periods)}"
+                    )
+                coefficients, status = fit_gee_model(
+                    model_subset, income_column, model_name
+                )
                 status["primary_model"] = primary
+                status["n_excluded_without_2022_covariates"] = int(len(excluded_codes))
+                status["excluded_municipality_codes"] = excluded_codes
                 coefficient_frames.append(coefficients)
             except Exception as exc:
                 status = {
@@ -540,8 +613,10 @@ def run_analysis() -> dict[str, Any]:
                     "primary_model": primary,
                     "status": "not_estimated",
                     "error": f"{type(exc).__name__}: {str(exc)[:1000]}",
-                    "n_observations": int(len(subset)),
-                    "n_municipal_clusters": int(subset["municipality_ibge_code"].nunique()),
+                    "n_observations": int(len(model_subset)),
+                    "n_municipal_clusters": int(model_subset["municipality_ibge_code"].nunique()),
+                    "n_excluded_without_2022_covariates": int(len(excluded_codes)),
+                    "excluded_municipality_codes": excluded_codes,
                 }
                 if primary:
                     primary_failures.append(status)
@@ -570,6 +645,12 @@ def run_analysis() -> dict[str, Any]:
         },
         "primary_model_failures": primary_failures,
         "model_statuses": model_statuses,
+        "post_2022_municipalities_without_2022_covariates": POST_CENSUS_MUNICIPALITIES,
+        "model_exclusion_rule": (
+            "C5 descriptive summaries include all municipalities with valid C5 counts; "
+            "income-associated GEE models use complete cases with 2022 income and population. "
+            "Post-2022 municipalities are not assigned 2022 covariates from other territories."
+        ),
         "interpretation_boundary": (
             "Models estimate associations with the municipal proportion of teams classified "
             "as C5 Ótimo; they do not estimate individual blood-pressure control or causal effects."
