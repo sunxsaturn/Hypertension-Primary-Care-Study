@@ -97,3 +97,12 @@ A população residente municipal do Censo 2022 foi obtida pela SIDRA tabela 470
 - A série 2025–2026 é curta e pode conter reprocessamentos do SIAPS.
 - O C5 é uma classificação de equipe baseada em práticas registradas, não controle pressórico individual, adesão, prevalência ou desfecho cardiovascular.
 - A análise ecológica não permite inferência individual nem causal.
+
+
+## Revisão metodológica e pergunta vigente — 2026-12-09
+
+A comparação direta das notas oficiais C5 SEI 0050086608 e 0056042518 identificou mudança material na elegibilidade profissional dos registros considerados para aferição da pressão arterial e antropometria. A versão atual foi assinada em 19 e 21 de junho de 2026; o período de referência 2026Q2 (maio–agosto) atravessa essa data. O SIAPS também informa reprocessamento de dados de 2025 e correções/atualizações posteriores, sem fornecer, no endpoint agregado, versão da regra aplicada por quadrimestre.
+
+Em consequência, a pergunta longitudinal original foi abandonada. Os cinco quadrimestres serão descritos separadamente, sem testes de tendência ou inferência de mudança. A pergunta vigente é transversal: **no retrato público do C5/SIAPS de 2026Q2, o rendimento domiciliar per capita mediano municipal de 2022 está associado à proporção de equipes eSF classificadas como Ótimo?** A análise eSF será principal; eAP será exploratória porque a fonte pública não distingue os subtipos 70/76.
+
+A análise de 2026Q2 ainda é exploratória: o segundo quadrimestre inclui meses anteriores e posteriores à assinatura da nota atual, e não foi localizada documentação pública suficiente para identificar a competência exata de implementação da regra. A associação estimada não será apresentada como efeito causal nem como evidência de melhora/piora temporal. O racional completo está em docs/temporal-comparability-review.md.
