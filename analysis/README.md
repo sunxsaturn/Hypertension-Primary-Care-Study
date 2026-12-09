@@ -1,46 +1,52 @@
-# Plano de análise estatística — versão candidata
+# Plano e implementação da análise estatística
 
-**Status:** nenhuma análise do desfecho foi executada. O plano permanece condicionado à obtenção e validação da exportação pública agregada do C5.
+**Status:** código analítico preparado; nenhuma análise do C5 foi executada enquanto a base longitudinal validada não estiver no repositório. Não utilizar tabelas, figuras ou coeficientes hipotéticos.
 
-## Unidade de análise
+## Unidade de análise e desfecho
 
-Município × quadrimestre × tipo de equipe, se o arquivo oficial fornecer essa dimensão. O identificador municipal será o código IBGE de sete dígitos. O painel candidato compreende os quadrimestres 2025.1, 2025.2, 2025.3, 2026.1 e 2026.2, sujeitos à confirmação de comparabilidade e homologação na fonte oficial.
-
-## Desfecho
-
-Contagem de equipes classificadas como Ótimo no C5. O denominador candidato será o total de equipes classificadas nas quatro categorias (Regular, Suficiente, Bom e Ótimo) no mesmo município, quadrimestre e tipo de equipe. O cálculo só será permitido após comprovar que as categorias são exaustivas e mutuamente exclusivas na exportação.
-
-Ausência de registro, município não exibido ou quadrimestre indisponível nunca será codificado como zero. A classificação C5 será interpretada como desempenho de equipe baseado em práticas registradas, não como controle pressórico individual.
+A unidade analítica é município × quadrimestre × tipo amplo de equipe (eSF/eAP). O desfecho primário é a proporção de equipes classificadas como Ótimo entre todas as equipes classificadas nas quatro classes C5 (Ótimo, Bom, Suficiente e Regular) na mesma observação. Cada grupo precisa conter as quatro contagens e um denominador positivo. Ausência de uma observação município-período-tipo não é zero e não será imputada.
 
 ## Exposição e covariáveis
 
-- **Exposição principal:** rendimento nominal mensal domiciliar per capita mediano municipal de 2022 (SIDRA 10295, variável 13534), padronizado em unidades de desvio-padrão.
-- **Sensibilidade:** rendimento médio per capita de 2022 (variável 13431).
-- **Covariáveis contextuais candidatas:** macrorregião e logaritmo da população residente municipal de 2022 (SIDRA 4709, variável 93). População de 2022 caracteriza porte municipal, não substitui estimativa de 2025–2026.
-- **Tempo:** quadrimestre como variável categórica, sem pressupor tendência linear em uma série curta.
+- Exposição principal: rendimento domiciliar per capita mediano municipal do Censo 2022, SIDRA 10295, variável 13534, padronizado por desvio-padrão usando a distribuição dos 5.570 municípios da tabela municipal.
+- Sensibilidade: rendimento médio per capita municipal, variável 13431, padronizado da mesma forma.
+- Covariáveis contextuais: macrorregião e logaritmo da população residente de 2022, SIDRA 4709, variável 93.
+- Tempo: quadrimestre como fator categórico; não será imposta tendência linear numa série curta.
 
-A base harmonizada de renda e população possui 5.570 municípios e foi unida por código IBGE.
+O rendimento é nível de renda, não desigualdade. A população de 2022 é medida de porte municipal, não a população de 2025/2026 e não o denominador C5.
 
-## Modelo candidato
+## Modelagem principal
 
-Regressão binomial agrupada para equipes Ótimo versus demais classificações, com rendimento mediano padronizado, quadrimestre e interação rendimento × quadrimestre. Região e log(população 2022) serão covariáveis contextuais candidatas, avaliadas por parcimônia e colinearidade.
+O script `scripts/analyze_c5.py` constrói regressão binomial agrupada com sucessos = contagem de equipes Ótimo e falhas = contagem de equipes Bom/Suficiente/Regular. A estrutura GEE é exchangeable, com município como cluster e covariância robusta tipo sandwich.
 
-Como há observações repetidas dos municípios, a opção principal candidata é GEE binomial, município como cluster e erros-padrão robustos. Modelo misto ou beta-binomial poderá ser avaliado como sensibilidade quando estrutura, sobredispersão e convergência justificarem.
+Os modelos são estimados separadamente para eSF e eAP. Cada modelo inclui rendimento municipal padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e log(população 2022). O modelo principal usa rendimento mediano; o modelo com rendimento médio é sensibilidade.
 
-eSF e eAP serão analisadas separadamente sempre que possível, respeitando a regra de pontuação específica da eAP tipo 76. Não será feita análise combinada sem harmonização metodológica explícita.
+A matriz de desenho deve ter posto completo. O script exige ao menos 30 clusters municipais para ajustar GEE, registra avisos e rejeita coeficientes/erros-padrão não finitos. Não é estimado um modelo para tipo de equipe sem painel completo dos cinco quadrimestres. Se um modelo primário não puder ser estimado, o manifesto registra a falha e não há tabela inferencial publicada como resultado.
 
-## Controle de qualidade e diagnósticos
+A estratégia foi implementada com statsmodels 0.15.0; o pipeline usa dependências e versões fixadas no requirements-automation.txt. A distribuição agrupada binomial com duas colunas (sucessos, falhas) é suportada pela família Binomial do statsmodels.
 
-1. Preservar exportação SIAPS bruta, URL, filtros, data, tamanho, SHA-256 e manifesto de proveniência.
-2. Validar classificação, contagens inteiras não negativas, chaves únicas e consistência de município/quadrimestre/tipo de equipe.
-3. Confirmar se as quatro categorias totalizam o número de equipes classificadas.
-4. Descrever completude por período, município, região e tipo de equipe; não imputar ausência como zero.
-5. Verificar sobredispersão, ajuste, resíduos, observações influentes e estabilidade dos coeficientes.
-6. Documentar reprocessamentos do SIAPS e mudanças na nota metodológica.
-7. Gerar todas as tabelas e figuras por código a partir de dados versionados.
+## Validação e integridade
 
-## Relato e interpretação
+Antes de qualquer análise, o script valida:
+1. códigos municipais IBGE de sete dígitos e correspondência unívoca com a base IBGE;
+2. concordância de nome do município, UF e região entre C5 e IBGE;
+3. ausência de chaves município × quadrimestre × tipo × classificação duplicadas;
+4. presença das quatro classes, contagens inteiras não negativas e denominadores positivos;
+5. valores municipais de renda/população sem ausência e sem valores negativos;
+6. presença dos cinco quadrimestres em ambos os estratos de equipe antes dos modelos.
 
-Apresentar medidas de associação com intervalos de confiança de 95%, estimativas absolutas/previstas quando apropriado e denominadores explícitos. Não interpretar associação como causalidade e não realizar inferência individual a partir de dados ecológicos.
+A base C5 original e o manifesto com hashes permanecem imutáveis. O script não solicita nem utiliza dados individuais, prontuários, CNES, INE ou outras fontes restritas.
 
-O código de análise só será finalizado após validar o esquema real da exportação C5. Não serão produzidas tabelas de resultados com dados simulados, valores hipotéticos ou números digitados manualmente.
+## Arquivos gerados
+
+Quando o painel e as validações forem aprovados:
+
+- `results/c5-distribution-by-period-and-team-type.csv`
+- `results/c5-coverage-by-period-and-team-type.csv`
+- `results/municipal-covariate-description.csv`
+- `results/gee-model-coefficients.csv` (somente quando os modelos principais forem estimados)
+- `results/analysis-run-manifest.json`
+- `figures/c5-optimo-by-period.png`
+- `figures/c5-classification-distribution.png`
+
+Todos os arquivos são gerados por código e preservam o estado de conclusão/fracasso dos modelos. A análise ecológica não permite inferência individual nem causal.
