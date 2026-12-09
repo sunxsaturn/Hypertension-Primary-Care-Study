@@ -1,6 +1,6 @@
 # Resultados reproduzíveis — análise transversal C5/SIAPS 2026Q2
 
-**Extração SIAPS:** 09/12/2026 07:44:44 UTC.  
+**Extração SIAPS:** 09/12/2026 09:17:11 UTC (reexecução automatizada; o hash SHA-256 da base processada permaneceu idêntico ao snapshot anterior).  
 **Desenho:** transversal ecológico exploratório; sem inferência temporal.
 
 ## Dados e comparabilidade
