@@ -57,22 +57,10 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_and_validate_inputs(
-    c5_path: Path = C5_FILE,
-    covariates_path: Path = COVARIATES_FILE,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load only normalized public aggregates and municipal IBGE covariates."""
-    if not c5_path.is_file():
-        raise FileNotFoundError(
-            f"Validated SIAPS C5 dataset is missing: {c5_path}. "
-            "Do not run analysis before the collector creates it."
-        )
-    if not covariates_path.is_file():
-        raise FileNotFoundError(f"IBGE covariate table is missing: {covariates_path}")
-
-    c5 = pd.read_csv(c5_path, dtype={"municipality_ibge_code": "string"})
-    cov = pd.read_csv(covariates_path, dtype={"municipality_ibge_code": "string"})
-
+def validate_frames(c5: pd.DataFrame, cov: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Validate C5 aggregate rows and municipality-level IBGE covariates."""
+    c5 = c5.copy()
+    cov = cov.copy()
     missing_c5 = C5_REQUIRED - set(c5.columns)
     if missing_c5:
         raise AnalysisError(f"C5 dataset is missing columns: {sorted(missing_c5)}")
@@ -80,20 +68,19 @@ def load_and_validate_inputs(
     if missing_cov:
         raise AnalysisError(f"IBGE covariate table is missing columns: {sorted(missing_cov)}")
 
-    c5["municipality_ibge_code"] = c5["municipality_ibge_code"].str.strip()
-    cov["municipality_ibge_code"] = cov["municipality_ibge_code"].str.strip()
-    if c5["municipality_ibge_code"].isna().any() or not c5["municipality_ibge_code"].str.fullmatch(r"\d{7}").all():
+    c5["municipality_ibge_code"] = c5["municipality_ibge_code"].astype("string").str.strip()
+    cov["municipality_ibge_code"] = cov["municipality_ibge_code"].astype("string").str.strip()
+    if c5["municipality_ibge_code"].isna().any() or not c5["municipality_ibge_code"].str.fullmatch(r"\\d{7}").all():
         raise AnalysisError("C5 contains invalid seven-digit municipal IBGE codes.")
-    if cov["municipality_ibge_code"].isna().any() or not cov["municipality_ibge_code"].str.fullmatch(r"\d{7}").all():
+    if cov["municipality_ibge_code"].isna().any() or not cov["municipality_ibge_code"].str.fullmatch(r"\\d{7}").all():
         raise AnalysisError("IBGE covariates contain invalid seven-digit municipal codes.")
     if cov["municipality_ibge_code"].duplicated().any():
         raise AnalysisError("IBGE covariate table contains duplicate municipal codes.")
 
-    for column in ("team_count",):
-        c5[column] = pd.to_numeric(c5[column], errors="coerce")
-        if c5[column].isna().any() or (c5[column] < 0).any() or (c5[column] % 1 != 0).any():
-            raise AnalysisError(f"C5 {column} must contain non-negative integer counts.")
-        c5[column] = c5[column].astype("int64")
+    c5["team_count"] = pd.to_numeric(c5["team_count"], errors="coerce")
+    if c5["team_count"].isna().any() or (c5["team_count"] < 0).any() or (c5["team_count"] % 1 != 0).any():
+        raise AnalysisError("C5 team_count must contain non-negative integer counts.")
+    c5["team_count"] = c5["team_count"].astype("int64")
 
     if not set(c5["classification"]).issubset(CLASSIFICATIONS):
         invalid = sorted(set(c5["classification"]) - set(CLASSIFICATIONS))
@@ -105,10 +92,32 @@ def load_and_validate_inputs(
         invalid = sorted(set(c5["quadrimester"]) - set(PERIODS))
         raise AnalysisError(f"Unexpected or unplanned C5 quadrimesters: {invalid}")
 
-    key_columns = ["municipality_ibge_code", "quadrimester", "team_type", "classification"]
+    metadata_columns = ["municipality_ibge_code", "municipality_name", "uf", "region"]
+    metadata = c5[metadata_columns].drop_duplicates()
+    if metadata["municipality_ibge_code"].duplicated().any():
+        raise AnalysisError("C5 municipal metadata are inconsistent within municipality codes.")
+    cov_metadata = cov[
+        ["municipality_ibge_code", "municipality_name", "uf", "region"]
+    ]
+    checked_metadata = metadata.merge(
+        cov_metadata,
+        on="municipality_ibge_code",
+        how="left",
+        validate="one_to_one",
+        suffixes=("_c5", "_ibge"),
+        indicator=True,
+    )
+    if not (checked_metadata["_merge"] == "both").all():
+        raise AnalysisError("Some C5 municipal codes failed to map to the IBGE covariate table.")
+    for column in ("municipality_name", "uf", "region"):
+        if (checked_metadata[f"{column}_c5"] != checked_metadata[f"{column}_ibge"]).any():
+            raise AnalysisError(f"C5 and IBGE {column} values disagree for one or more municipalities.")
+
+    key_columns = [
+        "municipality_ibge_code", "quadrimester", "team_type", "classification"
+    ]
     if c5.duplicated(key_columns).any():
-        duplicate = c5.loc[c5.duplicated(key_columns, keep=False), key_columns].head(10)
-        raise AnalysisError(f"Duplicate C5 aggregate keys detected: {duplicate.to_dict('records')}")
+        raise AnalysisError("Duplicate C5 aggregate keys detected.")
 
     groups = c5.groupby(
         ["municipality_ibge_code", "quadrimester", "team_type"], observed=True
@@ -124,7 +133,7 @@ def load_and_validate_inputs(
         ["municipality_ibge_code", "quadrimester", "team_type"], observed=True
     )["team_count"].sum()
     if (totals <= 0).any():
-        raise AnalysisError("C5 includes a municipality-period-team-type group with no classified teams.")
+        raise AnalysisError("C5 includes a municipal-period-team-type group with no classified teams.")
 
     numeric_covariates = [
         "population_resident_2022",
@@ -138,12 +147,34 @@ def load_and_validate_inputs(
     if (cov["population_resident_2022"] <= 0).any():
         raise AnalysisError("IBGE population must be strictly positive.")
 
-    unmatched = sorted(set(c5["municipality_ibge_code"]) - set(cov["municipality_ibge_code"]))
-    if unmatched:
-        raise AnalysisError(
-            f"C5 municipal codes do not map to the IBGE table: {unmatched[:20]}"
-        )
+    for col, source_col in (
+        ("income_median_z", "median_household_income_pc_2022_brl_nominal"),
+        ("income_mean_z", "mean_household_income_pc_2022_brl_nominal"),
+    ):
+        sd = cov[source_col].std(ddof=0)
+        if not np.isfinite(sd) or sd <= 0:
+            raise AnalysisError(f"IBGE covariate {source_col} has no between-municipality variation.")
+        cov[col] = (cov[source_col] - cov[source_col].mean()) / sd
+
+    cov["log_population_2022"] = np.log(cov["population_resident_2022"])
     return c5, cov
+
+
+def load_and_validate_inputs(
+    c5_path: Path = C5_FILE,
+    covariates_path: Path = COVARIATES_FILE,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load only normalized public aggregates and municipal IBGE covariates."""
+    if not c5_path.is_file():
+        raise FileNotFoundError(
+            f"Validated SIAPS C5 dataset is missing: {c5_path}. "
+            "Do not run analysis before the collector creates it."
+        )
+    if not covariates_path.is_file():
+        raise FileNotFoundError(f"IBGE covariate table is missing: {covariates_path}")
+    c5 = pd.read_csv(c5_path, dtype={"municipality_ibge_code": "string"})
+    cov = pd.read_csv(covariates_path, dtype={"municipality_ibge_code": "string"})
+    return validate_frames(c5, cov)
 
 
 def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
@@ -169,31 +200,17 @@ def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
     grouped["proportion_optimo"] = grouped["n_optimo"] / grouped["n_teams"]
 
     frame = grouped.merge(
-        cov[list(COVARIATE_REQUIRED)],
+        cov[list(COVARIATE_REQUIRED) + [
+            "income_median_z", "income_mean_z", "log_population_2022"
+        ]],
         on="municipality_ibge_code",
         how="left",
         validate="many_to_one",
-        suffixes=("", "_ibge"),
         indicator=True,
     )
     if not (frame["_merge"] == "both").all():
         raise AnalysisError("Some C5 observations failed to match IBGE covariates.")
     frame = frame.drop(columns="_merge")
-
-    if (frame["uf"] != frame["uf_ibge"]).any():
-        raise AnalysisError("UF mismatch between C5 and IBGE after municipal code join.")
-    if (frame["region"] != frame["region_ibge"]).any():
-        raise AnalysisError("Region mismatch between C5 and IBGE after municipal code join.")
-    if (frame["municipality_name"] != frame["municipality_name_ibge"]).any():
-        raise AnalysisError("Municipality name mismatch between C5 and IBGE after municipal code join.")
-
-    frame["log_population_2022"] = np.log(frame["population_resident_2022"])
-    frame["income_median_z"] = _standardize(
-        frame["median_household_income_pc_2022_brl_nominal"]
-    )
-    frame["income_mean_z"] = _standardize(
-        frame["mean_household_income_pc_2022_brl_nominal"]
-    )
     frame["quadrimester"] = pd.Categorical(
         frame["quadrimester"], categories=PERIODS, ordered=True
     )
@@ -201,13 +218,6 @@ def build_analysis_frame(c5: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
         ["team_type", "municipality_ibge_code", "quadrimester"]
     ).reset_index(drop=True)
     return frame
-
-
-def _standardize(values: pd.Series) -> pd.Series:
-    sd = values.std(ddof=0)
-    if not np.isfinite(sd) or sd <= 0:
-        raise AnalysisError("An income variable has no finite between-municipality variation.")
-    return (values - values.mean()) / sd
 
 
 def make_descriptive_tables(
