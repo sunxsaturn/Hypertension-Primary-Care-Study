@@ -310,7 +310,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                           (x.sgUf || x.sgUF || x.sigla || '').toUpperCase() === 'SP');
                         if (!sp) return {error: 'SP not found in public UF catalogue', ufSample: ufs.slice(0,3)};
                         const ufCode = sp.coUf ?? sp.coUF ?? sp.codigo ?? sp.id;
-                        const url = 'https://apisiaps.saude.gov.br/uf/' + encodeURIComponent(ufCode) + '/municipios';
+                        const url = 'https://apisiaps.saude.gov.br/uf/' + encodeURIComponent(sp.sgUf || sp.sgUF || sp.sigla || 'SP') + '/municipios';
                         const response = await fetch(url, {signal: controller.signal});
                         const payload = await response.json();
                         const rows = Array.isArray(payload) ? payload : (payload?.data || []);
