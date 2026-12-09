@@ -1,7 +1,7 @@
 # Checklist STROBE — estudo transversal ecológico
 
-**Manuscrito:** `manuscript/pt-BR/artigo-completo-v0.2-transversal-rascunho.md`  
-**Versão:** branch `research/c5-cross-sectional-methodology-v0.2`  
+**Manuscrito:** `manuscript/pt-BR/artigo-completo-v1.0-para-revisao-final.md`  
+**Versão:** manuscrito 1.0 em `main`; checklist de relato, não certificado de qualidade.  
 **Status:** checklist de trabalho; a paginação deve ser preenchida após formatação final. O checklist orienta o relato, não certifica a qualidade do estudo.
 
 | Item STROBE | Requisito | Localização no manuscrito | Situação / ação |
@@ -31,10 +31,10 @@
 
 ## Pendências de fechamento
 
-1. Executar a pipeline integral em `main` e reconciliar os números do manuscrito com CSVs, manifesto e logs resultantes.
-2. Incluir a tabela descritiva de renda, população e cobertura municipal gerada pela análise.
+1. A pipeline integral foi executada com sucesso em 09/12/2026; antes da submissão, o autor deve conferir novamente a correspondência entre manuscrito, CSVs e manifesto.
+2. A Tabela 3 foi incluída; conferir sua apresentação após a diagramação exigida pela revista.
 3. Preencher paginação e conferir este checklist após diagramação conforme as normas da revista escolhida.
-4. Preencher afiliação, contato, financiamento, conflitos de interesse e contribuição autoral verdadeira; nenhum desses dados será inventado.
-5. Confirmar as políticas da revista para uso de IA e o enquadramento institucional de ética antes da submissão.
+4. O autor deve preencher afiliação, contato, financiamento, conflitos de interesse e contribuição autoral verdadeira; nenhum desses dados será presumido.
+5. Confirmar as políticas da revista para uso de IA e o enquadramento institucional de ética antes da submissão; a dispensa normativa não é parecer de aprovação de CEP/CONEP.
 
 **Referência da diretriz:** von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP; STROBE Initiative. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *Lancet*. 2007;370(9596):1453–1457. doi:10.1016/S0140-6736(07)61602-X.
