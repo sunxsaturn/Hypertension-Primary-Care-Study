@@ -385,7 +385,7 @@ def fit_gee_model(
             "term": term,
             "beta_log_odds": beta,
             "robust_se": float(standard_errors[index]),
-            "p_value": float(result.pvalues[index]),
+            "p_value": float(np.asarray(result.pvalues, dtype=float)[index]),
             "ci95_lower_beta": lower,
             "ci95_upper_beta": upper,
             "odds_ratio": float(np.exp(beta)),
