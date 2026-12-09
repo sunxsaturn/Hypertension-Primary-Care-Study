@@ -348,6 +348,8 @@ def build_c5_raw_document(
 
 
 def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes]]:
+    import requests
+
     session = create_session()
     periods, catalogue_manifest = discover_homologated_quadrimesters(session)
     municipality_map = build_six_digit_ibge_map()
