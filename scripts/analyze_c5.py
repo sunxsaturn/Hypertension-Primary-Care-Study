@@ -687,11 +687,15 @@ def fit_fractional_spline_model(
     from scipy.linalg import null_space
 
     income_z_values = pd.to_numeric(data[income_column], errors="coerce").to_numpy(dtype=float)
+    # Patsy's centered natural-spline basis excludes the intercept, which is
+    # already included in the model's base design. Remove the sample mean
+    # before projecting the linear component into the spline basis.
+    centered_income_z = income_z_values - float(np.mean(income_z_values))
     spline_basis = spline_design.to_numpy(dtype=float)
-    linear_representation, *_ = np.linalg.lstsq(spline_basis, income_z_values, rcond=None)
+    linear_representation, *_ = np.linalg.lstsq(spline_basis, centered_income_z, rcond=None)
     linear_span_error = float(
-        np.linalg.norm(spline_basis @ linear_representation - income_z_values)
-        / max(np.linalg.norm(income_z_values), np.finfo(float).eps)
+        np.linalg.norm(spline_basis @ linear_representation - centered_income_z)
+        / max(np.linalg.norm(centered_income_z), np.finfo(float).eps)
     )
     if linear_span_error > 1e-8:
         raise AnalysisError(
