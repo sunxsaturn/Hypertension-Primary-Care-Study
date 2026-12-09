@@ -62,9 +62,11 @@ A exposição principal será o rendimento nominal mensal domiciliar per capita 
 
 Inicialmente, serão descritas a cobertura municipal e a distribuição das quatro classificações por quadrimestre e tipo de equipe. Essas tabelas não serão usadas para testar tendência ou estimar mudança temporal.
 
-Para o retrato 2026Q2 serão ajustados modelos binomiais agrupados, separadamente para eSF e eAP, com número de equipes Ótimo como sucesso e número de equipes Bom, Suficiente ou Regular como fracasso. O modelo primário será restrito a eSF e incluirá rendimento mediano padronizado, macrorregião e logaritmo da população residente de 2022, com erros-padrão robustos HC3. O rendimento médio será usado em análise de sensibilidade em eSF. Os modelos eAP serão exploratórios, dada a impossibilidade de distinguir os subtipos.
+Para o retrato 2026Q2, o modelo primário será uma regressão logística fracionária (fractional logit) da proporção municipal de equipes eSF classificadas como Ótimo, com uma observação por município e peso igual para todos os municípios. O modelo incluirá rendimento mediano padronizado, macrorregião e logaritmo da população residente de 2022, com covariância robusta HC0 e correção de pequena amostra n/(n-p). A ponderação igual responde à pergunta sobre o município médio, sem permitir que municípios com mais equipes determinem desproporcionalmente o resultado.
 
-Serão avaliados o posto completo da matriz de desenho, convergência, finitude dos coeficientes e erros-padrão, intervalos de confiança e estabilidade das estimativas. Serão relatadas razões de chances e intervalos de confiança de 95%. Não será feita inferência causal nem individual. O código, as saídas e os diagnósticos serão versionados e reproduzíveis.
+O rendimento médio será usado em análise de sensibilidade no fractional logit eSF. Os modelos equivalentes em eAP serão exploratórios, dada a impossibilidade de distinguir os subtipos 70 e 76. Como sensibilidade de estimando, serão ajustados modelos binomiais agrupados para contagens Ótimo versus demais classificações, que ponderam municípios pelo número de equipes e estimam uma associação para a equipe média. Essa sensibilidade será apresentada separadamente, não como substituta do modelo primário.
+
+Serão avaliados o posto completo da matriz de desenho, convergência, finitude dos coeficientes e erros-padrão, intervalos de confiança e estabilidade das estimativas. A dispersão de Pearson será relatada nos modelos binomiais agrupados. Serão relatadas razões de chances e intervalos de confiança de 95%. Não será feita inferência causal nem individual. O código, as saídas e os diagnósticos serão versionados e reproduzíveis.
 
 ### Ética e governança
 
