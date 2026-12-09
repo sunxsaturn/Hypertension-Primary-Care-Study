@@ -681,6 +681,33 @@ def fit_fractional_spline_model(
     global_chi2 = float(np.asarray(global_income_test.statistic).squeeze())
     global_p = float(np.asarray(global_income_test.pvalue).squeeze())
 
+    # A linear income effect is a one-dimensional subspace of the natural
+    # cubic spline basis. Test the three orthogonal restrictions required for
+    # the spline to reduce to a linear function on the observed income scale.
+    from scipy.linalg import null_space
+
+    income_z_values = pd.to_numeric(data[income_column], errors="coerce").to_numpy(dtype=float)
+    spline_basis = spline_design.to_numpy(dtype=float)
+    linear_representation, *_ = np.linalg.lstsq(spline_basis, income_z_values, rcond=None)
+    linear_span_error = float(
+        np.linalg.norm(spline_basis @ linear_representation - income_z_values)
+        / max(np.linalg.norm(income_z_values), np.finfo(float).eps)
+    )
+    if linear_span_error > 1e-8:
+        raise AnalysisError(
+            f"{model_name}: linear income term is not represented by the natural spline basis "
+            f"(relative projection error={linear_span_error:.3g})."
+        )
+    nonlinear_basis = null_space(linear_representation.reshape(1, -1)).T
+    if nonlinear_basis.shape[0] != len(spline_columns) - 1:
+        raise AnalysisError(f"{model_name}: failed to construct spline nonlinearity restrictions.")
+    nonlinear_restriction = np.zeros((nonlinear_basis.shape[0], len(exog.columns)), dtype=float)
+    for index, column in enumerate(spline_columns):
+        nonlinear_restriction[:, exog.columns.get_loc(column)] = nonlinear_basis[:, index]
+    nonlinearity_test = result.wald_test(nonlinear_restriction, scalar=True)
+    nonlinearity_chi2 = float(np.asarray(nonlinearity_test.statistic).squeeze())
+    nonlinearity_p = float(np.asarray(nonlinearity_test.pvalue).squeeze())
+
     coefficients: list[dict[str, Any]] = []
     for index, term in enumerate(exog.columns):
         if term in spline_columns:
@@ -723,6 +750,26 @@ def fit_fractional_spline_model(
         "ci95_upper_or": np.nan,
         "wald_chi2": global_chi2,
         "wald_df": int(len(spline_columns)),
+    })
+    coefficients.append({
+        "model": model_name,
+        "model_type": "fractional-logit GLM with natural cubic spline",
+        "period": PRIMARY_PERIOD,
+        "team_type": str(data["team_type"].iloc[0]),
+        "income_measure": income_column,
+        "term": "income_spline_nonlinearity_wald_test",
+        "term_role": "joint_test_of_deviation_from_linearity",
+        "beta_log_odds": np.nan,
+        "robust_se_hc0_corrected": np.nan,
+        "p_value": nonlinearity_p,
+        "ci95_lower_beta": np.nan,
+        "ci95_upper_beta": np.nan,
+        "odds_ratio": np.nan,
+        "ci95_lower_or": np.nan,
+        "ci95_upper_or": np.nan,
+        "wald_chi2": nonlinearity_chi2,
+        "wald_df": int(len(spline_columns) - 1),
+        "relative_projection_error": linear_span_error,
     })
 
     # Marginally standardized predicted municipal proportions at selected
@@ -778,6 +825,10 @@ def fit_fractional_spline_model(
         "income_spline_global_wald_chi2": global_chi2,
         "income_spline_global_wald_df": len(spline_columns),
         "income_spline_global_wald_p": global_p,
+        "income_spline_nonlinearity_wald_chi2": nonlinearity_chi2,
+        "income_spline_nonlinearity_wald_df": len(spline_columns) - 1,
+        "income_spline_nonlinearity_wald_p": nonlinearity_p,
+        "income_linear_projection_relative_error": linear_span_error,
         "covariance_type": "HC0 heteroskedasticity-robust",
         "covariance_small_sample_scaling_factor": float(small_sample_factor),
         "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
