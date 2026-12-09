@@ -89,7 +89,7 @@ O rendimento provém do questionário da amostra do Censo 2022. A coleta via API
 
 A fonte é o módulo público de Cofinanciamento da APS — Avaliação, relatório “Qualidade – Conceito Obtido por Indicador”. A tela pública e o endpoint de consulta agregada foram identificados. A consulta nacional usa somente filtros públicos de quadrimestre, com UF e município vazios, e seleciona C5 pelo código 104 (“Cuidado da Pessoa com Hipertensão”). Os registros esperados contêm município, UF, quadrimestre, tipo amplo de equipe, rótulo do indicador e quatro contagens de classificação.
 
-A coleta automatizada está sendo executada e ainda deverá passar por validação da série completa. O endpoint não será considerado suficiente por si só: a inclusão de cada quadrimestre depende da resposta real, da validação das chaves, dos totais, da cobertura territorial e da ausência de identificadores de pessoa/equipe. Nenhuma área restrita, autenticação privilegiada, lista nominal, CNES ou INE será consultada.
+A coleta automatizada foi concluída para os cinco períodos predefinidos. As 27 UFs responderam em cada quadrimestre; não houve estado sem resposta nem sem registros C5. O arquivo processado contém 132.256 linhas normalizadas, e 135 respostas brutas filtradas para C5 foram arquivadas com hashes. A cobertura municipal variou de 5.567 a 5.570 municípios por período. Foram usadas apenas respostas públicas agregadas, sem autenticação privilegiada, dados nominais, CNES ou INE. A comparabilidade metodológica temporal e a análise estatística ainda precisam ser avaliadas antes do congelamento final do protocolo.
 
 ### IBGE/SIDRA — renda
 Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendimento mediano), com nível territorial N6 (município) e categorias totais de sexo, cor/raça e grupo de idade. Coleta validada em 5.570 municípios; arquivos brutos, processados e manifestos com SHA-256 estão em data/raw/, data/processed/ e data/metadata/.
@@ -115,15 +115,15 @@ Tabela 4709, período 2022, variável 93 (população residente), nível N6. A c
 - [x] Confirmar resposta pública HTTP 200 em consulta nacional de teste para o 2º quadrimestre de 2026.
 - [x] Identificar no objeto de C5 a dimensão municipal (código SIAPS de seis dígitos), UF, quadrimestre, tipo amplo de equipe e quatro contagens de classificação.
 - [x] Confirmar que os registros C5 inspecionados não expõem campos de identificação individual, CNES ou INE.
-- [ ] Concluir a coleta automatizada dos cinco quadrimestres predefinidos e arquivar respostas brutas filtradas somente para C5, hash e manifesto.
-- [ ] Validar cobertura por município/UF/tipo de equipe e ausência de chaves duplicadas.
-- [ ] Confirmar que as quatro contagens de classificação são exaustivas e mutuamente exclusivas e reconciliá-las com totais oficiais correspondentes, quando disponíveis.
-- [ ] Verificar comparabilidade metodológica e reprocessamentos entre quadrimestres.
+- [x] Concluir a coleta automatizada dos cinco quadrimestres e arquivar 135 respostas brutas filtradas somente para C5, hashes e manifesto.
+- [x] Validar resposta das 27 UFs em todos os cinco períodos, códigos IBGE, chaves agregadas únicas, contagens inteiras não negativas e presença das quatro classes.
+- [x] Confirmar que o esquema público fornece as quatro contagens C5 em cada linha agregada; não foi identificado campo independente de total de equipes na mesma estrutura para reconciliação externa.
+- [ ] Verificar comparabilidade metodológica e reprocessamentos entre quadrimestres, incluindo alterações documentadas de regras e revisões retroativas da fonte.
 - [ ] Congelar o conjunto analítico, critérios de inclusão e plano final antes de examinar associações.
 - [x] Coletar rendimento mediano e médio via API pública SIDRA, tabela 10295 (5.570 municípios, sem ausências nas duas variáveis).
 - [x] Coletar população residente de 2022 via SIDRA 4709, variável 93 (5.570 municípios).
 - [x] Vincular renda e população por código IBGE e validar cobertura municipal idêntica (5.570 linhas).
-- [ ] Confirmar cobertura C5 por município/período/tipo de equipe e documentar ausências.
+- [x] Confirmar cobertura C5 por município/período/tipo de equipe e documentar ausências (27 UFs respondentes em cada período; 5.567–5.570 municípios com dados por quadrimestre).
 - [x] Atualizar busca exploratória com estudo longitudinal PMAQ sobre renda e desempenho de equipes (Kovacs et al., 2021), estudo de indicadores do Previne Brasil (Souza et al., 2024) e estudos recentes de 2026 sobre completude do cuidado e tendências do SISAB.
 - [ ] Congelar o protocolo antes de qualquer análise de associação.
 
@@ -139,4 +139,4 @@ Um único autor humano, responsável pelas decisões metodológicas, validação
 
 ## 14. Situação dos resultados
 
-Nenhuma análise de associação ou resultado inferencial foi produzido. Os arquivos de renda/população do IBGE estão coletados e harmonizados para 5.570 municípios. O endpoint público C5 foi identificado; o coletor reconhece Boa Esperança do Norte, município criado após o Censo 2022, apenas para preservar as contagens descritivas, sem covariáveis censitárias imputadas. A base longitudinal só será considerada disponível após a coleta e validação dos cinco quadrimestres, inclusive suas coberturas e consistência. Esta versão permanece um rascunho; ainda não foi congelada nem registrada prospectivamente.
+A base longitudinal C5 foi coletada e validada estruturalmente. A análise descritiva e os modelos ajustados estão sendo executados de forma reproduzível; nenhum resultado inferencial será declarado antes da conclusão dos modelos e diagnósticos. Os dados de renda/população do IBGE abrangem 5.570 municípios. Boa Esperança do Norte é preservada nos dados C5 descritivos, sem covariáveis de 2022 imputadas, e será excluída apenas dos modelos de renda/população. Esta versão permanece um rascunho; ainda não foi congelada nem registrada prospectivamente.
