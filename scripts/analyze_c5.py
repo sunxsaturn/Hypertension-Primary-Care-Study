@@ -445,6 +445,7 @@ def fit_cross_sectional_model(
 
     status = {
         "model": model_name,
+        "model_type": "grouped-binomial GLM",
         "period": PRIMARY_PERIOD,
         "team_type": str(data["team_type"].iloc[0]),
         "income_measure": income_column,
@@ -453,7 +454,13 @@ def fit_cross_sectional_model(
         "n_municipalities": municipalities,
         "n_teams": int(data["n_teams"].sum()),
         "covariance_type": "HC3 heteroskedasticity-robust",
-        "model": "grouped-binomial GLM",
+        "deviance": float(result.deviance),
+        "pearson_chi2": float(result.pearson_chi2),
+        "df_resid": float(result.df_resid),
+        "pearson_dispersion": (
+            float(result.pearson_chi2 / result.df_resid)
+            if float(result.df_resid) > 0 else None
+        ),
         "adjustment_variables": [
             "municipal median or mean household income per capita, standardized",
             "log population resident in 2022",
@@ -578,11 +585,12 @@ def run_analysis() -> dict[str, Any]:
             ("mean_sensitivity", "income_mean_z", False),
         ):
             model_name = f"{team_type}_{measure}_{PRIMARY_PERIOD}"
+            is_primary = team_type == "eSF" and primary
             try:
                 coefficients, status = fit_cross_sectional_model(
                     subset, income_column, model_name
                 )
-                status["primary_model"] = primary
+                status["primary_model"] = is_primary
                 coefficient_frames.append(coefficients)
             except Exception as exc:
                 status = {
@@ -590,14 +598,14 @@ def run_analysis() -> dict[str, Any]:
                     "period": PRIMARY_PERIOD,
                     "team_type": team_type,
                     "income_measure": income_column,
-                    "primary_model": primary,
+                    "primary_model": is_primary,
                     "status": "not_estimated",
                     "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
                     "n_observations": int(len(subset)),
                     "n_municipalities": int(subset["municipality_ibge_code"].nunique()),
                     "n_teams": int(subset["n_teams"].sum()) if not subset.empty else 0,
                 }
-                if primary:
+                if is_primary:
                     primary_failures.append(status)
             model_statuses.append(status)
 
