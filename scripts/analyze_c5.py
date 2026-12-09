@@ -200,6 +200,89 @@ def validate_frames(
     return c5, cov
 
 
+def verify_source_integrity(root: Path = ROOT) -> dict[str, Any]:
+    """Verify processed inputs, source manifests and every retained raw source file."""
+    metadata = root / "data" / "metadata"
+    processed = root / "data" / "processed"
+    raw = root / "data" / "raw"
+
+    def read_manifest(filename: str) -> dict[str, Any]:
+        path = metadata / filename
+        if not path.is_file():
+            raise AnalysisError(f"Required source manifest is missing: {path}")
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise AnalysisError(f"Cannot read source manifest {path.name}: {exc}") from exc
+        if not isinstance(payload, dict):
+            raise AnalysisError(f"Source manifest {path.name} must contain a JSON object.")
+        return payload
+
+    def verify_file(path: Path, expected_hash: str, expected_bytes: int | None = None) -> None:
+        if not path.is_file():
+            raise AnalysisError(f"Retained source file is missing: {path.relative_to(root)}")
+        if not expected_hash or sha256_file(path) != expected_hash:
+            raise AnalysisError(f"SHA-256 mismatch: {path.relative_to(root)}")
+        if expected_bytes is not None and path.stat().st_size != int(expected_bytes):
+            raise AnalysisError(f"File-size mismatch: {path.relative_to(root)}")
+
+    c5_manifest = read_manifest("siaps_c5_manifest.json")
+    c5_path = processed / "c5_municipio_quadrimestre.csv"
+    if c5_manifest.get("processed_file") != c5_path.name:
+        raise AnalysisError("SIAPS manifest points to a different processed C5 filename.")
+    verify_file(c5_path, c5_manifest.get("processed_sha256", ""))
+    if c5_manifest.get("person_level_data") is not False:
+        raise AnalysisError("SIAPS manifest does not confirm aggregate-only person-level scope.")
+    if c5_manifest.get("team_identifiers_included") is not False:
+        raise AnalysisError("SIAPS manifest does not confirm that team identifiers are excluded.")
+    manifest_periods = c5_manifest.get("periods", [])
+    if [item.get("quadrimester") for item in manifest_periods] != list(PERIODS):
+        raise AnalysisError("SIAPS manifest does not contain the five expected quadrimesters in order.")
+    for item in manifest_periods:
+        if item.get("states_requested") != 27 or item.get("states_responded") != 27:
+            raise AnalysisError(f"Incomplete SIAPS UF coverage for {item.get('quadrimester')}.")
+    raw_files = c5_manifest.get("raw_files", [])
+    if len(raw_files) != 135:
+        raise AnalysisError(f"Expected 135 retained raw SIAPS files; found {len(raw_files)}.")
+    for item in raw_files:
+        filename = item.get("filename", "")
+        if not filename or Path(filename).name != filename:
+            raise AnalysisError("Invalid raw filename in SIAPS manifest.")
+        verify_file(raw / filename, item.get("sha256", ""), item.get("bytes"))
+
+    cov_manifest = read_manifest("ibge_municipal_covariates_2022.json")
+    cov_path = processed / "ibge_municipal_covariates_2022.csv"
+    if cov_manifest.get("output_file") != cov_path.name:
+        raise AnalysisError("IBGE covariate manifest points to a different processed filename.")
+    verify_file(cov_path, cov_manifest.get("output_sha256", ""))
+
+    for manifest_name, processed_name in (
+        ("ibge_municipal_household_income_2022.json", "ibge_municipal_household_income_2022.csv"),
+        ("ibge_municipal_population_2022.json", "ibge_municipal_population_2022.csv"),
+    ):
+        source_manifest = read_manifest(manifest_name)
+        if source_manifest.get("processed_csv_file") != processed_name:
+            raise AnalysisError(f"{manifest_name} points to a different processed filename.")
+        verify_file(
+            processed / processed_name,
+            source_manifest.get("processed_csv_sha256", ""),
+        )
+        raw_name = source_manifest.get("raw_json_file", "")
+        if not raw_name or Path(raw_name).name != raw_name:
+            raise AnalysisError(f"{manifest_name} contains an invalid raw filename.")
+        verify_file(raw / raw_name, source_manifest.get("raw_json_sha256", ""))
+
+    return {
+        "c5_sha256": c5_manifest["processed_sha256"],
+        "c5_rows_expected": int(c5_manifest["processed_rows"]),
+        "c5_raw_files_verified": len(raw_files),
+        "ibge_covariates_sha256": cov_manifest["output_sha256"],
+        "ibge_covariate_rows_expected": int(cov_manifest["municipal_rows"]),
+        "aggregate_only": True,
+        "periods": list(PERIODS),
+    }
+
+
 def load_and_validate_inputs(
     c5_path: Path = C5_FILE,
     covariates_path: Path = COVARIATES_FILE,
@@ -208,8 +291,15 @@ def load_and_validate_inputs(
         raise FileNotFoundError(f"Validated SIAPS C5 dataset is missing: {c5_path}")
     if not covariates_path.is_file():
         raise FileNotFoundError(f"IBGE covariate table is missing: {covariates_path}")
+    provenance = verify_source_integrity(ROOT)
+    if c5_path.resolve() != C5_FILE.resolve() or covariates_path.resolve() != COVARIATES_FILE.resolve():
+        raise AnalysisError("Custom input paths are not supported with the repository source manifests.")
     c5 = pd.read_csv(c5_path, dtype={"municipality_ibge_code": "string"})
     cov = pd.read_csv(covariates_path, dtype={"municipality_ibge_code": "string"})
+    if len(c5) != provenance["c5_rows_expected"]:
+        raise AnalysisError("Processed C5 row count differs from its source manifest.")
+    if len(cov) != provenance["ibge_covariate_rows_expected"]:
+        raise AnalysisError("Processed IBGE covariate row count differs from its source manifest.")
     return validate_frames(c5, cov)
 
 
