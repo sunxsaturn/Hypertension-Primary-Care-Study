@@ -641,7 +641,7 @@ def fit_fractional_spline_model(
     n_observations, n_parameters = exog.shape
     if n_observations <= n_parameters:
         raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
-    small_sample_factor = n_observations / (n_observations - n_parameters)
+    small_sample_factor = n_observations / (n_observations - 1)
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
