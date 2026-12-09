@@ -26,7 +26,7 @@ Boa Esperança do Norte (MT; IBGE 5101837), criado em 2025, permanece em todas a
 
 ## Hierarquia e estimandos dos modelos
 
-**Modelo inferencial primário:** fractional logit (regressão logística fracionária) para a proporção de equipes eSF Ótimo em cada município, com uma observação por município e peso igual para todos os municípios. Inclui rendimento mediano padronizado, macrorregião e log(população 2022); covariância sandwich HC0 com correção de pequena amostra (n/(n-p)).
+**Modelo inferencial primário:** fractional logit (regressão logística fracionária) para a proporção de equipes eSF Ótimo em cada município, com uma observação por município e peso igual para todos os municípios. Inclui rendimento mediano padronizado, macrorregião e log(população 2022); covariância sandwich HC0 com fator de escala n/(n-1), conforme documentado para GLM no statsmodels 0.15.0.
 
 Essa especificação corresponde à pergunta municipal: como varia a proporção de equipes classificadas como Ótimo entre municípios com diferentes níveis de rendimento, sem deixar que municípios com mais equipes dominem a estimativa apenas pelo tamanho do denominador.
 
