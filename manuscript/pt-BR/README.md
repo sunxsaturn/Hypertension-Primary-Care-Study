@@ -1,15 +1,9 @@
 # Manuscrito em português
 
-O arquivo `introducao-e-metodos-provisorios.md` contém uma primeira versão de trabalho da introdução e dos métodos planejados, com referências recentes e lacunas metodológicas explicitadas.
+**Versão vigente:** [artigo-completo-v0.2-transversal-rascunho.md](artigo-completo-v0.2-transversal-rascunho.md)
 
-**Situação:** não é versão para submissão. A exportação agregada C5 do SIAPS ainda não foi obtida e validada; por isso não há resultados, discussão conclusiva ou resumo final.
+A versão 0.2 adota análise ecológica transversal do retrato público C5/SIAPS de 2026Q2. Os quatro períodos anteriores são usados somente em tabelas descritivas. A análise inferencial é exploratória, pois a forma spline foi selecionada após inspeção dos dados, a Nota Metodológica C5 mudou durante o quadrimestre e o SIAPS 2.2 reprocessou os componentes de Cofinanciamento da APS referentes a 2026Q2.
 
-Próximas etapas condicionais:
-1. validar exportação C5 municipal, quadrimestral e por tipo de equipe;
-2. congelar protocolo e plano estatístico;
-3. executar análise reproduzível;
-4. gerar resultados, tabelas e figuras;
-5. redigir discussão, limitações, conclusão e resumo com base nos resultados verificados;
-6. revisar conformidade com as instruções da revista escolhida.
+A versão 0.1 (análise longitudinal GEE) foi supersedida por decisão metodológica e não deve ser usada para submissão. O protocolo vigente está em `protocol/protocol-v0.6-cross-sectional-draft.md`.
 
-O manuscrito terá um único autor humano. A declaração de IA, financiamento, conflitos de interesse e demais itens de submissão será concluída somente com informações verificadas.
+**Pendências antes de submissão:** preencher autoria/afiliação e declarações; confirmar enquadramento institucional/CEP; verificar manualmente todas as referências e resultados; escolher revista; preparar versão e checklist nos limites editoriais; obter aprovação final do autor humano.
