@@ -50,6 +50,17 @@ jobs:
           set -o pipefail
           python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
+      - name: Collect municipal population from public IBGE SIDRA API
+        id: ibge_population
+        continue-on-error: false
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python scripts/collect_ibge_population.py 2>&1 | tee artifacts/ibge-population-collection.log
+
+      - name: Join municipal IBGE covariates by official code
+        run: python scripts/prepare_ibge_covariates.py
+
       - name: Install browser for public portal inspection
         run: python -m playwright install --with-deps chromium
 
@@ -79,6 +90,7 @@ jobs:
           path: |
             artifacts/siaps-portal-probe.json
             artifacts/ibge-income-collection.log
+            artifacts/ibge-population-collection.log
           if-no-files-found: warn
           retention-days: 30
 
