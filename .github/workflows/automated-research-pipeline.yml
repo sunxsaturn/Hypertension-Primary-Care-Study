@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "requirements-automation.txt"
       - "protocol/**"
       - "docs/**"
       - ".github/workflows/automated-research-pipeline.yml"
