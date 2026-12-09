@@ -1,12 +1,12 @@
 # Rendimento domiciliar per capita mediano e classificação das equipes de Saúde da Família no cuidado à hipertensão: estudo ecológico transversal do indicador C5/SIAPS no Brasil, 2026
 
 **Versão:** 1.1 — metadados e declarações atualizados; revisão autoral pendente, 9 de dezembro de 2026.  
-**Autor único:** [nome de publicação do autor — não informado].  
+**Autor único:** Maurício Nascimento Giamassi.  
 **Formação declarada:** estudante de Medicina.  
 **Afiliação:** pesquisador independente, Mogi das Cruzes, São Paulo, Brasil.  
 **Autor correspondente:** mauricio.ngiamassi.acc@gmail.com.  
 **ORCID:** https://orcid.org/0009-0007-2304-5147.  
-**Status:** título, afiliação, contato, ORCID, financiamento, conflitos de interesse e agradecimentos foram atualizados com as informações fornecidas pelo autor. O nome bibliográfico do autor não foi informado; a declaração de contribuições e a descrição do uso de IA permanecem provisórias para confirmação. O autor ainda não aprovou a versão final, a exigência institucional de ética é desconhecida e a revista não foi selecionada. O projeto prevê publicação em português e inglês; a tradução integral para inglês permanece pendente. Não submeter antes de resolver esses pontos e conferir as políticas da revista.
+**Status:** título, afiliação, contato, ORCID, financiamento, conflitos de interesse e agradecimentos foram atualizados com as informações fornecidas pelo autor. O nome bibliográfico foi informado como Maurício Nascimento Giamassi; a declaração de contribuições e a descrição do uso de IA permanecem provisórias para confirmação. O autor ainda não aprovou a versão final, a exigência institucional de ética é desconhecida e a revista não foi selecionada. O projeto prevê publicação em português e inglês; a tradução integral para inglês permanece pendente. Não submeter antes de resolver esses pontos e conferir as políticas da revista.
 
 ## Resumo
 
@@ -222,7 +222,7 @@ No retrato público do C5/SIAPS referente ao segundo quadrimestre de 2026, o ren
 
 ## Declarações
 
-**Autoria e identificação:** estudo de autoria única humana. Nome de publicação do autor: [não informado; confirmar antes da submissão]. Formação declarada: estudante de Medicina. Afiliação: pesquisador independente, Mogi das Cruzes, São Paulo, Brasil. Autor correspondente: mauricio.ngiamassi.acc@gmail.com. ORCID: https://orcid.org/0009-0007-2304-5147. Ferramentas de inteligência artificial não são autoras nem coautoras.
+**Autoria e identificação:** estudo de autoria única humana. Nome de publicação do autor: Maurício Nascimento Giamassi. Formação declarada: estudante de Medicina. Afiliação: pesquisador independente, Mogi das Cruzes, São Paulo, Brasil. Autor correspondente: mauricio.ngiamassi.acc@gmail.com. ORCID: https://orcid.org/0009-0007-2304-5147. Ferramentas de inteligência artificial não são autoras nem coautoras.
 
 **Aprovação ética:** foram utilizados dados exclusivamente públicos e agregados, sem identificadores individuais. O artigo 26, incisos II e V, da Resolução CNS nº 674/2022 prevê hipóteses de dispensa de apreciação pelo Sistema CEP/CONEP [11]. O escopo documentado parece compatível com essas hipóteses, conforme orientação do Ofício Circular nº 12/2023/CONEP [12], mas não há parecer ou certificado individual de dispensa. O autor informou que não sabe se existe exigência institucional aplicável. Essa exigência e eventuais requisitos da revista devem ser confirmados antes da submissão; não se declara aprovação ética nem dispensa formal emitida por CEP/CONEP.
 
