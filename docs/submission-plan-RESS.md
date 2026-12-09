@@ -13,7 +13,7 @@ A RESS é preferível para este projeto a um periódico genérico porque sua pol
 ## Requisitos oficiais consultados em 9 de dezembro de 2026
 
 - Manuscritos submetidos à revista devem ser escritos em português.
-- Artigo original: até 3.000 palavras no corpo, até 30 referências, até cinco tabelas/figuras e duas peças suplementares.
+- Artigo original: até 3.000 palavras do início da Introdução ao final da Discussão, até 30 referências, até cinco tabelas/figuras e duas peças suplementares. A contagem exclui resumo, tabelas, figuras e referências.
 - Resumo estruturado em parágrafo único, até 250 palavras; cinco descritores DeCS, com o último referente ao desenho.
 - Título direto, sem siglas, identificando tema, desenho, local e ano(s).
 - Corpo IMRD (Introdução, Métodos, Resultados e Discussão), com aspectos éticos e declaração de disponibilidade de dados.
@@ -23,10 +23,11 @@ A RESS é preferível para este projeto a um periódico genérico porque sua pol
 - A autoria deve observar os quatro critérios ICMJE. A RESS utiliza CRediT para especificação das funções.
 - Estudos não sujeitos à apreciação ética devem apresentar justificativa de dispensa ou não submissão.
 
-Fontes oficiais:
-- Sobre o periódico e acesso aberto sem custo: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
-- Instruções aos autores, modalidades e limite de 3.000 palavras: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
-- Política de IA e ética: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
+Fontes oficiais consultadas em 09/12/2026:
+- Escopo, acesso aberto diamante sem cobrança, repositório DOI, avaliação duplo-cega e ética: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
+- Instruções: modalidade Artigo original, limite de 3.000 palavras, até 30 referências, até cinco tabelas/figuras, resumo estruturado e cinco descritores DeCS: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
+- Formato DOC/DOCX, fonte Times New Roman 12, espaço simples, alinhamento à esquerda, título sem siglas, resumo até 250 palavras e quadro de ética: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
+- Política de IA, ética, autoria ICMJE e CRediT: https://www.scielo.br/journal/ress/about/?ilang=pt_BR
 - Notícia do Ministério da Saúde sobre atualização editorial da RESS em 25/11/2026: https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/revista-cientifica-do-sus-ultrapassa-2-milhoes-de-acessos-no-ano-e-debate-limites-da-inteligencia-artificial
 
 ## Arquivos de trabalho
@@ -41,7 +42,7 @@ Fontes oficiais:
 
 1. **Revisão e aprovação final do autor:** o autor ainda marcou o manuscrito como pendente de revisão. Deve verificar pessoalmente fontes, scripts, resultados, referências, redação e aceitar responsabilidade integral.
 2. **Contribuições/CRediT:** a lista enviada pelo autor é preliminar e deve ser confirmada/corrigida. Para autoria, o autor deverá cumprir os quatro critérios ICMJE, incluindo aprovação da versão final e responsabilidade por todos os aspectos.
-3. **Ética institucional:** o autor informou desconhecer se sua instituição tem exigência específica. A justificativa normativa está registrada, mas essa exigência deve ser confirmada antes da submissão. Não há parecer nem certificado individual de dispensa.
+3. **Ética institucional:** o autor informou desconhecer se sua instituição tem exigência específica. A justificativa normativa está registrada e a RESS pede que estudos não sujeitos à apreciação ética justifiquem a dispensa/não submissão; a exigência institucional deve ser confirmada. Não há parecer nem certificado individual de dispensa.
 4. **Dados/DOI:** o GitHub é o repositório atualmente disponível, mas não foi criado DOI para a versão congelada dos dados e códigos. Antes da submissão, depositar versão congelada em repositório persistente com DOI (por exemplo, Zenodo ou SciELO Data conforme as instruções aplicáveis) e atualizar a declaração de disponibilidade.
 5. **Duplo-cego:** o link atual do GitHub revela a conta proprietária e pode comprometer o anonimato. Obter link de revisão anônima de repositório ou orientação editorial antes da submissão; o manuscrito principal foi preparado sem nome, e-mail, ORCID ou afiliação.
 6. **Arquivos finais:** converter a versão cega para DOC/DOCX conforme fonte, espaçamento, alinhamento e demais instruções da RESS; preencher o ScholarOne com os metadados, CRediT, financiamento, conflitos e agradecimentos.
