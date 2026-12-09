@@ -86,7 +86,7 @@ A validação automatizada de códigos municipais, chaves, categorias, contagens
 
 ### Ética e governança
 
-O protocolo utilizou exclusivamente informações públicas e agregadas, sem recrutamento, contato, intervenção, prontuários, microdados individuais ou identificadores pessoais. O enquadramento pretendido é o artigo 26, incisos II e V, da Resolução CNS nº 674/2022, relativo a pesquisas com informações de acesso público e dados exclusivamente agregados sem possibilidade de identificação individual [10]. Esse enquadramento depende de todas as fontes e procedimentos permanecerem integralmente dentro dessas hipóteses e não constitui aprovação ética nem declaração formal de dispensa emitida por CEP/CONEP. Qualquer alteração para dados individuais, restritos ou identificáveis exigiria nova avaliação antes de prosseguir.
+O estudo utilizou exclusivamente informações de acesso público e dados já disponibilizados de forma agregada, sem possibilidade de identificação individual, sem recrutamento, contato, intervenção, prontuários, microdados ou identificadores pessoais. Mantido integralmente esse escopo, o estudo enquadra-se nas hipóteses dos incisos II e V do artigo 26 da Resolução CNS nº 674/2022, que dispensam essas pesquisas de apreciação pelo Sistema CEP/CONEP [10,13]. O Ofício Circular nº 12/2023/CONEP esclarece que a dispensa se aplica quando todos os procedimentos do protocolo se enquadram integralmente em um ou mais incisos do artigo 26 [13]. Não houve submissão nem emissão de parecer individual por CEP/CONEP; a dispensa normativa não deve ser descrita como aprovação ou como certificado formal emitido por comitê. Qualquer inclusão de dados restritos, individuais ou potencialmente identificáveis exige interromper a atividade e reavaliar o enquadramento antes de prosseguir.
 
 ### Reprodutibilidade e uso de inteligência artificial
 
@@ -229,6 +229,8 @@ No retrato público do C5/SIAPS referente ao segundo quadrimestre de 2026, o ren
 9. Instituto Brasileiro de Geografia e Estatística. **SIDRA: Tabela 4709 — população residente**. Censo Demográfico 2022. Disponível em: https://sidra.ibge.gov.br/tabela/4709.
 
 10. Brasil. Conselho Nacional de Saúde. Resolução nº 674, de 6 de maio de 2022. Dispõe sobre a tipificação da pesquisa e a tramitação dos protocolos de pesquisa no Sistema CEP/CONEP. Disponível em: https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2022/resolucao-no-674.pdf.
+
+13. Brasil. Comissão Nacional de Ética em Pesquisa. Ofício Circular nº 12/2023/CONEP/SECNS/DGIP/SE/MS, de 27 de julho de 2023. Orientações para a implementação do artigo 26 da Resolução CNS nº 674/2022. Disponível em: https://www.gov.br/conselho-nacional-de-saude/pt-br/camaras-tecnicas-e-comissoes/conep/legislacao/oficios-circulares/oficio-circular-no-12-de-27-de-julho-de-2023.pdf/view.
 
 11. Papke LE, Wooldridge JM. Econometric methods for fractional response variables with an application to 401(k) plan participation rates. *J Appl Econometrics*. 1996;11(6):619–632. doi:10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1.
 
