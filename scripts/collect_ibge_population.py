@@ -106,8 +106,11 @@ def parse_population_payload(payload: Any, min_municipal_rows: int = 0) -> list[
         }
 
     rows = sorted(observations.values(), key=lambda x: x["municipality_ibge_code"])
-    if len(rows) < 5000:
-        raise ValueError(f"Only {len(rows)} municipal population rows returned; expected nationwide N6 coverage.")
+    if min_municipal_rows and len(rows) < min_municipal_rows:
+        raise ValueError(
+            f"Only {len(rows)} municipal population rows returned; "
+            f"expected at least {min_municipal_rows} for nationwide N6 coverage."
+        )
     return rows
 
 
