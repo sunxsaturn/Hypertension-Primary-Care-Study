@@ -81,7 +81,7 @@ class C5AnalysisInputTests(unittest.TestCase):
     def test_unmatched_ibge_code_is_rejected(self) -> None:
         c5, cov = self.frames()
         c5.loc[c5["municipality_ibge_code"] == "3550308", "municipality_ibge_code"] = "9999999"
-        with self.assertRaisesRegex(module.AnalysisError, "failed to map"):
+        with self.assertRaisesRegex(module.AnalysisError, "has no 2022 covariates"):
             module.validate_frames(c5, cov)
 
     def test_post_2022_municipality_is_kept_descriptively_without_2022_covariates(self) -> None:
