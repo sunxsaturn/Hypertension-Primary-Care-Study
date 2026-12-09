@@ -205,6 +205,9 @@ class C5AnalysisTests(unittest.TestCase):
         self.assertEqual(status["municipality_weighting"], "equal weight per municipality")
         self.assertEqual(status["income_spline_df"], 4)
         self.assertTrue(0.0 <= status["income_spline_global_wald_p"] <= 1.0)
+        self.assertEqual(status["income_spline_nonlinearity_wald_df"], 3)
+        self.assertTrue(0.0 <= status["income_spline_nonlinearity_wald_p"] <= 1.0)
+        self.assertLess(status["income_linear_projection_relative_error"], 1e-8)
         self.assertEqual(len(predictions), 5)
         self.assertEqual(
             set(predictions["income_percentile"]),
@@ -219,6 +222,11 @@ class C5AnalysisTests(unittest.TestCase):
         ].iloc[0]
         self.assertTrue(np.isfinite(float(global_test["wald_chi2"])))
         self.assertGreaterEqual(float(global_test["wald_df"]), 1)
+        nonlinear_test = coefficients[
+            coefficients["term"] == "income_spline_nonlinearity_wald_test"
+        ].iloc[0]
+        self.assertEqual(float(nonlinear_test["wald_df"]), 3)
+        self.assertTrue(np.isfinite(float(nonlinear_test["wald_chi2"])))
 
     def test_grouped_binomial_is_team_weighted_sensitivity(self) -> None:
         c5, cov = self.frames()
