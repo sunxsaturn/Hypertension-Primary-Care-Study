@@ -64,3 +64,10 @@ Referências oficiais de versão:
 - Nota Metodológica C5 atualizada em 02/10/2026: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
 
 A limitação de comparabilidade deve constar no resumo, métodos, discussão e conclusão de qualquer manuscrito derivado desta série.
+
+
+## Atualização — SIAPS 2.2 e snapshot pós-reprocessamento (09/12/2026)
+
+A versão 2.2 do SIAPS foi liberada em 23/11/2026 e registrou reprocessamento dos dados dos componentes do Cofinanciamento da APS referentes ao segundo quadrimestre de 2026. A documentação pública não especifica separadamente se, nem em que magnitude, as contagens do C5 foram alteradas. A coleta deste projeto ocorreu em 09/12/2026, portanto após o reprocessamento. O conjunto armazenado é o retrato público pós-versão 2.2; não há snapshot pré-reprocessamento no repositório para quantificar diferenças. Essa incerteza deve ser declarada e impede interpretação de mudanças entre períodos como tendência real.
+
+Fonte oficial: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-2-0/ (versão 2.2, liberada em 23/11/2026).
