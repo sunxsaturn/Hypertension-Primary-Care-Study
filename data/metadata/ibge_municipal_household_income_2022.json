@@ -1,0 +1,33 @@
+{
+  "source": "IBGE SIDRA — Censo Demográfico 2022, table 10295",
+  "source_url": "https://apisidra.ibge.gov.br/values/t/10295/n6/all/v/13431,13534/p/2022/c2/6794/c86/95251/c58/95253",
+  "retrieved_at_utc": "2026-12-08T23:59:16.512716+00:00",
+  "table_id": "10295",
+  "period": "2022",
+  "variables": {
+    "13431": "mean",
+    "13534": "median"
+  },
+  "variable_labels": {
+    "13431": "Valor do rendimento nominal médio mensal domiciliar per capita dos moradores em domicílios particulares permanentes ocupados, exclusive os cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a)",
+    "13534": "Valor do rendimento nominal mediano mensal domiciliar per capita dos moradores em domicílios particulares permanentes ocupados, exclusive os cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a)"
+  },
+  "classification_totals": {
+    "sex": "6794",
+    "race_colour": "95251",
+    "age_group": "95253"
+  },
+  "geographic_level": "N6 / Município",
+  "municipal_rows": 5570,
+  "median_non_missing": 5570,
+  "median_missing": 0,
+  "mean_non_missing": 5570,
+  "mean_missing": 0,
+  "raw_json_file": "ibge_sidra_10295_income_2022_e539bb5ff764.json",
+  "raw_json_sha256": "e539bb5ff764a990fe6b0001e5073dbf6df92f5115aae1086e7c8a287d50f4e7",
+  "processed_csv_file": "ibge_municipal_household_income_2022.csv",
+  "processed_csv_sha256": "d396d7a038c7e22b7206cdfdacf892211a15e2105d8a0f80e2aadf2c534165e5",
+  "data_scope": "public aggregate municipal statistics",
+  "currency_reference": "nominal BRL, July 2022",
+  "sampling_note": "Censo 2022 sample questionnaire; municipal estimates may have sampling error."
+}
