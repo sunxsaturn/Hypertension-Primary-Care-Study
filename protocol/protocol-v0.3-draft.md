@@ -9,15 +9,19 @@
 
 **Rendimento domiciliar per capita e evolução do cuidado registrado à pessoa com hipertensão na Atenção Primária à Saúde no Brasil: estudo ecológico longitudinal com dados públicos do SIAPS, 2025–2026.**
 
-## 2. Justificativa e lacuna
+## 2. Justificativa, antecedentes e lacuna
 
-O indicador C5 do SIAPS classifica equipes de APS segundo práticas registradas no acompanhamento de pessoas com hipertensão. A Nota Metodológica C5 descreve quatro boas práticas de peso igual e avaliação quadrimestral.
+O C5 do SIAPS é um indicador específico para o cuidado à pessoa com hipertensão na APS. A metodologia ministerial utiliza práticas registradas para pessoas com hipertensão vinculadas à equipe e resulta em uma classificação de desempenho da equipe, atualizada por quadrimestre. O presente estudo analisará somente as contagens agregadas de equipes por classificação.
 
-Já existem páginas públicas com ranking municipal e tendência descritiva do C5. Também foram identificados estudos recentes sobre completude do cuidado em UBS com dados do Censo de 2024 e sobre tendências municipais de indicadores da APS baseados no SISAB entre 2018 e 2024. Portanto, o projeto não reivindicará novidade por simplesmente ser ecológico ou longitudinal. A contribuição potencial, ainda condicionada à viabilidade da fonte, é testar a associação entre rendimento municipal e distribuição das classificações de equipes no indicador C5 do SIAPS em quadrimestres de 2025–2026. A avaliação preliminar está documentada em docs/originality-assessment.md.
+A associação entre nível socioeconômico local e desempenho de equipes de APS já foi investigada longitudinalmente no PMAQ por Kovacs et al. (2021), em três rodadas de 2011–2019. Estudos mais recentes também investigaram indicadores de hipertensão no Previne Brasil/SISAB e a completude do cuidado em UBS usando o Censo Nacional das UBS de 2024. Além disso, painéis públicos já apresentam rankings e tendências descritivas do C5. Portanto, o projeto não reivindicará novidade por simplesmente relacionar renda e desempenho, por utilizar desenho ecológico/longitudinal, nem por descrever novamente o ranking C5.
+
+A contribuição potencial, ainda condicionada à validação da base, será investigar a associação ecológica entre rendimento municipal e distribuição das classificações de equipes no indicador C5 do SIAPS, específico para hipertensão, em quadrimestres do arranjo atual. A comparação será delimitada por município, quadrimestre e tipo amplo de equipe (eSF/eAP), respeitando o que a fonte pública efetivamente fornece. A avaliação dos antecedentes está documentada em docs/originality-assessment.md.
 
 ## 3. Pergunta principal
 
-Entre municípios brasileiros, o rendimento domiciliar per capita mediano está associado à proporção de equipes classificadas como Ótimo no C5, e essa associação se modifica ao longo dos quadrimestres disponíveis entre 2025 e 2026?
+Entre municípios brasileiros, o rendimento domiciliar per capita mediano do Censo 2022 está associado à proporção de equipes classificadas como Ótimo no indicador C5 do SIAPS, e essa associação varia entre os quadrimestres públicos comparáveis de 2025–2026?
+
+A pergunta não pressupõe que essa associação seja inédita em sentido amplo: o antecedente PMAQ de Kovacs et al. já investigou renda e desempenho longitudinal de equipes da APS. A questão atual é específica ao C5/SIAPS e à distribuição municipal de suas classificações no modelo vigente.
 
 ## 4. Objetivos
 
@@ -33,9 +37,11 @@ Estimar a associação entre o rendimento domiciliar per capita mediano municipa
 
 ## 5. Desenho e unidade de análise
 
-Estudo ecológico longitudinal. Unidade de análise proposta: município × quadrimestre, com estratificação por tipo de equipe quando disponível.
+Estudo observacional ecológico longitudinal de painel. A unidade de observação será município × quadrimestre × tipo amplo de equipe, com a distribuição de equipes nas quatro categorias C5.
 
-A população de observações será formada por municípios com resultado C5 público agregado em cada quadrimestre elegível. Ausência de resultado não será codificada como zero.
+O endpoint público identificado apresenta a dimensão de tipo amplo de equipe como eSF ou eAP. Não foi demonstrada disponibilidade da distinção entre os subtipos de eAP 70 e 76. A análise, portanto, estratificará eSF e eAP, mas não poderá separar os subtipos de eAP se essa informação não constar da exportação pública. Essa limitação é relevante porque a Nota Metodológica C5 contém regra específica para a prática de visita domiciliar na eAP tipo 76.
+
+A população analítica de cada quadrimestre será formada por municípios com registros C5 públicos, válidos e mapeáveis para código IBGE. Ausência de resultado municipal não será codificada como zero; o denominador será construído exclusivamente a partir das contagens classificadas efetivamente recebidas.
 
 ## 6. Período candidato
 
@@ -50,15 +56,24 @@ O período será confirmado na tela/exportação oficial antes do congelamento d
 
 ## 7. Desfecho
 
-### Primário
-Proporção de equipes com classificação Ótimo no C5 entre todas as equipes classificadas no mesmo município, quadrimestre e tipo de equipe, quando disponível.
+### Definição do indicador de origem
 
-### Secundários
+A Nota Metodológica C5 do Ministério da Saúde (publicada em 23/09/2025; atualizada em 02/10/2026) define quatro práticas de cuidado registradas para pessoas com hipertensão vinculadas à equipe, cada uma com peso de 25 pontos: (1) consulta com médico ou enfermeiro nos últimos seis meses; (2) aferição da pressão arterial nos últimos seis meses; (3) registro de peso e altura no período de doze meses; e (4) duas visitas domiciliares de ACS/TACS com intervalo mínimo de 30 dias no período de doze meses. Para eAP tipo 76, a prática de visita domiciliar não condiciona a pontuação. A classificação do indicador é aplicada ao desempenho da equipe segundo os critérios oficiais.
+
+O C5 é derivado de registros de práticas para pessoas vinculadas à equipe, mas o estudo não acessará pessoas, prontuários ou escore individual. A fonte pública disponibiliza contagens agregadas de equipes em quatro classes; esse será o nível de informação utilizado.
+
+### Desfecho primário
+
+Proporção de equipes classificadas como Ótimo entre todas as equipes classificadas (Ótimo + Bom + Suficiente + Regular) no mesmo município, quadrimestre e tipo amplo de equipe (eSF/eAP). O denominador só será calculado após confirmar que as categorias são exaustivas e mutuamente exclusivas na resposta agregada. Os quatro valores de contagem serão preservados, inclusive zeros explícitos.
+
+### Desfechos secundários
+
 - contagem e proporção de equipes em cada classificação;
 - proporção de equipes em Regular/Suficiente;
-- distribuição das classificações por região e quadrimestre.
+- distribuição das classificações por região, quadrimestre e tipo amplo de equipe;
+- cobertura e completude municipal por quadrimestre.
 
-O desfecho é a classificação de desempenho das equipes baseada em boas práticas registradas. Não é prevalência de hipertensão, controle pressórico individual, adesão terapêutica ou evento cardiovascular.
+O desfecho é a distribuição de classificações de equipes baseada em práticas registradas. Não é prevalência de hipertensão, proporção de pacientes com pressão controlada, adesão terapêutica ou evento cardiovascular. Não será interpretado como efeito clínico em indivíduos.
 
 ## 8. Exposição principal
 
@@ -71,15 +86,16 @@ O rendimento provém do questionário da amostra do Censo 2022. A coleta via API
 ## 9. Fontes
 
 ### SIAPS
-Painel público do Cofinanciamento da APS — Avaliação. O manual descreve o componente “Qualidade – Conceito Obtido por Indicador”, consulta por quadrimestre, UF e município e exportação CSV/XLSX.
 
-A aquisição C5 ainda não foi comprovada. A coleta permanece bloqueada até localizar a navegação correta e validar uma exportação pública agregada por município, quadrimestre, classificação e tipo de equipe, sem credenciais ou dados individualizados.
+A fonte é o módulo público de Cofinanciamento da APS — Avaliação, relatório “Qualidade – Conceito Obtido por Indicador”. A tela pública e o endpoint de consulta agregada foram identificados. A consulta nacional usa somente filtros públicos de quadrimestre, com UF e município vazios, e seleciona C5 pelo código 104 (“Cuidado da Pessoa com Hipertensão”). Os registros esperados contêm município, UF, quadrimestre, tipo amplo de equipe, rótulo do indicador e quatro contagens de classificação.
+
+A coleta automatizada está sendo executada e ainda deverá passar por validação da série completa. O endpoint não será considerado suficiente por si só: a inclusão de cada quadrimestre depende da resposta real, da validação das chaves, dos totais, da cobertura territorial e da ausência de identificadores de pessoa/equipe. Nenhuma área restrita, autenticação privilegiada, lista nominal, CNES ou INE será consultada.
 
 ### IBGE/SIDRA — renda
 Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendimento mediano), com nível territorial N6 (município) e categorias totais de sexo, cor/raça e grupo de idade. Coleta validada em 5.570 municípios; arquivos brutos, processados e manifestos com SHA-256 estão em data/raw/, data/processed/ e data/metadata/.
 
 ### IBGE/SIDRA — população
-Tabela 4709, período 2022, variável 93 (população residente), nível N6. A coleta e a junção por código IBGE de sete dígitos foram automatizadas para os mesmos 5.570 municípios. A população será usada para caracterizar o porte municipal e como covariável contextual candidata; não será o denominador do C5 nem substitui estimativas populacionais de 2025–2026.
+Tabela 4709, período 2022, variável 93 (população residente), nível N6. A coleta e a junção por código IBGE de sete dígitos foram automatizadas para 5.570 municípios. Boa Esperança do Norte (MT; código 5101837), criado em 2025, não existia como município separado no Censo 2022. Sua classificação C5 será preservada nas descrições, mas não receberá rendimento ou população de 2022 de outro território e será excluída apenas dos modelos que exigem essas covariáveis. A população será usada para caracterizar o porte municipal e como covariável contextual candidata; não será o denominador do C5 nem substitui estimativas populacionais de 2025–2026.
 
 ## 10. Plano analítico candidato
 
@@ -87,26 +103,28 @@ Tabela 4709, período 2022, variável 93 (população residente), nível N6. A c
 2. Calcular a proporção municipal de equipes Ótimo e respectivos intervalos de confiança.
 3. Descrever a distribuição e a evolução das classificações por quadrimestre.
 4. Padronizar rendimento mediano em desvio-padrão para interpretação.
-5. Modelo principal candidato: regressão binomial para a contagem de equipes Ótimo em relação ao total de equipes classificadas (Ótimo versus demais categorias), com rendimento mediano padronizado, quadrimestre e interação rendimento × quadrimestre. Região e logaritmo da população residente de 2022 serão covariáveis contextuais candidatas, com avaliação de colinearidade e parcimônia.
-6. Considerar a repetição das observações por município. GEE binomial com município como cluster e erros-padrão robustos é a opção principal candidata; modelo misto ou beta-binomial poderá ser usado em sensibilidade se houver justificativa por estrutura e sobredispersão.
-7. Estratificar eSF e eAP sempre que a classificação pública permitir; não combinar indiscriminadamente. A prática de visita domiciliar não é condicionante para a eAP tipo 76.
+5. Modelo principal candidato: regressão binomial agrupada para a contagem de equipes Ótimo em relação ao total de equipes classificadas (Ótimo versus Bom/Suficiente/Regular), com rendimento mediano padronizado, quadrimestre como fator categórico e interação rendimento × quadrimestre. Região e logaritmo da população residente de 2022 serão covariáveis contextuais candidatas, com avaliação de colinearidade, sobreajuste e parcimônia.
+6. Como há observações repetidas por município, a opção principal candidata é GEE binomial com município como cluster e erros-padrão robustos. Serão avaliadas convergência, sobredispersão, tamanho efetivo de clusters, ajuste e influência. Modelo misto ou beta-binomial só será considerado como sensibilidade quando houver justificativa empírica e estabilidade.
+7. Os modelos serão inicialmente estratificados em eSF e eAP, já que as regras do C5 variam por tipo de equipe e a API agrega os subtipos de eAP. Não será realizada estratificação artificial de eAP tipo 70 versus 76 sem dado público correspondente.
 8. Avaliar sobredispersão, ajuste, resíduos e influência. Se o modelo não for adequado, manter análise descritiva e usar alternativa pré-especificada.
 9. Não fazer inferência causal.
 
 ## 11. Portões de viabilidade
 
-- [ ] Abrir o painel público correto de Cofinanciamento sem acessar área restrita.
-- [ ] Confirmar a tela “Qualidade – Conceito Obtido por Indicador”.
-- [ ] Confirmar C5 e as quatro classificações.
-- [ ] Confirmar município, quadrimestre, contagem e tipo de equipe.
-- [ ] Confirmar comparabilidade dos quadrimestres.
-- [ ] Obter exportação pública agregada de teste, URL, filtros, data/hora e SHA-256.
-- [ ] Confirmar cobertura municipal e ausência de dados individuais.
+- [x] Identificar a tela pública do Cofinanciamento e o endpoint agregado C5 (código 104).
+- [x] Confirmar resposta pública HTTP 200 em consulta nacional de teste para o 2º quadrimestre de 2026.
+- [x] Identificar no objeto de C5 a dimensão municipal (código SIAPS de seis dígitos), UF, quadrimestre, tipo amplo de equipe e quatro contagens de classificação.
+- [x] Confirmar que os registros C5 inspecionados não expõem campos de identificação individual, CNES ou INE.
+- [ ] Concluir a coleta automatizada dos cinco quadrimestres predefinidos e arquivar respostas brutas filtradas somente para C5, hash e manifesto.
+- [ ] Validar cobertura por município/UF/tipo de equipe e ausência de chaves duplicadas.
+- [ ] Confirmar que as quatro contagens de classificação são exaustivas e mutuamente exclusivas e reconciliá-las com totais oficiais correspondentes, quando disponíveis.
+- [ ] Verificar comparabilidade metodológica e reprocessamentos entre quadrimestres.
+- [ ] Congelar o conjunto analítico, critérios de inclusão e plano final antes de examinar associações.
 - [x] Coletar rendimento mediano e médio via API pública SIDRA, tabela 10295 (5.570 municípios, sem ausências nas duas variáveis).
 - [x] Coletar população residente de 2022 via SIDRA 4709, variável 93 (5.570 municípios).
 - [x] Vincular renda e população por código IBGE e validar cobertura municipal idêntica (5.570 linhas).
 - [ ] Confirmar cobertura C5 por município/período/tipo de equipe e documentar ausências.
-- [ ] Completar e atualizar a busca bibliográfica de originalidade antes do congelamento do protocolo.
+- [x] Atualizar busca exploratória com estudo longitudinal PMAQ sobre renda e desempenho de equipes (Kovacs et al., 2021), estudo de indicadores do Previne Brasil (Souza et al., 2024) e estudos recentes de 2026 sobre completude do cuidado e tendências do SISAB.
 - [ ] Congelar o protocolo antes de qualquer análise de associação.
 
 Se os dados C5 públicos não permitirem painel municipal comparável, o estudo será reformulado ou interrompido; não serão usados endpoints restritos ou individualizados.
@@ -121,4 +139,4 @@ Um único autor humano, responsável pelas decisões metodológicas, validação
 
 ## 14. Situação dos resultados
 
-Nenhum resultado analítico foi produzido. Esta versão é um plano condicionado à prova de viabilidade do C5 e da variável socioeconômica.
+Nenhuma análise de associação ou resultado inferencial foi produzido. Os arquivos de renda/população do IBGE estão coletados e harmonizados para 5.570 municípios. O endpoint público C5 foi identificado; o coletor reconhece Boa Esperança do Norte, município criado após o Censo 2022, apenas para preservar as contagens descritivas, sem covariáveis censitárias imputadas. A base longitudinal só será considerada disponível após a coleta e validação dos cinco quadrimestres, inclusive suas coberturas e consistência. Esta versão permanece um rascunho; ainda não foi congelada nem registrada prospectivamente.
