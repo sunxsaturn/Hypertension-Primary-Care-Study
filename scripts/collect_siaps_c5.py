@@ -473,7 +473,7 @@ def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes
             retrieved_at_utc=retrieved_at,
         )
         raw_bytes = (
-            json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\\n"
+            json.dumps(raw_document, ensure_ascii=False, separators=(",", ":")) + "\n"
         ).encode("utf-8")
         digest = hashlib.sha256(raw_bytes).hexdigest()
         raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
