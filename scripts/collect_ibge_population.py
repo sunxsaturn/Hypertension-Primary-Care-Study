@@ -54,7 +54,7 @@ def _header_key(header: dict[str, str], pattern: str) -> str:
     return matches[0]
 
 
-def parse_population_payload(payload: Any) -> list[dict[str, str]]:
+def parse_population_payload(payload: Any, min_municipal_rows: int = 0) -> list[dict[str, str]]:
     """Parse SIDRA N6 rows for the Censo 2022 resident population variable."""
     if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[0], dict):
         raise ValueError("SIDRA response must contain a header and data rows.")
@@ -83,7 +83,7 @@ def parse_population_payload(payload: Any) -> list[dict[str, str]]:
         code = str(row.get(municipality_code_key, "")).strip()
         name = str(row.get(municipality_name_key, "")).strip()
         if not re.fullmatch(r"\d{7}", code):
-            raise ValueError(f"Invalid IBGE municipality code on line {line_number}: {code!r}")
+            raise ValueError(f"Invalid IBGE code for municipality on line {line_number}: {code!r}")
         if not name:
             raise ValueError(f"Missing municipality name for IBGE code {code}.")
         if code in observations:
@@ -118,7 +118,7 @@ def main() -> int:
     METADATA_DIR.mkdir(parents=True, exist_ok=True)
 
     payload, raw_bytes, raw_hash = request_sidra()
-    rows = parse_population_payload(payload)
+    rows = parse_population_payload(payload, min_municipal_rows=5000)
 
     raw_path = RAW_DIR / f"ibge_sidra_{TABLE_ID}_population_{PERIOD}_{raw_hash[:12]}.json"
     raw_path.write_bytes(raw_bytes)
