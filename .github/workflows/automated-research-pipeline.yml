@@ -10,12 +10,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "analysis/**"
-      - "README.md"
-      - "manuscript/**"
-      - "protocol/**"
-      - "docs/**"
-      - ".github/workflows/automated-research-pipeline.yml"
-      - ".github/workflows/validate.yml"
+      - "requirements-automation.txt"
 
 permissions:
   contents: write
