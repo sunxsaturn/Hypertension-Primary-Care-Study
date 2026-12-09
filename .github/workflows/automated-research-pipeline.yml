@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "23 8 * * 1"
   push:
-    branches: [main]
+    branches: [main, research/validated-c5-analysis]
     paths:
       - "scripts/**"
       - "tests/**"
@@ -19,7 +19,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: automated-research-pipeline
+  group: automated-research-pipeline-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -45,28 +45,33 @@ jobs:
           python -m pip install -r requirements-automation.txt
 
       - name: Collect municipal median and mean income from public IBGE SIDRA API
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
       - name: Collect municipal population from public IBGE SIDRA API
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_population.py 2>&1 | tee artifacts/ibge-population-collection.log
 
       - name: Join municipal IBGE covariates by official code
+        if: github.ref == 'refs/heads/main'
         run: |
           python scripts/prepare_ibge_covariates.py
 
       - name: Collect public municipal C5 classifications from SIAPS
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_siaps_c5.py 2>&1 | tee artifacts/siaps-c5-collection.log
 
       - name: Probe public C5 aggregate API
+        if: github.ref == 'refs/heads/main'
         id: c5_api_probe
         continue-on-error: true
         run: |
@@ -80,6 +85,12 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/validate_project.py
 
+      - name: Run reproducible C5 descriptive and GEE analysis
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python scripts/analyze_c5.py 2>&1 | tee artifacts/c5-analysis.log
+
       - name: Upload collection and C5 diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,16 +102,19 @@ jobs:
             artifacts/siaps-c5-collection.log
             artifacts/ibge-income-collection.log
             artifacts/ibge-population-collection.log
+            artifacts/c5-analysis.log
+            results/
+            figures/
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Commit new public aggregate source files
-        if: success()
+      - name: Commit validated public data and analysis outputs
+        if: success() && github.ref == 'refs/heads/main'
         run: |
-          if [ -n "$(git status --porcelain data/raw data/processed data/metadata)" ]; then
+          if [ -n "$(git status --porcelain data/raw data/processed data/metadata results figures)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/raw data/processed data/metadata
+            git add data/raw data/processed data/metadata results figures
             git commit -m "data: update public aggregate source data"
             git fetch origin main
             git rebase origin/main
