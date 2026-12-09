@@ -110,7 +110,7 @@ jobs:
           retention-days: 30
 
       - name: Commit new public aggregate source files
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           if [ -n "$(git status --porcelain data/raw data/processed data/metadata results figures)" ]; then
             git config user.name "github-actions[bot]"
