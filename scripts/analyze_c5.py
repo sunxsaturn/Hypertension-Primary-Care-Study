@@ -570,6 +570,7 @@ def fit_grouped_binomial_model(
         "n_observations": int(len(data)),
         "n_municipalities": municipalities,
         "n_teams": int(data["n_teams"].sum()),
+        "municipality_weighting": "denominator-weighted by number of classified teams",
         "covariance_type": "HC0 heteroskedasticity-robust",
         "covariance_small_sample_scaling_factor": float(small_sample_factor),
         "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
