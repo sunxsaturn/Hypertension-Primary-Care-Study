@@ -19,7 +19,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import requests
 
 API_BASE = "https://apisiaps.saude.gov.br/api/public"
 FILTER_ENDPOINT = f"{API_BASE}/componente/indicador-quadrimestre/filtro"
@@ -63,11 +62,13 @@ def normalize_text(value: str) -> str:
 
 
 def request_json(
-    session: requests.Session,
+    session: Any,
     url: str,
     *,
     body: dict[str, Any] | None = None,
-) -> tuple[requests.Response, Any]:
+) -> tuple[Any, Any]:
+    import requests
+
     if body is None:
         response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
     else:
@@ -306,7 +307,9 @@ def normalize_c5_rows(
     return result
 
 
-def create_session() -> requests.Session:
+def create_session() -> Any:
+    import requests
+
     session = requests.Session()
     session.headers.update({
         "User-Agent": USER_AGENT,

@@ -33,6 +33,8 @@ class ValidationTests(unittest.TestCase):
             self.write_csv(path, header, [
                 ["3550308", "São Paulo", "SP", "Sudeste", "2025.1", "eSF", "Ótimo", "12"],
                 ["3550308", "São Paulo", "SP", "Sudeste", "2025.1", "eSF", "Bom", "3"],
+                ["3550308", "São Paulo", "SP", "Sudeste", "2025.1", "eSF", "Suficiente", "0"],
+                ["3550308", "São Paulo", "SP", "Sudeste", "2025.1", "eSF", "Regular", "0"],
             ])
             self.assertEqual(validate_project.validate_data(path), [])
 
