@@ -1,6 +1,6 @@
 # Hypertension Primary Care Study
 
-**Título de trabalho:** Rendimento domiciliar per capita e classificação de equipes no cuidado à hipertensão na Atenção Primária à Saúde: estudo ecológico transversal do C5/SIAPS no 2º quadrimestre de 2026.
+**Título adotado:** Rendimento domiciliar per capita mediano e classificação das equipes de Saúde da Família no cuidado à hipertensão: estudo ecológico transversal do indicador C5/SIAPS no Brasil, 2026.
 
 Este repositório é a fonte única de verdade do protocolo, dados públicos, proveniência, código, análises, resultados, manuscrito e materiais de submissão.
 
@@ -57,7 +57,7 @@ O pipeline GitHub Actions executa a coleta pública, validação, análise e ger
 7. Registrar alterações de método, fonte e código.
 8. Não declarar o manuscrito pronto sem validação científica e aprovação do autor humano.
 
-Manuscrito integral vigente: [manuscript/pt-BR/artigo-completo-v1.0-para-revisao-final.md](manuscript/pt-BR/artigo-completo-v1.0-para-revisao-final.md). A versão 0.3 e as versões 0.1/0.2 permanecem no histórico; a versão 0.1 longitudinal foi supersedida e não deve ser usada para submissão. O manuscrito 1.0 aguarda apenas a confirmação autoral dos metadados e declarações reais, revisão final e adaptação à revista. Protocolo vigente em protocol/protocol-v0.6-cross-sectional-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
+Manuscrito integral vigente: [manuscript/pt-BR/artigo-completo-v1.1-para-revisao-autoral.md](manuscript/pt-BR/artigo-completo-v1.1-para-revisao-autoral.md). A versão 0.3 e as versões 0.1/0.2 permanecem no histórico; a versão 0.1 longitudinal foi supersedida e não deve ser usada para submissão. O manuscrito 1.1 incorpora metadados informados, ausência de financiamento/conflitos e declarações provisórias. Ainda faltam nome bibliográfico, confirmação das contribuições e do uso de IA, verificação das exigências éticas institucionais/editoriais, seleção da revista, tradução integral para inglês e aprovação final do autor. Protocolo vigente em protocol/protocol-v0.6-cross-sectional-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
 
 
 **Limite temporal essencial:** todos os quadrimestres históricos foram recuperados em uma única extração em 09/12/2026. As notas de versão do SIAPS documentam correções de apresentação/cobertura; as diferenças entre períodos não devem ser interpretadas como melhora confirmada do cuidado.
