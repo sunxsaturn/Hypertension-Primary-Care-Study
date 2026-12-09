@@ -9,3 +9,6 @@ Materiais planejados:
 - registro de desvios do protocolo.
 
 Somente artefatos reproduzíveis e rastreáveis serão incluídos.
+
+
+- `strobe-checklist-draft.md` — checklist STROBE adaptado ao estudo ecológico; paginação pendente até a diagramação final.
