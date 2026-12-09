@@ -170,23 +170,42 @@ class C5AnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(module.AnalysisError, "uf values disagree"):
             module.validate_frames(c5, cov)
 
-    def test_cross_sectional_grouped_binomial_glm_is_estimable(self) -> None:
+    def test_fractional_logit_equal_municipality_model_is_estimable(self) -> None:
         c5, cov = self.frames()
         c5, cov = module.validate_frames(c5, cov)
         panel = module.build_analysis_frame(c5, cov)
         data = module.build_cross_section(panel)
         data = data[data["team_type"] == "eSF"].copy()
-        coefficients, status = module.fit_cross_sectional_model(
+        coefficients, status = module.fit_fractional_logit_model(
             data,
             "income_median_z",
-            "eSF_median_test",
+            "eSF_median_fractional_test",
         )
         self.assertEqual(status["status"], "estimated")
+        self.assertEqual(status["municipality_weighting"], "equal weight per municipality")
         self.assertGreaterEqual(status["n_municipalities"], module.MIN_MUNICIPALITIES_FOR_MODEL)
         self.assertIn("income_z", set(coefficients["term"]))
         income_row = coefficients[coefficients["term"] == "income_z"].iloc[0]
         self.assertTrue(np.isfinite(float(income_row["odds_ratio"])))
         self.assertGreater(float(income_row["ci95_upper_or"]), 0)
+
+    def test_grouped_binomial_is_team_weighted_sensitivity(self) -> None:
+        c5, cov = self.frames()
+        c5, cov = module.validate_frames(c5, cov)
+        panel = module.build_analysis_frame(c5, cov)
+        data = module.build_cross_section(panel)
+        data = data[data["team_type"] == "eSF"].copy()
+        coefficients, status = module.fit_grouped_binomial_model(
+            data,
+            "income_median_z",
+            "eSF_median_weighted_test",
+        )
+        self.assertEqual(status["status"], "estimated")
+        self.assertEqual(
+            status["municipality_weighting"],
+            "denominator-weighted by number of classified teams",
+        )
+        self.assertIn("income_z", set(coefficients["term"]))
 
     def test_model_refuses_too_few_municipalities(self) -> None:
         c5, cov = self.frames()
@@ -197,7 +216,7 @@ class C5AnalysisTests(unittest.TestCase):
             sorted(set(data["municipality_ibge_code"]))[:10]
         )]
         with self.assertRaisesRegex(module.AnalysisError, "minimum is"):
-            module.fit_cross_sectional_model(data, "income_median_z", "small_test")
+            module.fit_fractional_logit_model(data, "income_median_z", "small_test")
 
 
 if __name__ == "__main__":
