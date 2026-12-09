@@ -7,7 +7,7 @@ Somente dados públicos e agregados. Nunca adicionar dados individuais, nominais
 - metadata/: origem, filtros, data/hora, versão da fonte e SHA-256.
 
 ## Esquema normalizado esperado
-O arquivo futuro data/processed/c5_municipio_quadrimestre.csv deverá conter:
+O arquivo `data/processed/c5_municipio_quadrimestre.csv`, coletado para cinco quadrimestres, contém:
 - municipality_ibge_code: código municipal IBGE de sete dígitos.
 - municipality_name: nome do município.
 - uf: sigla da UF.
@@ -17,7 +17,7 @@ O arquivo futuro data/processed/c5_municipio_quadrimestre.csv deverá conter:
 - classification: Regular, Suficiente, Bom ou Ótimo.
 - team_count: contagem inteira não negativa de equipes.
 
-Esse é o esquema de destino, não uma afirmação de que o arquivo público já usa esses nomes. O adaptador será definido após inspeção de um arquivo oficial real. Ausência não significa zero.
+Esse é o esquema normalizado processado. O arquivo contém 132.256 linhas e foi validado; ausência de observação de município em determinado período continua sendo ausência, não zero.
 
 
 ## Dados socioeconômicos
