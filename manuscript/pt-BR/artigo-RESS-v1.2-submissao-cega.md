@@ -50,9 +50,9 @@ Conforme declaração preliminar do autor, o ChatGPT foi utilizado como apoio t�
 
 ### Cobertura e descrição
 
-A extração reuniu 132.256 linhas normalizadas, agrupadas em 33.064 combinações município × quadrimestre × tipo amplo de equipe. Não foram identificadas chaves duplicadas; as quatro classes estavam presentes em cada grupo validado. As proporções brutas de equipes Ótimo aumentaram entre os períodos observados, mas essa variação é apresentada apenas descritivamente, pois houve alteração metodológica do C5 e reprocessamento do SIAPS em 2026.
+A extração reuniu 132.256 linhas normalizadas, agrupadas em 33.064 combinações município × quadrimestre × tipo amplo de equipe. Não foram identificadas chaves duplicadas; as quatro classes estavam presentes em cada grupo validado. As proporções brutas de equipes Ótimo aumentaram entre os períodos observados, mas essa variação é apresentada apenas descritivamente, pois houve alteração metodológica do C5 e reprocessamento do SIAPS em 2026. A distribuição por quadrimestre e tipo de equipe está apresentada na Tabela 1.
 
-A análise ajustada incluiu 5.543 municípios e 54.966 equipes eSF. Em relação ao total descritivo de 54.968 equipes, duas foram excluídas por pertencerem a Boa Esperança do Norte, município sem covariáveis censitárias próprias. A análise eAP incluiu 1.064 municípios e 5.728 equipes; duas das 5.730 equipes do total descritivo pertenciam ao mesmo município e também foram excluídas dos modelos ajustados.
+A análise ajustada incluiu 5.543 municípios e 54.966 equipes eSF. Em relação ao total descritivo de 54.968 equipes, duas foram excluídas por pertencerem a Boa Esperança do Norte, município sem covariáveis censitárias próprias. A análise eAP incluiu 1.064 municípios e 5.728 equipes; duas das 5.730 equipes do total descritivo pertenciam ao mesmo município e também foram excluídas dos modelos ajustados. As características dos municípios com covariáveis censitárias disponíveis são apresentadas na Tabela 2.
 
 ### Associação entre renda e classificação C5
 
@@ -66,7 +66,7 @@ Nos modelos lineares eSF, a renda mediana apresentou OR=0,88 por desvio-padrão 
 
 A análise transversal exploratória identificou associação ecológica não linear entre rendimento domiciliar per capita mediano municipal e a proporção de equipes eSF classificadas como Ótimo no C5/SIAPS em 2026Q2. As previsões ajustadas diminuíram do extremo inferior da distribuição de renda até a mediana e apresentaram elevação moderada no extremo superior. Portanto, os resultados não sustentam uma relação monotônica simples entre maior renda municipal e melhor classificação de equipes.
 
-O achado deve ser interpretado no contexto de estudos anteriores que já documentaram desigualdades territoriais no desempenho da APS [2–6]. A forma não linear pode refletir fatores não mensurados, como organização local dos serviços, disponibilidade e composição de profissionais, qualidade dos registros e diferenças de capacidade administrativa. O ajuste por macrorregião e população não elimina confundimento residual. A exposição é uma medida municipal de nível de renda do Censo 2022, não de desigualdade, e pode não representar a condição econômica de 2026.
+O achado deve ser interpretado no contexto de estudos anteriores que já documentaram desigualdades territoriais no desempenho da APS [2-6]. A forma não linear pode refletir fatores não mensurados, como organização local dos serviços, disponibilidade e composição de profissionais, qualidade dos registros e diferenças de capacidade administrativa. O ajuste por macrorregião e população não elimina confundimento residual. A exposição é uma medida municipal de nível de renda do Censo 2022, não de desigualdade, e pode não representar a condição econômica de 2026.
 
 O C5 mede práticas assistenciais registradas pelas equipes para pessoas com hipertensão vinculadas. Não mede pressão arterial controlada, adesão terapêutica ou eventos cardiovasculares individuais. A interpretação também é limitada pela mudança na elegibilidade de categorias profissionais em junho de 2026 e pelo reprocessamento SIAPS 2.2 de 2026Q2, cujo efeito específico sobre C5 não foi detalhado. Como não existe snapshot anterior ao reprocessamento nem identificação pública da versão algorítmica aplicada a cada competência, os períodos históricos foram comparados apenas descritivamente.
 
@@ -78,7 +78,7 @@ No retrato público do C5/SIAPS de 2026Q2, o rendimento domiciliar per capita me
 
 ## Disponibilidade de dados
 
-Os dados públicos agregados, bases derivadas, scripts, manifestos, hashes e resultados estão disponíveis no repositório do projeto: https://github.com/sunxsaturn/Hypertension-Primary-Care-Study. Não foram incluídos dados individuais ou identificadores pessoais. Recomenda-se depositar a versão congelada dos dados, código e metadados em repositório com DOI antes da submissão.
+Os dados públicos agregados, bases derivadas, scripts, manifestos, hashes e resultados estão organizados em repositório público do projeto. O endereço identificável do repositório foi omitido desta cópia para preservar a avaliação duplo-cega; um link de acesso para revisão por pares deverá ser configurado e fornecido à editoria antes da submissão. Também deverá ser depositada uma versão congelada dos dados, código e metadados em repositório persistente com DOI, conforme recomendado pela revista. Não foram incluídos dados individuais ou identificadores pessoais.
 
 ## Uso de inteligência artificial generativa
 
@@ -116,7 +116,7 @@ O autor informa uso de ChatGPT como apoio técnico e editorial em programação,
 
 ## Tabelas
 
-**Tabela 1. Proporção bruta de equipes classificadas como Ótimo por quadrimestre e tipo de equipe.**
+**Tabela 1. Proporção bruta de equipes classificadas como Ótimo por quadrimestre e tipo de equipe, Brasil, 2025–2026.**
 
 | Quadrimestre | eSF: equipes classificadas | eSF: Ótimo, n (%) | eAP: equipes classificadas | eAP: Ótimo, n (%) |
 |---|---:|---:|---:|---:|
@@ -126,7 +126,7 @@ O autor informa uso de ChatGPT como apoio técnico e editorial em programação,
 | 2026Q1 | 54.968 | 26.074 (47,4%) | 5.778 | 3.018 (52,2%) |
 | 2026Q2 | 54.968 | 29.101 (52,9%) | 5.730 | 3.542 (61,8%) |
 
-**Tabela 2. Características municipais na amostra com C5 e covariáveis censitárias disponíveis, 2026Q2.**
+**Tabela 2. Características municipais na amostra com C5 e covariáveis censitárias disponíveis, Brasil, 2026Q2 (n=5.568 municípios).**
 
 | Variável (Censo 2022) | Municípios, n | Média | DP | Mediana | P25 | P75 | Mínimo–máximo |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -136,7 +136,7 @@ O autor informa uso de ChatGPT como apoio técnico e editorial em programação,
 
 *Fonte:* IBGE/SIDRA, Censo Demográfico 2022. DP: desvio-padrão; P25/P75: percentis 25 e 75. Os rendimentos são valores nominais de 2022.
 
-**Tabela 3. Proporção municipal ajustada de equipes eSF classificadas como Ótimo segundo percentis do rendimento domiciliar per capita mediano, 2026Q2.**
+**Tabela 3. Proporção municipal ajustada de equipes eSF classificadas como Ótimo segundo percentis do rendimento domiciliar per capita mediano, Brasil, 2026Q2 (n=5.543 municípios).**
 
 | Percentil | Rendimento mediano (R$ nominais de 2022) | Proporção ajustada, % (IC95%) |
 |---|---:|---:|
