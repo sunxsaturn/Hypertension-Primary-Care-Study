@@ -85,3 +85,10 @@ A busca permanece exploratória e não equivale a revisão sistemática nem gara
 ## Atualização de comparabilidade temporal — 2026-12-09
 
 A leitura das notas oficiais do SIAPS alterou a avaliação da força da inferência temporal. O C5 entrou no sistema pela versão 1.3 (25/11/2025); a versão 1.7 (19/03/2026) registrou correções na exibição de dados do C5; a versão 2.0.2 (02/09/2026) corrigiu a apresentação de todas as equipes avaliadas no acesso público. A extração do projeto ocorreu em uma única data posterior (09/12/2026), sem snapshots anteriores para quantificar revisões retrospectivas. Por isso, a contribuição deve ser descrita como associação ecológica e comparação de períodos recuperados retrospectivamente, com comparabilidade temporal incerta; não como demonstração de tendência estável ou melhora assistencial.
+
+
+## Estudo longitudinal PMAQ e delimitação adicional de originalidade
+
+Kovacs R, Barreto JOM, da Silva EN, Borghi J, Kristensen SR, Costa DRT, et al. Socioeconomic inequalities in the quality of primary care under Brazil's national pay-for-performance programme: a longitudinal study of family health teams. *Lancet Glob Health*. 2021;9(3):e331-e339. doi:10.1016/S2214-109X(20)30480-0.
+
+Este estudo analisou 13.934 equipes de Saúde da Família nas três rodadas do PMAQ (2011–2019) e encontrou gradiente socioeconômico inicial que se atenuou ao longo das rodadas. Portanto, a associação entre renda local e desempenho de equipes da APS já foi investigada longitudinalmente. A contribuição potencial do presente artigo é estritamente mais específica: associação ecológica entre renda municipal do Censo 2022 e distribuição de classificações do indicador C5/SIAPS no retrato público de 2026Q2. Não se reivindica novidade geral sobre desigualdade, renda e desempenho em APS. A nova análise também não realiza inferência longitudinal entre quadrimestres, dada a mudança metodológica e o reprocessamento do sistema.
