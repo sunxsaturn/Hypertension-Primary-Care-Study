@@ -24,6 +24,8 @@ A spline foi escolhida após inspeção dos dados. O protocolo é posterior à c
 
 ## Integridade e saídas
 
+Antes da estimação, o script confere os SHA-256 dos 135 arquivos brutos C5, da base C5 processada, dos arquivos brutos e processados do SIDRA e da base municipal consolidada do IBGE. Também valida o número de linhas e a cobertura de 27/27 unidades federativas em cada quadrimestre. A execução é interrompida se qualquer arquivo não corresponder ao manifesto; o manifesto de execução registra os hashes verificados.
+
 O script valida chaves municipais, completude das quatro classes, contagens inteiras não negativas, correspondência territorial C5/IBGE, inclusão dos cinco períodos e ausência de imputação para o município criado após o Censo. Os dados processados, manifestos e arquivos brutos com SHA-256 permanecem versionados.
 
 Saídas geradas automaticamente:
