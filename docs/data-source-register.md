@@ -49,3 +49,18 @@ A API SIAPS utiliza código municipal de seis dígitos, mapeado para o código I
 ## Renda e população
 
 Rendimento per capita mediano (13534) é a exposição principal; o médio (13431), análise de sensibilidade. Ambos são valores nominais de 2022 sujeitos à precisão amostral. População residente de 2022 caracteriza porte municipal e ajuste contextual, nunca é denominador do C5 nem estimativa de 2025–2026.
+
+
+## Comparabilidade temporal e versões do SIAPS — atualização de 2026-12-09
+
+A série utilizada neste estudo é uma **extração retrospectiva única** em 09/12/2026 para cinco quadrimestres históricos. O SIAPS incorporou o indicador C5 na versão 1.3, liberada em 25/11/2025. A versão 1.7, de 19/03/2026, documentou correções na exibição de dados relacionados ao C5; a versão 2.0.2, de 02/09/2026, corrigiu a apresentação de equipes avaliadas no acesso público da Avaliação do Quadrimestre.
+
+Esses registros de versão documentam alterações no sistema e na apresentação dos dados, mas não provam necessariamente mudança nos critérios de pontuação do indicador. Como o projeto não dispõe de snapshots arquivados do painel em cada data de publicação original, não é possível medir se valores históricos foram reprocessados ou se a cobertura exibida mudou. Assim, diferenças entre quadrimestres são descritas como diferenças nas classificações recuperadas na extração de dezembro de 2026, e não como tendência confirmada de melhoria do cuidado.
+
+Referências oficiais de versão:
+- SIAPS 1.3, 25/11/2025: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-1-3/
+- SIAPS 1.7, 19/03/2026: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-1-7/
+- SIAPS 2.0.2, 02/09/2026: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-2-0/
+- Nota Metodológica C5 atualizada em 02/10/2026: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
+
+A limitação de comparabilidade deve constar no resumo, métodos, discussão e conclusão de qualquer manuscrito derivado desta série.
