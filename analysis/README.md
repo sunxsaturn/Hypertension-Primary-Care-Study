@@ -1,46 +1,39 @@
-# Plano de análise estatística — versão candidata
+# Análise estatística reproduzível
 
-**Status:** nenhuma análise do desfecho foi executada. O plano permanece condicionado à obtenção e validação da exportação pública agregada do C5.
+Script: analysis/analyze_c5_income.py
 
-## Unidade de análise
+## Unidade e população analítica
 
-Município × quadrimestre × tipo de equipe, se o arquivo oficial fornecer essa dimensão. O identificador municipal será o código IBGE de sete dígitos. O painel candidato compreende os quadrimestres 2025.1, 2025.2, 2025.3, 2026.1 e 2026.2, sujeitos à confirmação de comparabilidade e homologação na fonte oficial.
+Município × quadrimestre × tipo de equipe, nos períodos 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2. eSF e eAP são analisadas separadamente. Ausências C5 não são imputadas como zero.
 
 ## Desfecho
 
-Contagem de equipes classificadas como Ótimo no C5. O denominador candidato será o total de equipes classificadas nas quatro categorias (Regular, Suficiente, Bom e Ótimo) no mesmo município, quadrimestre e tipo de equipe. O cálculo só será permitido após comprovar que as categorias são exaustivas e mutuamente exclusivas na exportação.
-
-Ausência de registro, município não exibido ou quadrimestre indisponível nunca será codificado como zero. A classificação C5 será interpretada como desempenho de equipe baseado em práticas registradas, não como controle pressórico individual.
+Proporção de equipes classificadas como Ótimo entre as quatro categorias C5. O denominador é a soma de Ótimo, Bom, Suficiente e Regular. As categorias devem estar presentes e as contagens devem ser inteiras e não negativas. A medida representa classificação de equipes baseada em práticas registradas, não controle pressórico de pessoas.
 
 ## Exposição e covariáveis
 
-- **Exposição principal:** rendimento nominal mensal domiciliar per capita mediano municipal de 2022 (SIDRA 10295, variável 13534), padronizado em unidades de desvio-padrão.
-- **Sensibilidade:** rendimento médio per capita de 2022 (variável 13431).
-- **Covariáveis contextuais candidatas:** macrorregião e logaritmo da população residente municipal de 2022 (SIDRA 4709, variável 93). População de 2022 caracteriza porte municipal, não substitui estimativa de 2025–2026.
-- **Tempo:** quadrimestre como variável categórica, sem pressupor tendência linear em uma série curta.
+- Principal: rendimento domiciliar per capita mediano, SIDRA 10295, variável 13534, Censo 2022, em BRL nominal de julho de 2022; padronizado por desvio-padrão.
+- Sensibilidade: rendimento médio per capita, variável 13431.
+- Ajuste: macrorregião e logaritmo padronizado da população residente de 2022, SIDRA 4709, variável 93.
+- Município sem covariável do Censo não recebe renda/população emprestada ou imputada.
 
-A base harmonizada de renda e população possui 5.570 municípios e foi unida por código IBGE.
+## Modelo
 
-## Modelo candidato
+GEE binomial para a proporção de equipes Ótimo, ponderada pelo número total de equipes classificadas, município como cluster, estrutura de correlação de trabalho exchangeable e erros-padrão robustos. Preditores: renda padronizada, quadrimestre categórico, interação renda × quadrimestre, região e log-população padronizado. eSF e eAP têm modelos independentes.
 
-Regressão binomial agrupada para equipes Ótimo versus demais classificações, com rendimento mediano padronizado, quadrimestre e interação rendimento × quadrimestre. Região e log(população 2022) serão covariáveis contextuais candidatas, avaliadas por parcimônia e colinearidade.
+O relatório apresenta OR por 1 DP maior de rendimento para cada quadrimestre, IC95%, valor de p e teste de Wald conjunto para a interação renda × período. Rendimento médio é a análise de sensibilidade. O modelo não estima efeito causal.
 
-Como há observações repetidas dos municípios, a opção principal candidata é GEE binomial, município como cluster e erros-padrão robustos. Modelo misto ou beta-binomial poderá ser avaliado como sensibilidade quando estrutura, sobredispersão e convergência justificarem.
+## Integridade e saídas
 
-eSF e eAP serão analisadas separadamente sempre que possível, respeitando a regra de pontuação específica da eAP tipo 76. Não será feita análise combinada sem harmonização metodológica explícita.
+Antes da análise, o script verifica o SHA-256 do CSV processado e dos extratos gzip listados no manifesto SIAPS. Valida chaves únicas, quatro classificações, contagens e consistência de UF/região.
 
-## Controle de qualidade e diagnósticos
+Saídas:
+- results/c5_descriptive_by_period_type.csv
+- results/c5_municipality_period_panel.csv
+- results/c5_gee_period_effects.csv
+- results/c5_gee_model_coefficients.csv
+- results/c5_analysis_manifest.json
+- results/c5_preliminary_results.md
+- figures/c5_share_otimo_by_period.png
 
-1. Preservar exportação SIAPS bruta, URL, filtros, data, tamanho, SHA-256 e manifesto de proveniência.
-2. Validar classificação, contagens inteiras não negativas, chaves únicas e consistência de município/quadrimestre/tipo de equipe.
-3. Confirmar se as quatro categorias totalizam o número de equipes classificadas.
-4. Descrever completude por período, município, região e tipo de equipe; não imputar ausência como zero.
-5. Verificar sobredispersão, ajuste, resíduos, observações influentes e estabilidade dos coeficientes.
-6. Documentar reprocessamentos do SIAPS e mudanças na nota metodológica.
-7. Gerar todas as tabelas e figuras por código a partir de dados versionados.
-
-## Relato e interpretação
-
-Apresentar medidas de associação com intervalos de confiança de 95%, estimativas absolutas/previstas quando apropriado e denominadores explícitos. Não interpretar associação como causalidade e não realizar inferência individual a partir de dados ecológicos.
-
-O código de análise só será finalizado após validar o esquema real da exportação C5. Não serão produzidas tabelas de resultados com dados simulados, valores hipotéticos ou números digitados manualmente.
+Tabelas e figuras são geradas por código, não editadas manualmente. O protocolo v0.4 é posterior à coleta; por isso, as análises inferenciais devem ser relatadas como exploratórias, e não como resultados confirmatórios pré-registrados. Nenhum resultado é produzido a partir de dados simulados.
