@@ -1,17 +1,17 @@
 # Hypertension Primary Care Study
 
-**Título de trabalho:** Rendimento domiciliar per capita e evolução da classificação de equipes no cuidado à pessoa com hipertensão na Atenção Primária à Saúde brasileira: estudo ecológico longitudinal com dados públicos do SIAPS, 2025–2026.
+**Título de trabalho:** Rendimento domiciliar per capita e classificação de equipes no cuidado à hipertensão na Atenção Primária à Saúde: estudo ecológico transversal do C5/SIAPS no 2º quadrimestre de 2026.
 
 Este repositório é a fonte única de verdade do protocolo, dados públicos, proveniência, código, análises, resultados, manuscrito e materiais de submissão.
 
 ## Situação em 9 de dezembro de 2026
 
-- **Desenho:** estudo ecológico longitudinal com dados municipais agregados.
+- **Desenho vigente:** estudo ecológico transversal exploratório para 2026Q2; os demais períodos são descritos separadamente.
 - **Desfecho:** distribuição das classificações de equipes no C5 do SIAPS; não mede pressão controlada individual, prevalência ou desfechos clínicos.
 - **Dados C5:** cinco quadrimestres (2025Q1–2026Q2), 27/27 UFs respondentes em cada período, 135 arquivos públicos brutos comprimidos e 132.256 linhas normalizadas.
 - **Validação estrutural:** 33.064 grupos município × quadrimestre × tipo; nenhuma chave duplicada; as quatro classificações estão presentes em cada grupo; contagens não negativas e inteiras.
 - **Covariáveis IBGE:** renda mediana, renda média e população do Censo 2022, 5.570 municípios. Seis grupos C5 não possuem covariáveis censitárias porque se referem a município criado após o Censo; não há imputação.
-- **Análise:** scripts para estatística descritiva e GEE binomial com agrupamento municipal, correlação exchangeable e erros-padrão robustos; eSF e eAP separadas; renda média como sensibilidade.
+- **Análise vigente:** fractional logit municipal com spline de renda mediana para eSF; eAP exploratória; análise linear e renda média como sensibilidades. A spline foi selecionada após inspeção dos dados.
 - **Protocolo:** versão 0.4 é rascunho posterior à coleta e inspeção de viabilidade. Não é pré-registro prospectivo. As análises inferenciais são exploratórias.
 - **Autoria:** um único autor humano. IA é assistência técnica/editorial documentada, não autora nem segundo avaliador independente.
 
@@ -41,7 +41,7 @@ Instale requirements-automation.txt e execute:
 ~~~bash
 python -m unittest discover -s tests -v
 python scripts/validate_project.py
-python analysis/analyze_c5_income.py
+python scripts/analyze_c5.py
 ~~~
 
 O pipeline GitHub Actions executa a coleta pública, validação, análise e geração das saídas. Dados brutos são preservados; arquivos processados e resultados só são atualizados quando as etapas de validação passam.
@@ -57,7 +57,7 @@ O pipeline GitHub Actions executa a coleta pública, validação, análise e ger
 7. Registrar alterações de método, fonte e código.
 8. Não declarar o manuscrito pronto sem validação científica e aprovação do autor humano.
 
-Manuscrito integral em manuscript/pt-BR/artigo-completo-v0.1-rascunho.md. Protocolo pós-análise em protocol/protocol-v0.5-post-analysis-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
+Manuscrito integral em manuscript/pt-BR/artigo-completo-v0.1-rascunho.md. Protocolo vigente em protocol/protocol-v0.6-cross-sectional-draft.md. Consulte também docs/data-source-register.md, docs/originality-assessment.md, docs/ethics-and-governance.md e analysis/README.md.
 
 
 **Limite temporal essencial:** todos os quadrimestres históricos foram recuperados em uma única extração em 09/12/2026. As notas de versão do SIAPS documentam correções de apresentação/cobertura; as diferenças entre períodos não devem ser interpretadas como melhora confirmada do cuidado.
