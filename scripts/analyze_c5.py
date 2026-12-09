@@ -609,6 +609,7 @@ def run_analysis() -> dict[str, Any]:
                 )
                 status["primary_model"] = primary
                 status["model_role"] = model_role
+                coefficients["model_role"] = model_role
                 status["n_excluded_without_2022_covariates"] = int(len(excluded_codes))
                 status["excluded_municipality_codes"] = excluded_codes
                 coefficient_frames.append(coefficients)
