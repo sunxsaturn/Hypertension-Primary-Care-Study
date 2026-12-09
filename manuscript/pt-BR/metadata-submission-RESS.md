@@ -17,7 +17,7 @@ Este documento é uma folha de apoio para preencher o sistema ScholarOne. **Não
 - **Financiamento:** nenhum financiamento específico.
 - **Conflitos de interesse:** nenhum declarado.
 - **Agradecimentos:** não há agradecimentos adicionais.
-- **Dados:** fonte pública e agregada; dados e código estão no repositório GitHub do projeto.
+- **Dados:** fonte pública e agregada; bases, códigos e resultados estão no repositório GitHub do projeto (URL para a editoria: https://github.com/sunxsaturn/Hypertension-Primary-Care-Study). Não anexar este arquivo à versão cega; preparar link de revisão não identificável ou seguir orientação da editoria.
 - **Idioma da submissão à RESS:** português.
 - **Versão inglesa:** mantida no repositório como tradução documental, não para submissão à RESS.
 
