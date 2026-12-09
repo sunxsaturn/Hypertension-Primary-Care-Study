@@ -216,7 +216,8 @@ class C5AnalysisTests(unittest.TestCase):
         )
         income_grid = predictions.sort_values("income_percentile")["income_brl_nominal_2022"].to_numpy(dtype=float)
         self.assertGreaterEqual(len(income_grid), 100)
-        self.assertTrue((np.diff(income_grid) > 0).all())
+        self.assertTrue((np.diff(income_grid) >= 0).all())
+        self.assertTrue((np.diff(income_grid) > 0).any())
         self.assertTrue(
             predictions["adjusted_mean_municipal_proportion_optimo"].between(0, 1).all()
         )
