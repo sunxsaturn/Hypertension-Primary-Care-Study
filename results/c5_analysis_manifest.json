@@ -92,5 +92,8 @@
     "statsmodels": "0.14.6",
     "matplotlib": "3.11.2"
   },
-  "interpretation": "aggregate team classifications only; no individual clinical outcomes; not causal"
+  "interpretation": "aggregate team classifications only; no individual clinical outcomes; not causal",
+  "analysis_status": "superseded_legacy_longitudinal",
+  "superseded_by": "analysis-run-manifest.json",
+  "supersession_note": "This manifest documents the prior longitudinal binomial GEE analysis. Following the documented temporal-comparability review, this analysis was superseded by the exploratory 2026Q2 cross-sectional fractional-logit analysis. Retained for provenance only; do not cite as current results."
 }
