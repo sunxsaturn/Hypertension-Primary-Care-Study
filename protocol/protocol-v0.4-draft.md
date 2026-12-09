@@ -35,11 +35,17 @@ Exposição principal: rendimento nominal mensal domiciliar per capita mediano m
 
 Covariáveis: macrorregião e população residente municipal de 2022, SIDRA tabela 4709, variável 93. População em log. A renda provém do questionário da amostra do Censo e está sujeita a limitações de precisão. Renda mediana/média não é medida de desigualdade.
 
-## 6. Desfecho
+## 6. Definição do C5 e desfecho
 
-Proporção de equipes Ótimo entre as equipes classificadas como Ótimo, Bom, Suficiente ou Regular no mesmo município, quadrimestre e tipo. Ausência de observação não será codificada como zero.
+A Nota Metodológica C5 define quatro boas práticas, cada uma com 25 pontos: (1) ao menos uma consulta presencial ou remota com médico ou enfermeiro nos seis meses anteriores; (2) ao menos um registro de aferição da pressão arterial nos seis meses anteriores; (3) registro de peso e altura nos 12 meses anteriores, conforme a regra operacional da nota; e (4) ao menos duas visitas domiciliares por ACS/TACS, separadas por pelo menos 30 dias, nos 12 meses anteriores. Para eAP tipo 76, a prática de visita domiciliar não é condicionante da pontuação.
 
-C5 representa práticas assistenciais registradas pelas equipes, não prevalência, pressão controlada individual, adesão terapêutica ou eventos cardiovasculares. A metodologia possui regra específica para eAP tipo 76 quanto à visita domiciliar.
+A nota classifica o resultado do indicador em Ótimo (>75 a 100), Bom (>50 a 75), Suficiente (>25 a 50) e Regular (≤25). O indicador resulta da pontuação de boas práticas registradas para pessoas com hipertensão vinculadas à equipe, agregada no nível da equipe. A classificação não significa que todos os pacientes da equipe tenham pressão controlada.
+
+O desfecho deste estudo é a proporção de equipes classificadas como Ótimo entre todas as equipes classificadas como Ótimo, Bom, Suficiente ou Regular no mesmo município, quadrimestre e categoria de equipe disponibilizada pela API. As quatro contagens foram verificadas como presentes e mutuamente exclusivas nos grupos existentes. Ausência de observação não será codificada como zero.
+
+A API coletada disponibiliza apenas os rótulos agregados eSF e eAP, sem subcategoria de tipo eAP no arquivo normalizado. Portanto, a análise não consegue separar eAP tipo 76 de outros subtipos, caso existam no universo da fonte. Essa limitação será explicitada; não se presumirá que todo registro eAP seja tipo 76. eSF e eAP serão analisadas separadamente, e a interpretação da regra eAP tipo 76 será limitada pelo nível de detalhe da fonte.
+
+C5 representa práticas assistenciais registradas pelas equipes, não prevalência, pressão controlada individual, adesão terapêutica ou eventos cardiovasculares.
 
 ## 7. Plano estatístico
 
