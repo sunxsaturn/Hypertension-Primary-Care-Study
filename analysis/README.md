@@ -1,46 +1,49 @@
-# Plano de análise estatística — versão candidata
+# Plano de análise estatística — versão executável
 
-**Status:** base C5 adquirida e validada estruturalmente para cinco quadrimestres. A análise reproduzível está em execução/validação sobre os dados reais; nenhum resultado inferencial é declarado antes da conclusão dos modelos e diagnósticos.
+**Status:** base C5 adquirida e validada estruturalmente para cinco quadrimestres. A primeira execução sobre dados reais estimou os quatro modelos GEE sem avisos de convergência. A análise será considerada preliminar até concluir a avaliação de comparabilidade temporal e a definição final do papel do estrato eAP.
 
-## Unidade de análise
+## Unidade, desfecho e população
 
-Município × quadrimestre × tipo de equipe, se o arquivo oficial fornecer essa dimensão. O identificador municipal será o código IBGE de sete dígitos. O painel candidato compreende os quadrimestres 2025.1, 2025.2, 2025.3, 2026.1 e 2026.2, sujeitos à confirmação de comparabilidade e homologação na fonte oficial.
+A unidade é município × quadrimestre × tipo amplo de equipe (eSF/eAP). O desfecho é a contagem de equipes classificadas como Ótimo dividida pelo total das quatro classificações C5 (Ótimo, Bom, Suficiente e Regular). Ausência de município em período não é zero.
 
-## Desfecho
-
-Contagem de equipes classificadas como Ótimo no C5. O denominador candidato será o total de equipes classificadas nas quatro categorias (Regular, Suficiente, Bom e Ótimo) no mesmo município, quadrimestre e tipo de equipe. O cálculo só será permitido após comprovar que as categorias são exaustivas e mutuamente exclusivas na exportação.
-
-Ausência de registro, município não exibido ou quadrimestre indisponível nunca será codificado como zero. A classificação C5 será interpretada como desempenho de equipe baseado em práticas registradas, não como controle pressórico individual.
+O painel inclui 2025Q1, 2025Q2, 2025Q3, 2026Q1 e 2026Q2. As observações foram recuperadas em uma fotografia da API pública em 9 de dezembro de 2026, com 27 UFs em cada quadrimestre. A série contém 132.256 linhas normalizadas e 135 extratos brutos C5 gzip.
 
 ## Exposição e covariáveis
 
-- **Exposição principal:** rendimento nominal mensal domiciliar per capita mediano municipal de 2022 (SIDRA 10295, variável 13534), padronizado em unidades de desvio-padrão.
-- **Sensibilidade:** rendimento médio per capita de 2022 (variável 13431).
-- **Covariáveis contextuais candidatas:** macrorregião e logaritmo da população residente municipal de 2022 (SIDRA 4709, variável 93). População de 2022 caracteriza porte municipal, não substitui estimativa de 2025–2026.
-- **Tempo:** quadrimestre como variável categórica, sem pressupor tendência linear em uma série curta.
+- Exposição principal: rendimento domiciliar per capita mediano municipal de 2022, SIDRA 10295, variável 13534, padronizado por desvio-padrão entre os municípios com covariáveis IBGE.
+- Sensibilidade: rendimento médio per capita, variável 13431.
+- Covariáveis contextuais: macrorregião e logaritmo da população residente de 2022, SIDRA 4709, variável 93.
+- O rendimento representa nível de renda, não desigualdade. A população de 2022 não é denominador do C5 nem estimativa para 2025–2026.
 
-A base harmonizada de renda e população possui 5.570 municípios e foi unida por código IBGE.
+Boa Esperança do Norte (MT; IBGE 5101837), criado em 2025, permanece nas descrições C5 sem receber covariáveis de outro município. É excluído somente dos modelos de associação com renda/população de 2022.
 
-## Modelo candidato
+## Hierarquia dos modelos
 
-Regressão binomial agrupada para equipes Ótimo versus demais classificações, com rendimento mediano padronizado, quadrimestre e interação rendimento × quadrimestre. Região e log(população 2022) serão covariáveis contextuais candidatas, avaliadas por parcimônia e colinearidade.
+**Modelo inferencial primário:** eSF com rendimento mediano padronizado, quadrimestre categórico, interação rendimento × quadrimestre, macrorregião e log(população 2022). Regressão binomial agrupada via GEE, município como cluster, correlação exchangeable e covariância robusta sandwich.
 
-Como há observações repetidas dos municípios, a opção principal candidata é GEE binomial, município como cluster e erros-padrão robustos. Modelo misto ou beta-binomial poderá ser avaliado como sensibilidade quando estrutura, sobredispersão e convergência justificarem.
+A escolha de eSF como estrato primário decorre da limitação da fonte pública: a categoria eAP não distingue os subtipos 70 e 76, embora a Nota C5 preveja uma regra diferente para a prática de visita domiciliar na eAP tipo 76. Assim, o modelo agregado de eAP **não será tratado como confirmatório nem diretamente comparável à eSF**.
 
-eSF e eAP serão analisadas separadamente sempre que possível, respeitando a regra de pontuação específica da eAP tipo 76. Não será feita análise combinada sem harmonização metodológica explícita.
+**Análises secundárias/sensibilidade:**
+- eSF com rendimento médio em vez de mediano;
+- eAP com rendimento mediano e médio, sempre descritos como exploratórios devido à mistura não observável dos subtipos eAP 70/76.
 
-## Controle de qualidade e diagnósticos
+O script registra a função de cada modelo (primário, sensibilidade ou exploratório), clusters, observações, equipes, períodos, exclusões de covariáveis e avisos. Falha em um modelo exploratório não invalida o modelo primário; falha no GEE primário impede inferência principal.
 
-1. Preservar exportação SIAPS bruta, URL, filtros, data, tamanho, SHA-256 e manifesto de proveniência.
-2. Validar classificação, contagens inteiras não negativas, chaves únicas e consistência de município/quadrimestre/tipo de equipe.
-3. Confirmar se as quatro categorias totalizam o número de equipes classificadas.
-4. Descrever completude por período, município, região e tipo de equipe; não imputar ausência como zero.
-5. Verificar sobredispersão, ajuste, resíduos, observações influentes e estabilidade dos coeficientes.
-6. Documentar reprocessamentos do SIAPS e mudanças na nota metodológica.
-7. Gerar todas as tabelas e figuras por código a partir de dados versionados.
+## Comparabilidade temporal e versões do SIAPS
 
-## Relato e interpretação
+Os resultados foram recuperados juntos em dezembro de 2026, mas isso não garante por si só que os quadrimestres reflitam uma regra metodológica invariável. O histórico oficial do SIAPS registra reprocessamento de indicadores de janeiro a outubro de 2025 na versão 1.4, em 30/12/2025, e novas funcionalidades/reprocessamentos/correções na versão 2.2, em 23/11/2026. O changelog público da versão 2.2 não especifica se o C5 histórico foi reprocessado. A página oficial do C5 indica atualização em 02/10/2026; o documento atualmente acessível mantém a lista CBO 5151-05 nos registros de PA/antropometria, e o guia atual do e-SUS APS também apresenta esse CBO para o C5.
 
-Apresentar medidas de associação com intervalos de confiança de 95%, estimativas absolutas/previstas quando apropriado e denominadores explícitos. Não interpretar associação como causalidade e não realizar inferência individual a partir de dados ecológicos.
+Por isso, as diferenças entre quadrimestres serão descritas como diferenças na **classificação recuperada do SIAPS** em uma extração comum realizada em dezembro de 2026. Não serão chamadas de melhora real do cuidado nem mudança causal. Antes de congelar o protocolo, deverá ser verificado se houve alteração de fórmula/eligibilidade do C5 ou reprocessamento histórico que afete a comparabilidade. As interações de rendimento × quadrimestre serão reportadas como associações condicionais entre períodos recuperados, com essa limitação explícita.
 
-O código de análise só será finalizado após validar o esquema real da exportação C5. Não serão produzidas tabelas de resultados com dados simulados, valores hipotéticos ou números digitados manualmente.
+## Diagnósticos e validações
+
+1. Códigos IBGE, metadados municipais e UF concordantes; chaves únicas.
+2. Quatro categorias em cada grupo município × período × tipo; contagens inteiras não negativas.
+3. Nenhuma ausência tratada como zero.
+4. Todos os cinco quadrimestres presentes nos dois estratos, sem exigir que o mesmo município apareça em todos os períodos.
+5. Matriz de desenho de posto completo, ao menos 30 clusters, erros-padrão positivos e finitos.
+6. Avisos de convergência são motivo para não aceitar o modelo como estimado.
+7. Intervalos de confiança robustos e testes conjuntos da interação rendimento × quadrimestre.
+8. Arquivos de resultados e figuras gerados somente por scripts a partir dos dados versionados.
+
+A análise é ecológica e não estima controle pressórico individual, prevalência, adesão terapêutica ou efeito causal.
