@@ -371,7 +371,114 @@ def build_cross_sectional_design(
     return exog
 
 
-def fit_cross_sectional_model(
+def fit_fractional_logit_model(
+    data: pd.DataFrame,
+    income_column: str,
+    model_name: str,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Fit a fractional-logit model with equal weight per municipality."""
+    municipalities = int(data["municipality_ibge_code"].nunique())
+    if municipalities < MIN_MUNICIPALITIES_FOR_MODEL:
+        raise AnalysisError(
+            f"{model_name}: only {municipalities} municipalities; "
+            f"minimum is {MIN_MUNICIPALITIES_FOR_MODEL}."
+        )
+    if data["team_type"].nunique() != 1:
+        raise AnalysisError("Each fractional-logit model must contain exactly one team type.")
+    if set(data["quadrimester"].astype(str)) != {PRIMARY_PERIOD}:
+        raise AnalysisError(f"Primary model must use {PRIMARY_PERIOD} only.")
+
+    exog = build_cross_sectional_design(data, income_column)
+    endog = pd.to_numeric(data["proportion_optimo"], errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(endog).all() or (endog < 0).any() or (endog > 1).any():
+        raise AnalysisError("Fractional-logit response must be finite and lie between 0 and 1.")
+
+    import statsmodels.api as sm
+
+    n_observations, n_parameters = exog.shape
+    if n_observations <= n_parameters:
+        raise AnalysisError(f"{model_name}: residual degrees of freedom are not positive.")
+    small_sample_factor = n_observations / (n_observations - n_parameters)
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        result = sm.GLM(
+            endog,
+            exog,
+            family=sm.families.Binomial(),
+        ).fit(
+            cov_type="HC0",
+            cov_kwds={"scaling_factor": small_sample_factor},
+            maxiter=200,
+            tol=1e-8,
+        )
+
+    warning_text = [str(item.message) for item in caught]
+    if not bool(getattr(result, "converged", False)):
+        raise AnalysisError(f"{model_name}: fractional-logit GLM did not converge.")
+    params = np.asarray(result.params, dtype=float)
+    standard_errors = np.asarray(result.bse, dtype=float)
+    p_values = np.asarray(result.pvalues, dtype=float)
+    intervals = np.asarray(result.conf_int(), dtype=float)
+    if (
+        not np.isfinite(params).all()
+        or not np.isfinite(standard_errors).all()
+        or not np.isfinite(p_values).all()
+        or not np.isfinite(intervals).all()
+        or (standard_errors <= 0).any()
+    ):
+        raise AnalysisError(f"{model_name}: model returned non-finite estimates or invalid standard errors.")
+
+    coefficients = []
+    for index, term in enumerate(exog.columns):
+        beta = float(params[index])
+        lower = float(intervals[index, 0])
+        upper = float(intervals[index, 1])
+        coefficients.append({
+            "model": model_name,
+            "model_type": "fractional-logit GLM",
+            "period": PRIMARY_PERIOD,
+            "team_type": str(data["team_type"].iloc[0]),
+            "income_measure": income_column,
+            "term": str(term),
+            "beta_log_odds": beta,
+            "robust_se_hc0_corrected": float(standard_errors[index]),
+            "p_value": float(p_values[index]),
+            "ci95_lower_beta": lower,
+            "ci95_upper_beta": upper,
+            "odds_ratio": float(np.exp(np.clip(beta, -50, 50))),
+            "ci95_lower_or": float(np.exp(np.clip(lower, -50, 50))),
+            "ci95_upper_or": float(np.exp(np.clip(upper, -50, 50))),
+        })
+
+    status = {
+        "model": model_name,
+        "model_type": "fractional-logit GLM",
+        "period": PRIMARY_PERIOD,
+        "team_type": str(data["team_type"].iloc[0]),
+        "income_measure": income_column,
+        "status": "estimated",
+        "n_observations": int(len(data)),
+        "n_municipalities": municipalities,
+        "n_teams_described": int(data["n_teams"].sum()),
+        "municipality_weighting": "equal weight per municipality",
+        "covariance_type": "HC0 heteroskedasticity-robust",
+        "covariance_small_sample_scaling_factor": float(small_sample_factor),
+        "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+        "deviance": float(result.deviance),
+        "pearson_chi2": float(result.pearson_chi2),
+        "df_resid": float(result.df_resid),
+        "pearson_dispersion_diagnostic": (
+            float(result.pearson_chi2 / result.df_resid)
+            if float(result.df_resid) > 0 else None
+        ),
+        "warnings": warning_text,
+        "statsmodels_version": __import__("statsmodels").__version__,
+    }
+    return pd.DataFrame(coefficients), status
+
+
+def fit_grouped_binomial_model(
     data: pd.DataFrame,
     income_column: str,
     model_name: str,
@@ -594,6 +701,9 @@ def run_analysis() -> dict[str, Any]:
     coefficient_frames = []
     model_statuses = []
     primary_failures = []
+
+    # Primary estimand: the average municipal proportion. Each municipality
+    # contributes one observation regardless of the number of classified teams.
     for team_type in TEAM_TYPES:
         subset = cross_section[cross_section["team_type"] == team_type].copy()
         for measure, income_column in (
@@ -606,9 +716,9 @@ def run_analysis() -> dict[str, Any]:
                 else "sensitivity" if team_type == "eSF"
                 else "exploratory"
             )
-            model_name = f"{team_type}_{measure}_{model_role}_{PRIMARY_PERIOD}"
+            model_name = f"{team_type}_{measure}_fractional_{PRIMARY_PERIOD}"
             try:
-                coefficients, status = fit_cross_sectional_model(
+                coefficients, status = fit_fractional_logit_model(
                     subset, income_column, model_name
                 )
                 status["primary_model"] = is_primary
@@ -619,6 +729,7 @@ def run_analysis() -> dict[str, Any]:
             except Exception as exc:
                 status = {
                     "model": model_name,
+                    "model_type": "fractional-logit GLM",
                     "period": PRIMARY_PERIOD,
                     "team_type": team_type,
                     "income_measure": income_column,
@@ -628,11 +739,46 @@ def run_analysis() -> dict[str, Any]:
                     "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
                     "n_observations": int(len(subset)),
                     "n_municipalities": int(subset["municipality_ibge_code"].nunique()),
-                    "n_teams": int(subset["n_teams"].sum()) if not subset.empty else 0,
+                    "n_teams_described": int(subset["n_teams"].sum()) if not subset.empty else 0,
                 }
                 if is_primary:
                     primary_failures.append(status)
             model_statuses.append(status)
+
+    # Secondary estimand sensitivity: grouped-binomial models weight a
+    # municipality by its number of classified teams, targeting the average
+    # team rather than the average municipality.
+    weighted_subset = cross_section[cross_section["team_type"] == "eSF"].copy()
+    for measure, income_column in (
+        ("median", "income_median_z"),
+        ("mean", "income_mean_z"),
+    ):
+        model_name = f"eSF_{measure}_team_weighted_{PRIMARY_PERIOD}"
+        try:
+            coefficients, status = fit_grouped_binomial_model(
+                weighted_subset, income_column, model_name
+            )
+            status["primary_model"] = False
+            status["model_role"] = "team_weighted_estimand_sensitivity"
+            coefficients["primary_model"] = False
+            coefficients["model_role"] = "team_weighted_estimand_sensitivity"
+            coefficient_frames.append(coefficients)
+        except Exception as exc:
+            status = {
+                "model": model_name,
+                "model_type": "grouped-binomial GLM",
+                "period": PRIMARY_PERIOD,
+                "team_type": "eSF",
+                "income_measure": income_column,
+                "primary_model": False,
+                "model_role": "team_weighted_estimand_sensitivity",
+                "status": "not_estimated",
+                "error": f"{type(exc).__name__}: {str(exc)[:1200]}",
+                "n_observations": int(len(weighted_subset)),
+                "n_municipalities": int(weighted_subset["municipality_ibge_code"].nunique()),
+                "n_teams": int(weighted_subset["n_teams"].sum()) if not weighted_subset.empty else 0,
+            }
+        model_statuses.append(status)
 
     analysis_status = (
         "descriptive_only_primary_models_not_estimated"
@@ -679,9 +825,10 @@ def run_analysis() -> dict[str, Any]:
             "2022 covariates and is excluded from covariate-adjusted models."
         ),
         "interpretation_boundary": (
-            "Models estimate exploratory municipal associations with the proportion of teams "
-            "classified as C5 Ótimo in the published 2026Q2 snapshot; they do not estimate "
-            "individual blood-pressure control or causal effects."
+            "The primary fractional-logit model estimates the association with the municipal proportion "
+            "of teams classified as C5 Ótimo in the published 2026Q2 snapshot, weighting "
+            "municipalities equally. Grouped-binomial sensitivity models weight municipalities "
+            "by team counts. Neither estimates individual blood-pressure control or causal effects."
         ),
     }
     (RESULTS_DIR / "analysis-run-manifest.json").write_text(
