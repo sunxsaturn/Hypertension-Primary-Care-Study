@@ -3,7 +3,7 @@
 
 **Versão de trabalho para a RESS:** [artigo-RESS-v1.2-submissao-cega.md](artigo-RESS-v1.2-submissao-cega.md)
 
-O manuscrito foi condensado para a modalidade Artigo original da *Epidemiologia e Serviços de Saúde: revista do SUS* (RESS), com título sem siglas, resumo estruturado, justificativa ética, IMRD, disponibilidade de dados e declaração de uso de IA. O texto está preparado para avaliação cega, sem nome, e-mail, ORCID ou afiliação.
+O manuscrito foi condensado para a modalidade Artigo original da *Epidemiologia e Serviços de Saúde: revista do SUS* (RESS), com título sem siglas, resumo estruturado, justificativa ética, IMRD, disponibilidade de dados e declaração de uso de IA. O texto está preparado para avaliação cega, sem nome, e-mail, ORCID, afiliação ou URL identificável do repositório.
 
 **Verificação editorial inicial:** 2.746 palavras no documento completo (a contagem oficial da RESS exclui resumo, tabelas, figuras e referências); resumo de 199 palavras; 14 referências; três tabelas. O texto permanece sujeito à revisão final, à conferência dos requisitos formais e à conversão para DOCX.
 
