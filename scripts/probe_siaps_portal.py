@@ -279,22 +279,102 @@ async def run(output: Path, timeout_ms: int) -> int:
                       } finally { clearTimeout(timer); }
                     }""")
 
+                    // Obtain the public territorial catalogues used by the SIAPS UI.
+                    result["public_uf_catalogue"] = await cofinancing_page.evaluate("""async () => {
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 12000);
+                      try {
+                        const response = await fetch('https://apisiaps.saude.gov.br/uf/', {signal: controller.signal});
+                        const payload = await response.json();
+                        const rows = Array.isArray(payload) ? payload : (payload?.data || []);
+                        return {
+                          status: response.status,
+                          count: rows.length,
+                          sample: rows.slice(0, 4),
+                          selectedSP: rows.filter(x =>
+                            (x.sgUf || x.sgUF || x.sigla || '').toUpperCase() === 'SP')
+                        };
+                      } catch (error) {
+                        return {error: String(error).slice(0, 500)};
+                      } finally { clearTimeout(timer); }
+                    }""")
+
+                    result["public_sp_municipality_catalogue"] = await cofinancing_page.evaluate("""async () => {
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 12000);
+                      try {
+                        const ufResponse = await fetch('https://apisiaps.saude.gov.br/uf/', {signal: controller.signal});
+                        const ufPayload = await ufResponse.json();
+                        const ufs = Array.isArray(ufPayload) ? ufPayload : (ufPayload?.data || []);
+                        const sp = ufs.find(x =>
+                          (x.sgUf || x.sgUF || x.sigla || '').toUpperCase() === 'SP');
+                        if (!sp) return {error: 'SP not found in public UF catalogue', ufSample: ufs.slice(0,3)};
+                        const ufCode = sp.coUf ?? sp.coUF ?? sp.codigo ?? sp.id;
+                        const url = 'https://apisiaps.saude.gov.br/uf/' + encodeURIComponent(ufCode) + '/municipios';
+                        const response = await fetch(url, {signal: controller.signal});
+                        const payload = await response.json();
+                        const rows = Array.isArray(payload) ? payload : (payload?.data || []);
+                        const saoPaulo = rows.find(x =>
+                          String(x.coMunicipioIbge ?? x.coMunicipio ?? x.codigo ?? '') === '3550308' ||
+                          (x.noMunicipio || x.nome || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase() === 'sao paulo');
+                        return {
+                          status: response.status,
+                          url,
+                          stateRow: sp,
+                          count: rows.length,
+                          keys: rows[0] ? Object.keys(rows[0]).sort() : [],
+                          saoPaulo,
+                          firstRows: rows.slice(0,3)
+                        };
+                      } catch (error) {
+                        return {error: String(error).slice(0, 500)};
+                      } finally { clearTimeout(timer); }
+                    }""")
+
                     result["public_c5_single_municipality_test"] = await cofinancing_page.evaluate("""async () => {
                       const base = 'https://apisiaps.saude.gov.br/api/public';
                       const controller = new AbortController();
                       const timer = setTimeout(() => controller.abort(), 20000);
                       try {
-                        const comps = await fetch(base + '/filtros/competencias', {signal: controller.signal});
-                        const compPayload = await comps.json();
+                        const [compResponse, ufResponse] = await Promise.all([
+                          fetch(base + '/filtros/competencias', {signal: controller.signal}),
+                          fetch('https://apisiaps.saude.gov.br/uf/', {signal: controller.signal})
+                        ]);
+                        const compPayload = await compResponse.json();
                         const compRows = Array.isArray(compPayload) ? compPayload : (compPayload?.data || []);
                         const candidates = compRows.map(x => x.nuQuadrimestre ?? x.nuCompetencia)
                           .filter(x => x && /^202[56]Q[1-3]$/.test(String(x)));
                         const quadrimeter = candidates[candidates.length - 1];
-                        if (!quadrimeter) return {error: 'No 2025/2026 homologated quadrimester found', candidates};
+
+                        const ufPayload = await ufResponse.json();
+                        const ufRows = Array.isArray(ufPayload) ? ufPayload : (ufPayload?.data || []);
+                        const sp = ufRows.find(x =>
+                          (x.sgUf || x.sgUF || x.sigla || '').toUpperCase() === 'SP');
+                        if (!sp) return {error: 'SP was not present in the public UF catalogue'};
+                        const ufCode = sp.coUf ?? sp.coUF ?? sp.codigo ?? sp.id;
+                        const ufValue = sp.sgUf ?? sp.sgUF ?? sp.sigla ?? 'SP';
+                        const municipalityResponse = await fetch(
+                          'https://apisiaps.saude.gov.br/uf/' + encodeURIComponent(ufCode) + '/municipios',
+                          {signal: controller.signal}
+                        );
+                        const municipalityPayload = await municipalityResponse.json();
+                        const municipalityRows = Array.isArray(municipalityPayload)
+                          ? municipalityPayload : (municipalityPayload?.data || []);
+                        const municipality = municipalityRows.find(x =>
+                          String(x.coMunicipioIbge ?? x.coMunicipio ?? x.codigo ?? '') === '3550308');
+                        if (!municipality) {
+                          return {
+                            error: 'IBGE 3550308 not found in SIAPS public municipality catalogue',
+                            ufValue, ufCode, count: municipalityRows.length,
+                            keys: municipalityRows[0] ? Object.keys(municipalityRows[0]).sort() : []
+                          };
+                        }
+                        const municipalityCode = municipality.coMunicipioIbge ??
+                          municipality.coMunicipio ?? municipality.codigo;
                         const body = {
-                          uf: ['SP'],
+                          uf: [ufValue],
                           nuQuadrimestre: [String(quadrimeter)],
-                          coMunicipioIbge: ['3550308']
+                          coMunicipioIbge: [municipalityCode]
                         };
                         const response = await fetch(base + '/componente/indicador-quadrimestre/filtro', {
                           method: 'POST',
@@ -302,7 +382,7 @@ async def run(output: Path, timeout_ms: int) -> int:
                           body: JSON.stringify(body),
                           signal: controller.signal
                         });
-                        const payload = await response.json().catch(async () => ({text: (await response.text()).slice(0, 1000)}));
+                        const payload = await response.json();
                         const arrays = payload && typeof payload === 'object'
                           ? Object.entries(payload).filter(([,value]) => Array.isArray(value))
                           : [];
@@ -327,7 +407,9 @@ async def run(output: Path, timeout_ms: int) -> int:
                           firstRows: Object.fromEntries(arrays.map(([key,value]) => [key, value.slice(0,2)])),
                           forbiddenFieldPaths: forbidden.slice(0,50),
                           quadrimeter,
-                          requestBody: body
+                          requestBody: body,
+                          sourceUfRow: sp,
+                          sourceMunicipalityRow: municipality
                         };
                       } catch (error) {
                         return {error: String(error).slice(0, 1000)};
