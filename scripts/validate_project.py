@@ -31,6 +31,7 @@ REQUIRED_FILES = [
     "scripts/analyze_c5.py",
     "tests/test_analyze_c5.py",
     "docs/originality-assessment.md",
+    "docs/temporal-comparability-review.md",
     "docs/ibge-data-source.md",
     "protocol/protocol-v0.2-draft.md",
     "tests/test_project_validation.py",
