@@ -34,7 +34,7 @@ This study therefore analyzes **the distribution of team classifications**, not 
 
 ## Current phase
 
-**Phase 0 — data feasibility and protocol development.** No results have been analyzed. The protocol is a draft and must not be represented as prospectively registered or finalized. The first technical gate is to verify the public SIAPS CSV/XLSX export schema, national coverage, and a reproducible public acquisition method.
+**Phase 1 — public aggregate data acquisition completed; analysis in validation.** Public C5 data are now collected for five homologated quadrimesters (2025Q1–2026Q2), covering 27/27 UFs in every period. The normalized file contains 132,256 municipality × quadrimester × broad team type × classification rows; 135 state-period raw C5 extracts are preserved in gzip format with a provenance manifest and SHA-256 hashes. IBGE median/mean income and 2022 population covariates cover 5,570 Census municipalities. Boa Esperança do Norte (created in 2025) remains in C5 descriptive data but has no imputed 2022 covariates and is excluded only from income-associated models. Descriptive totals are available; inferential results are not yet accepted until the analysis script passes on this real dataset. The protocol remains a draft and must not be represented as prospectively registered or finalized.
 
 ## Reproducibility principles
 
