@@ -28,6 +28,7 @@ Fractional logit, uma observação por município e peso igual, renda mediana po
 
 - Municípios no modelo: 5.543.
 - Equipes eSF descritas no modelo: 54.966.
+- Diferença em relação às 54.968 equipes eSF do total descritivo: duas equipes de Boa Esperança do Norte, excluídas por ausência de covariáveis censitárias próprias.
 - Teste de Wald global da spline: χ²=53,145; 4 gl; p=7,95×10⁻¹¹.
 - Teste de desvio da linearidade: χ²=43,686; 3 gl; p=1,76×10⁻⁹.
 - Dispersão de Pearson: 0,588.
@@ -46,6 +47,7 @@ A spline foi selecionada após inspeção dos dados, portanto as estimativas e o
 
 - Municípios no modelo: 1.064.
 - Equipes eAP descritas: 5.728.
+- Diferença em relação às 5.730 equipes eAP do total descritivo: duas equipes de Boa Esperança do Norte, excluídas pelo mesmo motivo.
 - Teste de Wald global: χ²=29,725; 4 gl; p=5,57×10⁻⁶.
 - Teste de desvio da linearidade: χ²=20,836; 3 gl; p=1,14×10⁻⁴.
 - Dispersão de Pearson: 0,796.
