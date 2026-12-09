@@ -1,6 +1,6 @@
 {
   "analysis_status": "completed_cross_sectional",
-  "created_at_utc": "2026-12-09T01:30:27.561867+00:00",
+  "created_at_utc": "2026-12-09T01:32:13.984158+00:00",
   "primary_analysis_period": "2026Q2",
   "descriptive_periods": [
     "2025Q1",
@@ -44,7 +44,7 @@
       "income_linear_projection_relative_error": 1.7339954783696698e-15,
       "covariance_type": "HC0 heteroskedasticity-robust",
       "covariance_small_sample_scaling_factor": 1.0001804402742691,
-      "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+      "covariance_small_sample_correction": "n/(n-1), finite-sample correction applied to GLM HC0",
       "pearson_dispersion_diagnostic": 0.5882025164225738,
       "warnings": [],
       "statsmodels_version": "0.15.0",
@@ -72,7 +72,7 @@
       "income_linear_projection_relative_error": 3.3026433905194674e-15,
       "covariance_type": "HC0 heteroskedasticity-robust",
       "covariance_small_sample_scaling_factor": 1.0009407337723424,
-      "covariance_small_sample_correction": "n/(n-p), as documented for GLM HC0",
+      "covariance_small_sample_correction": "n/(n-1), finite-sample correction applied to GLM HC0",
       "pearson_dispersion_diagnostic": 0.7962040738387285,
       "warnings": [],
       "statsmodels_version": "0.15.0",
