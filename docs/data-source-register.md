@@ -38,3 +38,14 @@ A população residente de 2022 é usada para caracterizar o porte municipal e a
 ## Integridade e proveniência
 
 Os arquivos brutos devem permanecer inalterados. Para cada coleta, conservar URL, data/hora, filtros, versão da fonte, nome do arquivo e SHA-256. Dados ausentes permanecem ausentes; ausência de observação C5 nunca será convertida em zero. É proibido adicionar microdados, prontuários, listas nominais ou identificadores pessoais.
+
+
+## SIAPS C5 public API — validated
+- Public screen: https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre
+- Endpoint: `POST https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro`
+- National request body for one period: `{"nuQuadrimestre":["2026Q2"],"coMunicipioIbge":[],"uf":[]}`
+- The national request returned HTTP 200 with 126,892 aggregate array entries across the response structures. The `conceitoPorIndicadorQualidade` array contains C5 where `coTipoIndicador=104`.
+- C5 rows contain municipality (six-digit SIAPS code), UF, quadrimester, team type, indicator label, and four classification counts.
+- The national response passed a recursive scan for person-level and team identifiers (no CPF/CNS/patient fields/CNES/INE).
+- An explicit list of all 27 UFs exceeded the probe timeout; the national request with empty UF and municipality filters succeeded.
+- The automated collector now queries each pre-specified homologated quadrimester nationally, filters C5, maps municipal codes via the official IBGE table, and stores raw responses, normalized data, and SHA-256 manifests.

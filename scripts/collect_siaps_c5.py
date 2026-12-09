@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Collect public, aggregate SIAPS C5 municipal classifications by quadrimester.
+
+Uses the public consolidated quarterly assessment endpoint only. No authentication,
+cookies, nominal lists, CNES/INE values, or person-level records are requested.
+SIAPS six-digit municipal codes are mapped to official seven-digit IBGE codes
+using the project's public IBGE 2022 municipal covariate table.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+
+API_BASE = "https://apisiaps.saude.gov.br/api/public"
+FILTER_ENDPOINT = f"{API_BASE}/componente/indicador-quadrimestre/filtro"
+COMPETENCIES_ENDPOINT = f"{API_BASE}/filtros/competencias"
+PUBLIC_SCREEN = "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre"
+C5_CODE = 104
+C5_LABEL = "Cuidado da Pessoa com Hipertensão"
+TARGET_QUADRIMESTERS = ("2025Q1", "2025Q2", "2025Q3", "2026Q1", "2026Q2")
+TIMEOUT = (20, 150)
+MAX_RESPONSE_BYTES = 100 * 1024 * 1024
+RAW_DIR = Path("data/raw")
+PROCESSED_DIR = Path("data/processed")
+METADATA_DIR = Path("data/metadata")
+IBGE_COVARIATES = PROCESSED_DIR / "ibge_municipal_covariates_2022.csv"
+OUTPUT_FILE = PROCESSED_DIR / "c5_municipio_quadrimestre.csv"
+MANIFEST_FILE = METADATA_DIR / "siaps_c5_manifest.json"
+
+CLASSIFICATION_FIELDS = (
+    ("Ótimo", "qtdClassificacaoOtimo"),
+    ("Bom", "qtdClassificacaoBom"),
+    ("Suficiente", "qtdClassificacaoSuficiente"),
+    ("Regular", "qtdClassificacaoRegular"),
+)
+FORBIDDEN_KEY = re.compile(
+    r"cpf|cns|patient|pessoa|paciente|nomePaciente|nascimento|prontuario|"
+    r"coCnes|cnes|coEquipe|ineEquipe|(^|[._])ine($|[._])|"
+    r"personId|patientId|userId|usuarioId|nomeUsuario",
+    re.IGNORECASE,
+)
+USER_AGENT = "Hypertension-Primary-Care-Study/0.5 (public aggregate research)"
+
+
+class SourceValidationError(RuntimeError):
+    """Raised when SIAPS data cannot safely be used as public aggregate data."""
+
+
+def normalize_text(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value or "")
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+def request_json(
+    session: requests.Session,
+    url: str,
+    *,
+    body: dict[str, Any] | None = None,
+) -> tuple[requests.Response, Any]:
+    if body is None:
+        response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
+    else:
+        response = session.post(url, json=body, timeout=TIMEOUT, allow_redirects=True)
+    response.raise_for_status()
+    if len(response.content) > MAX_RESPONSE_BYTES:
+        raise SourceValidationError(
+            f"SIAPS response exceeded the {MAX_RESPONSE_BYTES}-byte safety limit."
+        )
+    try:
+        return response, response.json()
+    except ValueError as exc:
+        raise SourceValidationError(
+            f"SIAPS returned a non-JSON payload for {url}: {response.text[:500]!r}"
+        ) from exc
+
+
+def find_forbidden_fields(value: Any, path: str = "") -> list[str]:
+    findings: list[str] = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            current = f"{path}.{key}" if path else str(key)
+            if FORBIDDEN_KEY.search(str(key)) and child not in (None, "", [], {}):
+                findings.append(current)
+            findings.extend(find_forbidden_fields(child, current))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            findings.extend(find_forbidden_fields(child, f"{path}[{index}]"))
+    return findings
+
+
+def discover_homologated_quadrimesters(
+    session: requests.Session,
+) -> tuple[list[str], dict[str, Any]]:
+    response, payload = request_json(session, COMPETENCIES_ENDPOINT)
+    if not isinstance(payload, list):
+        raise SourceValidationError("SIAPS quadrimester catalogue must be a JSON list.")
+
+    available: set[str] = set()
+    catalogue_preview: list[dict[str, Any]] = []
+    for item in payload:
+        if not isinstance(item, dict):
+            continue
+        code = str(item.get("nuCompetencia") or "").strip()
+        is_quadrimester = item.get("quadrimestre")
+        if isinstance(is_quadrimester, str):
+            is_quadrimester = is_quadrimester.strip().casefold() in {"true", "1", "sim"}
+        if is_quadrimester is True and re.fullmatch(r"20\d{2}Q[1-3]", code):
+            available.add(code)
+        if code in TARGET_QUADRIMESTERS:
+            catalogue_preview.append({
+                "nuCompetencia": code,
+                "competencia": item.get("competencia"),
+                "quadrimestre": is_quadrimester,
+            })
+
+    missing = [period for period in TARGET_QUADRIMESTERS if period not in available]
+    if missing:
+        raise SourceValidationError(
+            "Pre-specified SIAPS quadrimesters are not all homologated/available: "
+            + ", ".join(missing)
+        )
+    return list(TARGET_QUADRIMESTERS), {
+        "catalogue_url": COMPETENCIES_ENDPOINT,
+        "http_status": response.status_code,
+        "catalogue_rows": len(payload),
+        "target_periods": catalogue_preview,
+        "available_target_periods": sorted(available.intersection(TARGET_QUADRIMESTERS)),
+    }
+
+
+def build_six_digit_ibge_map(
+    covariates_path: Path = IBGE_COVARIATES,
+) -> dict[str, dict[str, str]]:
+    if not covariates_path.is_file():
+        raise FileNotFoundError(f"IBGE covariate table not found: {covariates_path}")
+
+    mapping: dict[str, dict[str, str]] = {}
+    with covariates_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {
+            "municipality_ibge_code", "municipality_name", "uf", "region",
+            "population_resident_2022",
+            "median_household_income_pc_2022_brl_nominal",
+            "mean_household_income_pc_2022_brl_nominal",
+        }
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"IBGE covariate table is missing columns: {sorted(missing)}")
+        for row in reader:
+            full_code = str(row["municipality_ibge_code"]).strip()
+            if not re.fullmatch(r"\d{7}", full_code):
+                raise ValueError(f"Invalid seven-digit IBGE code: {full_code!r}")
+            six_digit_code = full_code[:6]
+            if six_digit_code in mapping:
+                raise ValueError(
+                    "The six-digit SIAPS municipal code is not unique in the IBGE table: "
+                    f"{six_digit_code}"
+                )
+            mapping[six_digit_code] = row
+
+    if len(mapping) < 5000:
+        raise ValueError(
+            f"Only {len(mapping)} municipalities loaded for IBGE matching; "
+            "expected nationwide coverage."
+        )
+    return mapping
+
+
+def integer_count(value: Any, field_name: str) -> int:
+    if isinstance(value, bool):
+        raise ValueError(f"{field_name} must be an integer count, not a boolean.")
+    if isinstance(value, int):
+        count = value
+    elif isinstance(value, str) and re.fullmatch(r"\d+", value.strip()):
+        count = int(value.strip())
+    else:
+        raise ValueError(f"{field_name} is not a non-negative integer: {value!r}")
+    if count < 0:
+        raise ValueError(f"{field_name} is negative: {count}")
+    return count
+
+
+def filter_c5_rows(payload: Any, quadrimester: str) -> list[dict[str, Any]]:
+    if not isinstance(payload, dict):
+        raise SourceValidationError("SIAPS filter response must be a JSON object.")
+
+    forbidden = find_forbidden_fields(payload)
+    if forbidden:
+        raise SourceValidationError(
+            "SIAPS response contains fields outside the public aggregate scope: "
+            + ", ".join(forbidden[:20])
+        )
+
+    rows = payload.get("conceitoPorIndicadorQualidade")
+    if not isinstance(rows, list):
+        raise SourceValidationError(
+            "SIAPS response lacks the expected conceitoPorIndicadorQualidade array."
+        )
+
+    selected: list[dict[str, Any]] = []
+    for item in rows:
+        if not isinstance(item, dict):
+            raise SourceValidationError(
+                "SIAPS C5 aggregate array contains a non-object row."
+            )
+        try:
+            code = int(item.get("coTipoIndicador"))
+        except (TypeError, ValueError):
+            continue
+        if code != C5_CODE:
+            continue
+
+        label = str(item.get("noIndicador", "")).strip()
+        if normalize_text(label) != normalize_text(C5_LABEL):
+            raise SourceValidationError(
+                f"C5 code {C5_CODE} returned an unexpected indicator label: {label!r}"
+            )
+        period = str(item.get("nuQuadrimestre", "")).strip()
+        if period != quadrimester:
+            raise SourceValidationError(
+                f"SIAPS C5 row period {period!r} does not match request {quadrimester!r}."
+            )
+
+        municipality_code = str(item.get("coMunicipioIbge", "")).strip()
+        if not re.fullmatch(r"\d{6}", municipality_code):
+            raise SourceValidationError(
+                f"Invalid six-digit SIAPS municipality code: {municipality_code!r}"
+            )
+        uf = str(item.get("sgUf", "")).strip().upper()
+        team_type = str(item.get("sgEquipe", "")).strip()
+        if not re.fullmatch(r"[A-Z]{2}", uf):
+            raise SourceValidationError(f"Invalid UF in SIAPS row: {uf!r}")
+        if team_type not in {"eSF", "eAP"}:
+            raise SourceValidationError(f"Unexpected C5 team type: {team_type!r}")
+
+        selected.append(item)
+
+    if not selected:
+        raise SourceValidationError(
+            f"No C5 records returned for homologated quadrimester {quadrimester}."
+        )
+    return selected
+
+
+def normalize_c5_rows(
+    rows: list[dict[str, Any]],
+    quadrimester: str,
+    municipality_map: dict[str, dict[str, str]],
+) -> list[dict[str, str]]:
+    result: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    for item in rows:
+        code6 = str(item["coMunicipioIbge"]).strip()
+        municipality = municipality_map.get(code6)
+        if municipality is None:
+            raise SourceValidationError(
+                f"SIAPS municipality code {code6} has no unique match in the IBGE 2022 table."
+            )
+        if municipality["uf"].upper() != str(item["sgUf"]).strip().upper():
+            raise SourceValidationError(
+                f"UF mismatch for SIAPS municipality code {code6}: "
+                f"SIAPS={item['sgUf']!r}; IBGE={municipality['uf']!r}"
+            )
+
+        full_code = municipality["municipality_ibge_code"]
+        team_type = str(item["sgEquipe"]).strip()
+        base_key = (full_code, quadrimester, team_type)
+        if base_key in seen:
+            raise SourceValidationError(f"Duplicate SIAPS C5 municipality/team key: {base_key}")
+        seen.add(base_key)
+
+        counts = {
+            classification: integer_count(item.get(source_field), source_field)
+            for classification, source_field in CLASSIFICATION_FIELDS
+        }
+        if sum(counts.values()) <= 0:
+            raise SourceValidationError(
+                f"C5 classification counts sum to zero for {full_code}, "
+                f"{quadrimester}, {team_type}."
+            )
+
+        for classification, _ in CLASSIFICATION_FIELDS:
+            result.append({
+                "municipality_ibge_code": full_code,
+                "municipality_name": municipality["municipality_name"],
+                "uf": municipality["uf"],
+                "region": municipality["region"],
+                "quadrimester": quadrimester,
+                "team_type": team_type,
+                "classification": classification,
+                "team_count": str(counts[classification]),
+            })
+
+    return result
+
+
+def create_session() -> requests.Session:
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, text/plain, */*",
+        "Referer": PUBLIC_SCREEN,
+        "Origin": "https://siaps.saude.gov.br",
+    })
+    return session
+
+
+def collect_all() -> tuple[list[dict[str, str]], dict[str, Any], dict[str, bytes]]:
+    session = create_session()
+    periods, catalogue_manifest = discover_homologated_quadrimesters(session)
+    municipality_map = build_six_digit_ibge_map()
+
+    all_rows: list[dict[str, str]] = []
+    raw_files: dict[str, bytes] = {}
+    period_summaries: list[dict[str, Any]] = []
+
+    for period in periods:
+        request_body = {
+            "nuQuadrimestre": [period],
+            "coMunicipioIbge": [],
+            "uf": [],
+        }
+        response, payload = request_json(session, FILTER_ENDPOINT, body=request_body)
+        c5_rows = filter_c5_rows(payload, period)
+        normalized = normalize_c5_rows(c5_rows, period, municipality_map)
+
+        raw_bytes = (
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        ).encode("utf-8")
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        raw_name = f"siaps_c5_public_{period}_{digest[:12]}.json"
+        raw_files[raw_name] = raw_bytes
+
+        municipalities = {row["municipality_ibge_code"] for row in normalized}
+        states = {row["uf"] for row in normalized}
+        team_types = sorted({row["team_type"] for row in normalized})
+        classification_totals = {
+            classification: sum(
+                int(row["team_count"])
+                for row in normalized
+                if row["classification"] == classification
+            )
+            for classification, _ in CLASSIFICATION_FIELDS
+        }
+        period_summaries.append({
+            "quadrimester": period,
+            "http_status": response.status_code,
+            "response_sha256": digest,
+            "raw_file": raw_name,
+            "c5_aggregate_rows": len(c5_rows),
+            "normalized_rows": len(normalized),
+            "municipalities": len(municipalities),
+            "states": sorted(states),
+            "state_count": len(states),
+            "team_types": team_types,
+            "classification_team_totals": classification_totals,
+        })
+        all_rows.extend(normalized)
+
+    keys = [
+        (
+            row["municipality_ibge_code"],
+            row["quadrimester"],
+            row["team_type"],
+            row["classification"],
+        )
+        for row in all_rows
+    ]
+    if len(keys) != len(set(keys)):
+        raise SourceValidationError("Duplicate normalized C5 aggregate keys across periods.")
+
+    manifest = {
+        "source": "SIAPS public consolidated quarterly assessment API",
+        "source_screen": PUBLIC_SCREEN,
+        "api_endpoint": FILTER_ENDPOINT,
+        "indicator_code": C5_CODE,
+        "indicator_label": C5_LABEL,
+        "request_scope": "national public aggregate municipal data; no UF or municipality restriction",
+        "request_body_template": {
+            "nuQuadrimestre": ["one homologated period per request"],
+            "coMunicipioIbge": [],
+            "uf": [],
+        },
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "ibge_mapping_file": IBGE_COVARIATES.name,
+        "ibge_mapping_key": "SIAPS six-digit municipality code = prefix of official IBGE seven-digit code",
+        "ibge_municipalities_available_for_mapping": len(municipality_map),
+        "classification_order": [name for name, _ in CLASSIFICATION_FIELDS],
+        "period_catalogue": catalogue_manifest,
+        "periods": period_summaries,
+        "total_normalized_rows": len(all_rows),
+        "data_scope": "public aggregate municipality × quadrimester × team type × C5 classification counts",
+        "person_level_data": False,
+        "team_identifiers_included": False,
+        "interpretation": "C5 team classification counts; not individual hypertension control or patient outcomes",
+    }
+    return all_rows, manifest, raw_files
+
+
+def write_outputs(
+    rows: list[dict[str, str]],
+    manifest: dict[str, Any],
+    raw_files: dict[str, bytes],
+) -> None:
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    METADATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    for name, content in raw_files.items():
+        (RAW_DIR / name).write_bytes(content)
+
+    fieldnames = [
+        "municipality_ibge_code", "municipality_name", "uf", "region",
+        "quadrimester", "team_type", "classification", "team_count",
+    ]
+    category_order = {
+        label: index for index, (label, _) in enumerate(CLASSIFICATION_FIELDS)
+    }
+    sorted_rows = sorted(
+        rows,
+        key=lambda row: (
+            row["municipality_ibge_code"],
+            row["quadrimester"],
+            row["team_type"],
+            category_order[row["classification"]],
+        ),
+    )
+    with OUTPUT_FILE.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(sorted_rows)
+
+    processed_bytes = OUTPUT_FILE.read_bytes()
+    manifest["processed_file"] = OUTPUT_FILE.name
+    manifest["processed_sha256"] = hashlib.sha256(processed_bytes).hexdigest()
+    manifest["processed_rows"] = len(sorted_rows)
+    manifest["municipality_count_union"] = len({
+        row["municipality_ibge_code"] for row in sorted_rows
+    })
+    manifest["raw_files"] = [
+        {
+            "filename": name,
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "bytes": len(content),
+        }
+        for name, content in raw_files.items()
+    ]
+    MANIFEST_FILE.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def main() -> int:
+    rows, manifest, raw_files = collect_all()
+    write_outputs(rows, manifest, raw_files)
+    print(json.dumps({
+        "status": "collected",
+        "periods": [item["quadrimester"] for item in manifest["periods"]],
+        "c5_aggregate_rows": sum(item["c5_aggregate_rows"] for item in manifest["periods"]),
+        "normalized_rows": manifest["processed_rows"],
+        "municipality_count_union": manifest["municipality_count_union"],
+        "sha256": manifest["processed_sha256"],
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(2)

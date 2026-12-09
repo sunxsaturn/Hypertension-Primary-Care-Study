@@ -28,3 +28,16 @@ A coleta SIDRA 10295 deverá gerar `data/processed/ibge_municipal_household_inco
 - mean_household_income_pc_2022_brl_nominal
 
 Valores ausentes devem permanecer vazios, nunca convertidos em zero. A unidade é BRL nominal, referência 2022.
+
+
+## C5 dataset
+
+The collector `scripts/collect_siaps_c5.py` queries the public SIAPS consolidated quarterly assessment endpoint. It keeps only `conceitoPorIndicadorQualidade` rows where `coTipoIndicador=104` and the indicator label is "Cuidado da Pessoa com Hipertensão".
+
+The public SIAPS API uses a six-digit municipality code. It is mapped to the official seven-digit IBGE code using the unique six-digit prefix in the public 2022 municipal covariate table. Missing or ambiguous matches stop the collection.
+
+Processed file: `data/processed/c5_municipio_quadrimestre.csv`
+
+Each municipality × quadrimester × team type has exactly four rows: Ótimo, Bom, Suficiente, and Regular, including explicit zero counts. This enables completeness checks and grouped-binomial analyses without interpreting missing data as zero.
+
+Raw public aggregate API responses are stored in `data/raw/`; the retrieval manifest and hashes are stored in `data/metadata/siaps_c5_manifest.json`. Patient records and CNES/INE identifiers are prohibited.

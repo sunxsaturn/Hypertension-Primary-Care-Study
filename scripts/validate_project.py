@@ -25,6 +25,8 @@ REQUIRED_FILES = [
     "scripts/collect_ibge_income.py",
     "scripts/collect_ibge_population.py",
     "scripts/probe_siaps_c5_api.py",
+    "scripts/collect_siaps_c5.py",
+    "tests/test_collect_siaps_c5.py",
     "scripts/prepare_ibge_covariates.py",
     "docs/originality-assessment.md",
     "docs/ibge-data-source.md",
@@ -88,6 +90,32 @@ def validate_data(path: Path) -> list[str]:
             if key in seen:
                 errors.append(f"Line {line}: duplicate aggregate key {key}.")
             seen.add(key)
+
+    # Every municipality × quadrimester × team type must contain all four
+    # official categories. Zeros are explicit; missing rows are not imputed.
+    if not errors:
+        category_groups: dict[tuple[str, str, str], set[str]] = {}
+        with path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            for row in reader:
+                group_key = (
+                    (row.get("municipality_ibge_code") or "").strip(),
+                    (row.get("quadrimester") or "").strip(),
+                    (row.get("team_type") or "").strip(),
+                )
+                category_groups.setdefault(group_key, set()).add(
+                    (row.get("classification") or "").strip()
+                )
+        expected_categories = {"Regular", "Suficiente", "Bom", "Ótimo"}
+        incomplete = [
+            key for key, categories in category_groups.items()
+            if categories != expected_categories
+        ]
+        if incomplete:
+            errors.append(
+                f"Aggregate groups do not contain all four C5 classifications: {incomplete[:10]}"
+            )
+
     if not errors:
         print(f"DATA CHECK: passed ({len(seen)} aggregate rows).")
     return errors
