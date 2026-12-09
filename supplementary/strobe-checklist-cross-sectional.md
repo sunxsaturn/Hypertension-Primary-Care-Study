@@ -34,7 +34,7 @@
 1. A pipeline integral foi executada com sucesso em 09/12/2026; antes da submissão, o autor deve conferir novamente a correspondência entre manuscrito, CSVs e manifesto.
 2. A Tabela 3 foi incluída; conferir sua apresentação após a diagramação exigida pela revista.
 3. Preencher paginação e conferir este checklist após diagramação conforme as normas da revista escolhida.
-4. Informar o nome bibliográfico do autor e confirmar/corrigir a declaração provisória de contribuições e o escopo do uso de ChatGPT.
+4. Confirmar/corrigir a declaração provisória de contribuições e o escopo do uso de ChatGPT.
 5. Confirmar as exigências institucionais e editoriais de ética; o possível enquadramento no artigo 26 da Resolução CNS nº 674/2022 não é parecer ou certificado individual.
 6. Selecionar a revista, concluir a tradução integral para inglês e adaptar ambos os manuscritos às normas editoriais.
 7. Obter a aprovação final explícita do autor humano antes de qualquer submissão.
