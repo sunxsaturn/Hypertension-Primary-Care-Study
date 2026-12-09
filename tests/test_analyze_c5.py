@@ -22,7 +22,7 @@ class C5AnalysisTests(unittest.TestCase):
         self.municipalities = 60
 
         for index in range(self.municipalities):
-            code = f"110{index:04d}0"
+            code = f"110{index:03d}0"
             name = f"Municipio {index:03d} - RO"
             median_income = float(700 + index * 17 + rng.normal(0, 35))
             mean_income = median_income * float(1.7 + rng.normal(0, 0.04))
@@ -105,7 +105,7 @@ class C5AnalysisTests(unittest.TestCase):
         c5, cov = self.frames()
         c5 = c5[
             ~(
-                (c5["municipality_ibge_code"] == "11000000")
+                (c5["municipality_ibge_code"] == "1100000")
                 & (c5["quadrimester"] == "2026Q2")
                 & (c5["team_type"] == "eSF")
                 & (c5["classification"] == "Regular")
