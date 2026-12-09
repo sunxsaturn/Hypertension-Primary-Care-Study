@@ -19,9 +19,9 @@ O Ofício Circular nº 12/2023/CONEP orienta a aplicação do artigo 26 quando o
 6. Interromper a inclusão de qualquer fonte cuja natureza pública/agregada não possa ser comprovada.
 
 ## Conclusão do desenho
-O desenho foi delimitado para utilizar apenas informações de acesso público e dados já agregados sem possibilidade de identificação individual, hipóteses descritas no art. 26, II e V, da Resolução CNS nº 674/2022. Esse enquadramento não é aprovação ética nem uma decisão formal de dispensa emitida por CEP/CONEP; a aplicabilidade deve ser confirmada diante das regras da instituição responsável e da revista escolhida antes da submissão. Não se deve afirmar que houve aprovação ou dispensa formal sem documento correspondente.
+O estudo utiliza exclusivamente informações de acesso público e dados já disponibilizados de forma agregada, sem possibilidade de identificação individual. Mantido integralmente esse escopo, o desenho se enquadra nas hipóteses dos incisos II e V do art. 26 da Resolução CNS nº 674/2022, que dispensam tais pesquisas de apreciação pelo Sistema CEP/CONEP. O Ofício Circular nº 12/2023/CONEP orienta que todos os procedimentos do protocolo devem se enquadrar integralmente em um ou mais incisos do art. 26. Portanto, para o escopo atualmente documentado, não está prevista submissão do projeto à apreciação de um CEP/CONEP. Essa dispensa normativa não é aprovação ética nem certificado individual emitido por comitê; o autor deverá conservar o protocolo, o registro das fontes públicas/agregadas e a justificativa de enquadramento, e responder com transparência a eventuais exigências institucionais ou editoriais legítimas.
 
-Se fonte, granularidade ou procedimentos mudarem, o enquadramento será reavaliado antes do uso. Qualquer solicitação de documento por revista/instituição deverá ser atendida por meio da avaliação institucional pertinente, e não por declaração produzida automaticamente.
+Se a fonte, granularidade ou procedimento mudar, especialmente com inclusão de dados restritos, individuais ou potencialmente identificáveis, a atividade será interrompida e o enquadramento reavaliado antes do uso. Não se deve afirmar que houve parecer ou aprovação de CEP/CONEP.
 
 ## Proteção no GitHub
 - Somente dados públicos agregados no repositório.
