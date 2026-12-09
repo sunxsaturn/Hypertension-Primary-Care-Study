@@ -57,3 +57,18 @@ O estudo **não** poderá estimar:
 ## Controle de versão
 
 Antes do congelamento do protocolo, arquivar no repositório a cópia da nota metodológica efetivamente utilizada, registrar data de acesso e SHA-256. Se a nota mudar, registrar a versão e avaliar se é necessária análise por período ou uma regra de harmonização.
+
+
+## Comparação de versão e implicação analítica — revisão de 2026-12-09
+
+A versão anterior da nota, SEI nº 0050086608, publicada em 23/09/2025, e a versão atualmente publicada, SEI nº 0056042518, assinada em 19/06/2026 e 21/06/2026, mantêm os quatro domínios gerais, o peso de 25 pontos por domínio e as faixas de classificação. Contudo, a versão vigente modificou os grupos de CBO considerados elegíveis para registros de procedimentos:
+
+- Para aferição da pressão arterial, o detalhamento da versão anterior incluía o CBO 5151-05 (Agente Comunitário de Saúde); a versão vigente não o inclui mais nessa tabela específica e amplia os grupos profissionais considerados elegíveis.
+- A versão vigente acrescenta grupos profissionais, incluindo o CBO 3224, às regras gerais de procedimentos e às tabelas de elegibilidade específicas.
+- A versão vigente amplia também os grupos profissionais elegíveis para a prática de antropometria.
+
+A Nota Metodológica C5 vigente continua prevendo regra específica para eAP tipo 76: a visita domiciliar não condiciona a pontuação. A API pública usada neste projeto apresenta somente o tipo amplo eAP, sem distinção verificável entre eAP 70 e 76. Por isso, os resultados eAP são exploratórios.
+
+**Implicação:** a manutenção das quatro práticas e dos pesos não prova equivalência dos cálculos entre versões, pois o conjunto de registros profissionais elegíveis foi alterado. O período 2026Q2 (maio–agosto) atravessa a data de assinatura da nota vigente. O SIAPS não informa no agregado a versão da regra aplicada a cada quadrimestre nem a competência exata de implantação/reprocessamento. Os cinco períodos são apresentados somente descritivamente; não se estima tendência temporal nem interação renda × período. A análise de associação usa o retrato público atual de 2026Q2 e é interpretada como exploratória, com ressalva de que o período contém meses anteriores e posteriores à assinatura da nova nota.
+
+A comparação detalhada, com cronologia das versões SIAPS e links para as duas notas oficiais, está em `docs/temporal-comparability-review.md`.
