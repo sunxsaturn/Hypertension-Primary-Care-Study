@@ -577,10 +577,16 @@ def run_analysis() -> dict[str, Any]:
         subset = frame[frame["team_type"] == team_type].copy()
         if subset.empty:
             raise AnalysisError(f"No C5 observations available for team type {team_type}.")
-        for measure, income_column, primary in (
-            ("median", "income_median_z", True),
-            ("mean_sensitivity", "income_mean_z", False),
+        for measure, income_column in (
+            ("median", "income_median_z"),
+            ("mean_sensitivity", "income_mean_z"),
         ):
+            primary = team_type == "eSF" and measure == "median"
+            model_role = (
+                "primary" if primary
+                else "sensitivity" if team_type == "eSF"
+                else "exploratory"
+            )
             model_name = f"{team_type}_{measure}"
             model_subset = subset.dropna(
                 subset=[income_column, "log_population_2022", "region"]
@@ -602,6 +608,7 @@ def run_analysis() -> dict[str, Any]:
                     model_subset, income_column, model_name
                 )
                 status["primary_model"] = primary
+                status["model_role"] = model_role
                 status["n_excluded_without_2022_covariates"] = int(len(excluded_codes))
                 status["excluded_municipality_codes"] = excluded_codes
                 coefficient_frames.append(coefficients)
@@ -611,6 +618,7 @@ def run_analysis() -> dict[str, Any]:
                     "team_type": team_type,
                     "income_measure": income_column,
                     "primary_model": primary,
+                    "model_role": model_role,
                     "status": "not_estimated",
                     "error": f"{type(exc).__name__}: {str(exc)[:1000]}",
                     "n_observations": int(len(model_subset)),
@@ -651,9 +659,15 @@ def run_analysis() -> dict[str, Any]:
             "income-associated GEE models use complete cases with 2022 income and population. "
             "Post-2022 municipalities are not assigned 2022 covariates from other territories."
         ),
+        "primary_inferential_model": (
+            "eSF only: the public eAP category does not separate types 70 and 76, while C5 has "
+            "a specific scoring rule for eAP type 76. The pooled eAP analysis is exploratory."
+        ),
         "interpretation_boundary": (
-            "Models estimate associations with the municipal proportion of teams classified "
-            "as C5 Ótimo; they do not estimate individual blood-pressure control or causal effects."
+            "Models estimate ecological associations with the municipal proportion of teams "
+            "classified as C5 Ótimo; they do not estimate individual blood-pressure control "
+            "or causal effects. Quadrimester contrasts use data retrieved together in December "
+            "2026 and are subject to historical SIAPS reprocessing and methodology/version effects."
         ),
     }
     (RESULTS_DIR / "analysis-run-manifest.json").write_text(
