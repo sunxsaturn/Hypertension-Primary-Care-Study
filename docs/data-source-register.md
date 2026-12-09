@@ -1,58 +1,40 @@
 # Registro de fontes de dados
 
-Atualizado em 2026-12-08. Distingue disponibilidade documentada de dados ainda não obtidos.
+**Atualizado em 2026-12-08 (horário de Brasília).** O registro diferencia fontes oficialmente documentadas, dados efetivamente coletados e etapas ainda bloqueadas.
 
-| Fonte | Finalidade | Evidência de acesso/granularidade | Status | Próxima ação |
+| Fonte | Uso previsto | Granularidade e referência | Situação verificada | Próxima ação |
 |---|---|---|---|---|
-| SIAPS — painel público Cofinanciamento APS | Distribuição municipal de classificações C5 | Manual descreve consulta por quadrimestre, UF, município, conceito por indicador e exportação CSV/XLSX; contagens por classificação e tipo de equipe; considera equipes válidas | Exportação pública documentada | Obter arquivo real; validar cobertura e esquema; testar automatização |
-| Nota Metodológica C5 | Definição do indicador | Página do Ministério da Saúde atualizada em 02/10/2026; define práticas, pontuação e classificações | Fonte oficial identificada | Arquivar PDF vigente e conferir o texto exato de cada regra |
-| IBGE/SIDRA — tabela 10295 | Exposição socioeconômica municipal: rendimento domiciliar per capita mediano (13534) e médio (13431) | Metadados públicos indicam município N6 (5.570 localidades), 2022 e categorias totais de sexo, cor/raça e grupo de idade | Fonte candidata identificada; coleta automatizada pendente | Testar API SIDRA, confirmar cobertura e categorias; registrar JSON e hashes |
-| IBGE/SIDRA — tabela 4709 | População residente municipal no Censo 2022 (variável 93) | API pública SIDRA, nível N6 | Coleta automatizada adicionada; execução pendente | Validar cobertura e manifesto |
-| CNS — Resolução 674/2022 | Enquadramento ético | Art. 26, II e V | Texto oficial localizado | Manter procedimentos dentro das hipóteses |
-| CONEP — Ofício Circular 12/2023 | Interpretação do art. 26 | Orienta a aplicação do artigo para procedimentos integralmente enquadrados | Documento oficial localizado | Citar a orientação oficial |
-
-| IBGE/SIDRA — tabela 10295 | Rendimento domiciliar per capita médio e mediano (variáveis 13431 e 13534) | API pública SIDRA, 5.570 municípios, categorias totais | Coleta automatizada validada, 5.570 linhas e sem ausências nas duas variáveis | Preservar manifesto e avaliar precisão amostral |
+| SIAPS — Cofinanciamento da APS, relatório Qualidade – Conceito Obtido por Indicador | Desfecho C5: contagens de equipes por classificação | Município × quadrimestre × tipo de equipe, conforme manual público | Manual documenta filtros e exportação CSV/XLSX. Catálogo público inspecionado identifica C5 como indicador 104 e lista quadrimestres de 2025–2026. A consulta direta testada pelo navegador automatizado falhou e nenhum CSV/XLSX C5 foi validado/arquivado | Obter exportação pública real, registrar filtros, data, URL, esquema, cobertura e SHA-256 |
+| Nota Metodológica C5 — Ministério da Saúde | Definição do desfecho | Equipe/INE; avaliação quadrimestral | Nota oficial vigente localizada; quatro práticas de peso igual e exceção de visita domiciliar para eAP tipo 76 | Arquivar a versão exata utilizada e conferir mudanças entre períodos |
+| IBGE/SIDRA — tabela 10295 | Exposição socioeconômica: rendimento domiciliar per capita mediano e médio | Município N6, Censo 2022; variáveis 13534 e 13431; categorias totais | Coleta via API pública validada: 5.570 municípios, sem valores ausentes nas duas variáveis; JSON bruto, CSV e manifesto com SHA-256 versionados | Descrever erro amostral e limitações dos valores municipais |
+| IBGE/SIDRA — tabela 4709 | Caracterização do porte municipal | Município N6, Censo 2022; variável 93 | Coleta via API pública validada: 5.570 municípios; JSON bruto, CSV e manifesto com SHA-256 versionados | Descrever que o dado de 2022 não equivale à população estimada de 2025–2026 |
+| Base municipal IBGE harmonizada | Junção de renda e população; região/UF | 5.570 municípios; chave código IBGE de sete dígitos | Arquivo processado e manifesto gerados por script; cobertura de renda e população coincidente | Usar apenas como covariáveis contextuais candidatas, após definir o modelo |
+| Resolução CNS nº 674/2022 e Ofício Circular CONEP nº 12/2023 | Enquadramento ético | Art. 26, incisos II e V | Texto oficial localizado; o enquadramento depende de o estudo permanecer integralmente público e agregado | Confirmar requisitos de cada fonte e exigências documentais da revista; não declarar aprovação ou dispensa formal sem base |
 
 ## Links oficiais
-1. Painel SIAPS: https://relatorioaps.saude.gov.br/
-2. Manual SIAPS — Cofinanciamento APS: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/cofinanciamento/
-3. Versão SIAPS 1.8: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-1-8/
-4. SIDRA população municipal, tabela 4709: https://sidra.ibge.gov.br/tabela/4709
-5. Nota Metodológica C5: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
-6. Censo 2022: https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html
-7. Resolução CNS 674/2022: https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2022/resolucao-no-674.pdf
-8. Ofício Circular 12/2023/CONEP: https://www.gov.br/conselho-nacional-de-saude/pt-br/camaras-tecnicas-e-comissoes/conep/legislacao/oficios-circulares/oficio-circular-no-12-de-27-de-julho-de-2023.pdf
 
-## C5 — definições verificadas na nota vigente
-- Quatro práticas, cada uma com 25 pontos.
-- Consulta com médico/enfermeiro dentro dos últimos seis meses.
-- Registro de aferição da pressão arterial dentro dos últimos seis meses.
-- Registro de peso e altura dentro dos últimos doze meses, conforme regra operacional oficial.
-- Duas visitas domiciliares ACS/TACS com intervalo mínimo de 30 dias dentro dos últimos doze meses.
-- A prática de visita domiciliar não é condicionante de pontuação para eAP tipo 76.
-- Classificações: Ótimo >75–100; Bom >50–75; Suficiente >25–50; Regular ≤25.
-- Granularidade técnica: INE; o projeto usa somente agregados municipais exportados.
-- Indicador reflete práticas registradas e é sensível à qualidade/atraso de registros; não é equivalente a controle pressórico individual.
+1. Painel público e-Gestor APS: https://relatorioaps.saude.gov.br/
+2. Manual SIAPS — Cofinanciamento da APS: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/cofinanciamento/
+3. Página pública do SIAPS: https://siaps.saude.gov.br/publico
+4. Nota Metodológica C5: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
+5. IBGE/SIDRA tabela 10295 — rendimento: https://sidra.ibge.gov.br/tabela/10295
+6. IBGE/SIDRA tabela 4709 — população: https://sidra.ibge.gov.br/tabela/4709
+7. Resolução CNS nº 674/2022: https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2022/resolucao-no-674.pdf
+8. Ofício Circular CONEP nº 12/2023: https://www.gov.br/conselho-nacional-de-saude/pt-br/camaras-tecnicas-e-comissoes/conep/legislacao/oficios-circulares/oficio-circular-no-12-de-27-de-julho-de-2023.pdf
 
-## Outras notas documentadas
-- O painel permite selecionar até três quadrimestres simultaneamente.
-- Consulta até município, com exportação XLSX/CSV.
-- Considera somente equipes válidas para o componente selecionado.
-- Apresenta contagens por classificação, quadrimestre e tipo de equipe.
-- A versão 1.8 (28/05/2026) implementou a visualização pública dos dados. A inclusão de numerador e denominador no arquivo do Componente Qualidade do módulo Transferência de Arquivos não deve ser confundida com o esquema do relatório público.
-- Exportação manual está documentada; API pública estável para aquisição automatizada ainda não foi comprovada.
+## Limites de mensuração do C5
 
+- O C5 resume práticas assistenciais registradas para pessoas com hipertensão vinculadas a equipes; não mede pressão arterial controlada de cada pessoa.
+- O painel considera equipes válidas para o componente e o resultado pode ser reprocessado.
+- As quatro classificações devem ser verificadas como exaustivas e mutuamente exclusivas antes de calcular o denominador.
+- A regra de visita domiciliar difere para eAP tipo 76; eSF e eAP não serão combinadas sem justificativa.
 
-## Correção do indicador de renda
+## Renda e população municipal
 
-A tabela SIDRA 10301 (Gini, variável 13418) não apresenta nível municipal; seus níveis são Brasil, Grande Região e UF. Não será usada como variável municipal.
+O Gini da tabela SIDRA 10301 não possui nível municipal e foi excluído da pergunta. Rendimento mediano e médio são medidas de nível de renda, não de desigualdade. Ambos são valores nominais de 2022 derivados do questionário da amostra do Censo, sujeitos a limitações de precisão.
 
-A exposição candidata passou a ser o rendimento domiciliar per capita mediano municipal (SIDRA 10295, variável 13534), com a variável de rendimento médio (13431) como complementar. São valores nominais de 2022 e estimativas do questionário da amostra; não representam desigualdade de renda. A API precisa ser testada antes de aceitar os arquivos.
+A população residente de 2022 é usada para caracterizar o porte municipal e avaliar ajuste contextual. Não será confundida com estimativa populacional de 2025–2026 nem utilizada como denominador do indicador C5.
 
+## Integridade e proveniência
 
-## População municipal
-A população residente de 2022 será obtida pela tabela SIDRA 4709, variável 93, no nível N6. A fonte é pública e agregada. Os códigos municipais serão ligados por IBGE de sete dígitos.
-
-
-## SIAPS public C5 API
-The public app bundle defines a quarterly evaluation method and a public dashboard filter route. A dedicated HTTP probe now tests the published public paths with C5 code 104 and homologated quadrimesters. It records response schema and safety diagnostics only; collection is not enabled until an aggregate municipal schema is confirmed.
+Os arquivos brutos devem permanecer inalterados. Para cada coleta, conservar URL, data/hora, filtros, versão da fonte, nome do arquivo e SHA-256. Dados ausentes permanecem ausentes; ausência de observação C5 nunca será convertida em zero. É proibido adicionar microdados, prontuários, listas nominais ou identificadores pessoais.
