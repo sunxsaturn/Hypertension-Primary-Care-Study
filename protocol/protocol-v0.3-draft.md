@@ -13,7 +13,7 @@
 
 O indicador C5 do SIAPS classifica equipes de APS segundo práticas registradas no acompanhamento de pessoas com hipertensão. A Nota Metodológica C5 descreve quatro boas práticas de peso igual e avaliação quadrimestral.
 
-Já existem páginas públicas que apresentam ranking municipal do C5 e uma tendência nacional descritiva. Portanto, o projeto não pretende produzir apenas mais um ranking ou repetir uma comparação transversal simples. A contribuição potencial será testar se o rendimento domiciliar per capita municipal se associa à distribuição e evolução das classificações das equipes ao longo dos quadrimestres disponíveis.
+Já existem páginas públicas com ranking municipal e tendência descritiva do C5. Também foram identificados estudos recentes sobre completude do cuidado em UBS com dados do Censo de 2024 e sobre tendências municipais de indicadores da APS baseados no SISAB entre 2018 e 2024. Portanto, o projeto não reivindicará novidade por simplesmente ser ecológico ou longitudinal. A contribuição potencial, ainda condicionada à viabilidade da fonte, é testar a associação entre rendimento municipal e distribuição das classificações de equipes no indicador C5 do SIAPS em quadrimestres de 2025–2026. A avaliação preliminar está documentada em docs/originality-assessment.md.
 
 ## 3. Pergunta principal
 
@@ -66,7 +66,7 @@ Rendimento nominal mensal domiciliar per capita **mediano**, municipal, Censo De
 
 A exposição é medida em reais nominais de julho de 2022. A tabela 10295 também disponibiliza o rendimento médio (variável 13431), que poderá ser usado em análise complementar. A tabela distingue sexo, cor/raça e grupo de idade; a consulta deverá selecionar explicitamente as categorias “Total” dessas três classificações.
 
-O rendimento provém do questionário da amostra do Censo 2022. Serão documentadas a cobertura municipal, valores ausentes e limitações de precisão. Não será interpretado como medida direta de desigualdade de renda.
+O rendimento provém do questionário da amostra do Censo 2022. A coleta via API pública SIDRA foi validada para 5.570 municípios, sem valores ausentes para as variáveis mediana e média. Serão documentadas as limitações de precisão amostral. Não será interpretado como medida direta de desigualdade de renda.
 
 ## 9. Fontes
 
@@ -75,8 +75,11 @@ Painel público do Cofinanciamento da APS — Avaliação. O manual descreve o c
 
 A aquisição C5 ainda não foi comprovada. A coleta permanece bloqueada até localizar a navegação correta e validar uma exportação pública agregada por município, quadrimestre, classificação e tipo de equipe, sem credenciais ou dados individualizados.
 
-### IBGE/SIDRA
-Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendimento mediano), com nível territorial N6 (município) e categorias totais de sexo, cor/raça e grupo de idade.
+### IBGE/SIDRA — renda
+Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendimento mediano), com nível territorial N6 (município) e categorias totais de sexo, cor/raça e grupo de idade. Coleta validada em 5.570 municípios; arquivos brutos, processados e manifestos com SHA-256 estão em data/raw/, data/processed/ e data/metadata/.
+
+### IBGE/SIDRA — população
+Tabela 4709, período 2022, variável 93 (população residente), nível N6. A coleta e a junção por código IBGE de sete dígitos foram automatizadas para os mesmos 5.570 municípios. A população será usada para caracterizar o porte municipal e como covariável contextual candidata; não será o denominador do C5 nem substitui estimativas populacionais de 2025–2026.
 
 ## 10. Plano analítico candidato
 
@@ -84,9 +87,9 @@ Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendi
 2. Calcular a proporção municipal de equipes Ótimo e respectivos intervalos de confiança.
 3. Descrever a distribuição e a evolução das classificações por quadrimestre.
 4. Padronizar rendimento mediano em desvio-padrão para interpretação.
-5. Modelo principal candidato: regressão binomial para contagem de equipes Ótimo em relação ao total de equipes classificadas, com rendimento mediano, quadrimestre e interação rendimento × quadrimestre.
-6. Considerar dependência intra-município por GEE binomial ou modelo misto, conforme a estrutura, convergência e diagnósticos.
-7. Separar eSF/eAP quando a informação estiver disponível; a prática de visita domiciliar não é condicionante para a eAP tipo 76.
+5. Modelo principal candidato: regressão binomial para a contagem de equipes Ótimo em relação ao total de equipes classificadas (Ótimo versus demais categorias), com rendimento mediano padronizado, quadrimestre e interação rendimento × quadrimestre. Região e logaritmo da população residente de 2022 serão covariáveis contextuais candidatas, com avaliação de colinearidade e parcimônia.
+6. Considerar a repetição das observações por município. GEE binomial com município como cluster e erros-padrão robustos é a opção principal candidata; modelo misto ou beta-binomial poderá ser usado em sensibilidade se houver justificativa por estrutura e sobredispersão.
+7. Estratificar eSF e eAP sempre que a classificação pública permitir; não combinar indiscriminadamente. A prática de visita domiciliar não é condicionante para a eAP tipo 76.
 8. Avaliar sobredispersão, ajuste, resíduos e influência. Se o modelo não for adequado, manter análise descritiva e usar alternativa pré-especificada.
 9. Não fazer inferência causal.
 
@@ -99,9 +102,11 @@ Tabela 10295, período 2022, variáveis 13431 (rendimento médio) e 13534 (rendi
 - [ ] Confirmar comparabilidade dos quadrimestres.
 - [ ] Obter exportação pública agregada de teste, URL, filtros, data/hora e SHA-256.
 - [ ] Confirmar cobertura municipal e ausência de dados individuais.
-- [ ] Coletar rendimento mediano e médio via API pública SIDRA, tabela 10295.
-- [ ] Confirmar 5.570 municípios ou documentar cobertura/ausências.
-- [ ] Completar busca bibliográfica de originalidade.
+- [x] Coletar rendimento mediano e médio via API pública SIDRA, tabela 10295 (5.570 municípios, sem ausências nas duas variáveis).
+- [x] Coletar população residente de 2022 via SIDRA 4709, variável 93 (5.570 municípios).
+- [x] Vincular renda e população por código IBGE e validar cobertura municipal idêntica (5.570 linhas).
+- [ ] Confirmar cobertura C5 por município/período/tipo de equipe e documentar ausências.
+- [ ] Completar e atualizar a busca bibliográfica de originalidade antes do congelamento do protocolo.
 - [ ] Congelar o protocolo antes de qualquer análise de associação.
 
 Se os dados C5 públicos não permitirem painel municipal comparável, o estudo será reformulado ou interrompido; não serão usados endpoints restritos ou individualizados.
