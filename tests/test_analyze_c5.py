@@ -84,6 +84,42 @@ class C5AnalysisInputTests(unittest.TestCase):
         with self.assertRaisesRegex(module.AnalysisError, "failed to map"):
             module.validate_frames(c5, cov)
 
+    def test_post_2022_municipality_is_kept_descriptively_without_2022_covariates(self) -> None:
+        c5, cov = self.frames()
+        for team_type in ("eSF", "eAP"):
+            for category, count in (
+                ("Ótimo", 3),
+                ("Bom", 2),
+                ("Suficiente", 1),
+                ("Regular", 0),
+            ):
+                c5 = pd.concat([
+                    c5,
+                    pd.DataFrame([{
+                        "municipality_ibge_code": "5101837",
+                        "municipality_name": "Boa Esperança do Norte - MT",
+                        "uf": "MT",
+                        "region": "Centro-Oeste",
+                        "quadrimester": "2025Q1",
+                        "team_type": team_type,
+                        "classification": category,
+                        "team_count": count,
+                    }]),
+                ], ignore_index=True)
+
+        c5, cov = module.validate_frames(c5, cov)
+        frame = module.build_analysis_frame(c5, cov)
+        new_municipality = frame[frame["municipality_ibge_code"] == "5101837"]
+        self.assertEqual(len(new_municipality), 2)
+        self.assertTrue(new_municipality["income_median_z"].isna().all())
+        self.assertTrue(new_municipality["population_resident_2022"].isna().all())
+        self.assertFalse(new_municipality["has_2022_covariates"].any())
+        self.assertEqual(
+            set(new_municipality["municipality_name"]),
+            {"Boa Esperança do Norte - MT"},
+        )
+        self.assertTrue(frame[frame["municipality_ibge_code"] == "3550308"]["has_2022_covariates"].all())
+
     def test_negative_or_fractional_team_counts_are_rejected(self) -> None:
         c5, cov = self.frames()
         c5.loc[c5.index[0], "team_count"] = -1
