@@ -80,3 +80,8 @@ A verificação das publicações recentes confirma que a pergunta deve ser deli
 A contribuição possível deste estudo deve ser formulada estritamente como uma análise ecológica da associação entre contexto econômico municipal e distribuição das classificações de equipes no C5, em cinco quadrimestres de 2025–2026, com estratificação eSF/eAP. Não se deve afirmar que a literatura anterior não estudou desigualdades, qualidade da APS ou indicadores de hipertensão. A pesquisa não mede resultado clínico individual e não permite atribuição causal.
 
 A busca permanece exploratória e não equivale a revisão sistemática nem garante prioridade de publicação. A alegação de originalidade ficará limitada à combinação específica de fonte C5, período, unidade municipal e exposição econômica descrita no protocolo.
+
+
+## Atualização de comparabilidade temporal — 2026-12-09
+
+A leitura das notas oficiais do SIAPS alterou a avaliação da força da inferência temporal. O C5 entrou no sistema pela versão 1.3 (25/11/2025); a versão 1.7 (19/03/2026) registrou correções na exibição de dados do C5; a versão 2.0.2 (02/09/2026) corrigiu a apresentação de todas as equipes avaliadas no acesso público. A extração do projeto ocorreu em uma única data posterior (09/12/2026), sem snapshots anteriores para quantificar revisões retrospectivas. Por isso, a contribuição deve ser descrita como associação ecológica e comparação de períodos recuperados retrospectivamente, com comparabilidade temporal incerta; não como demonstração de tendência estável ou melhora assistencial.
