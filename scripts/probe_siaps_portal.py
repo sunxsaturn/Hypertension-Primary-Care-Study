@@ -450,6 +450,39 @@ async def run(output: Path, timeout_ms: int) -> int:
                 except Exception as exc:
                     result["cofinancing_click_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
 
+            # Open the explicit public quarterly assessment route. The generic
+            # /publico path currently redirects to the separate practices module.
+            assessment_page = await context.new_page()
+            assessment_page.set_default_timeout(timeout_ms)
+            assessment_page.on("request", on_request)
+            assessment_page.on("response", on_response)
+            await assessment_page.goto(
+                "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre",
+                wait_until="domcontentloaded",
+                timeout=timeout_ms,
+            )
+            await assessment_page.wait_for_timeout(6500)
+            result["public_quadrimester_assessment_url"] = safe_url(assessment_page.url)
+            snapshots.append({
+                "step": "direct_open_public_quadrimester_assessment",
+                "page": await inspect_page(assessment_page),
+            })
+            result["assessment_public_requests"] = [
+                item for item in requests
+                if any(token in item.get("url", "").lower() for token in (
+                    "indicador-quadrimestre", "filtros/competencias",
+                    "filtros/componentes", "/uf/", "componente/qualidade"
+                ))
+            ][-100:]
+            result["assessment_public_responses"] = [
+                item for item in responses
+                if any(token in item.get("url", "").lower() for token in (
+                    "indicador-quadrimestre", "filtros/competencias",
+                    "filtros/componentes", "/uf/", "componente/qualidade"
+                ))
+            ][-100:]
+            await assessment_page.close()
+
             result["dashboard_public_links"] = await page.locator("a").evaluate_all(
                 """els => els.slice(0, 200).map(a => ({
                     text: (a.innerText || a.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 250),
