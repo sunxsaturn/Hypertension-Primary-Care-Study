@@ -185,7 +185,10 @@ async def run(output: Path, timeout_ms: int) -> int:
                       const patterns = [
                         'getAvaliacaoQuadrimestre',
                         'indicador-quadrimestre/filtro',
+                        'apiConsolidadoUrl',
+                        'apiDownloadRestritoUrl',
                         'baixarAvaliacaoQuadrimestre',
+                        'getAllIndicadoresQualidade',
                         'filtros/competencias/ativas',
                         'painel-avaliacao-quadrimestre'
                       ];
@@ -213,6 +216,19 @@ async def run(output: Path, timeout_ms: int) -> int:
                         } catch (_) { /* keep other assets */ }
                       }
                       return {asset_count: assets.length, excerpts};
+                    }""")
+
+                    result["public_quadrimester_options"] = await cofinancing_page.evaluate("""async () => {
+                      const response = await fetch('https://apisiaps.saude.gov.br/api/public/filtros/competencias/ativas');
+                      if (!response.ok) return {http_status: response.status};
+                      const items = await response.json();
+                      return (items || [])
+                        .filter(x => x && x.nuCompetencia)
+                        .map(x => ({
+                          nuCompetencia: x.nuCompetencia,
+                          quadrimestre: Boolean(x.quadrimestre),
+                          keys: Object.keys(x).sort()
+                        }));
                     }""")
 
                     if cofinancing_page is not page:
