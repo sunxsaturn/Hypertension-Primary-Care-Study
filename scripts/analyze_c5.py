@@ -355,6 +355,16 @@ def fit_gee_model(
         warnings.simplefilter("always")
         result = model.fit(maxiter=100, ctol=1e-6)
 
+    warnings_text = [str(item.message) for item in caught]
+    convergence_warnings = [
+        message for message in warnings_text
+        if "converg" in message.casefold() or "iteration limit" in message.casefold()
+    ]
+    if convergence_warnings:
+        raise AnalysisError(
+            f"{model_name}: GEE emitted a convergence warning: {convergence_warnings}"
+        )
+
     params = np.asarray(result.params, dtype=float)
     standard_errors = np.asarray(result.bse, dtype=float)
     if not np.isfinite(params).all() or not np.isfinite(standard_errors).all():
@@ -396,7 +406,6 @@ def fit_gee_model(
             "p_value": float(chi2.sf(statistic, len(term_positions))),
         }
 
-    warnings_text = [str(item.message) for item in caught]
     status = {
         "model": model_name,
         "team_type": str(data["team_type"].iloc[0]),
@@ -509,6 +518,7 @@ def run_analysis() -> dict[str, Any]:
 
     coefficient_frames = []
     model_statuses = []
+    primary_failures = []
     for team_type in TEAM_TYPES:
         subset = frame[frame["team_type"] == team_type].copy()
         if subset.empty:
@@ -534,18 +544,22 @@ def run_analysis() -> dict[str, Any]:
                     "n_municipal_clusters": int(subset["municipality_ibge_code"].nunique()),
                 }
                 if primary:
-                    model_statuses.append(status)
-                    raise AnalysisError(
-                        f"Primary GEE model {model_name} could not be estimated: {status['error']}"
-                    ) from exc
+                    primary_failures.append(status)
             model_statuses.append(status)
 
-    if coefficient_frames:
+    analysis_status = (
+        "descriptive_only_primary_models_not_estimated"
+        if primary_failures else "completed"
+    )
+    if coefficient_frames and not primary_failures:
         pd.concat(coefficient_frames, ignore_index=True).to_csv(
             RESULTS_DIR / "gee-model-coefficients.csv", index=False
         )
+    elif (RESULTS_DIR / "gee-model-coefficients.csv").exists():
+        (RESULTS_DIR / "gee-model-coefficients.csv").unlink()
+
     model_doc = {
-        "analysis_status": "completed",
+        "analysis_status": analysis_status,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "data": {
             "c5_file": C5_FILE.name,
@@ -554,6 +568,7 @@ def run_analysis() -> dict[str, Any]:
             "ibge_covariates_file": COVARIATES_FILE.name,
             "ibge_covariates_sha256": sha256_file(COVARIATES_FILE),
         },
+        "primary_model_failures": primary_failures,
         "model_statuses": model_statuses,
         "interpretation_boundary": (
             "Models estimate associations with the municipal proportion of teams classified "
