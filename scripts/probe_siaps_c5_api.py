@@ -166,6 +166,51 @@ def main() -> int:
         except requests.RequestException as exc:
             probes.append({"label": label, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
 
+    for label, body in [
+        (
+            "c5_public_filter_national_no_uf",
+            {"nuQuadrimestre": [QUADRIMESTER], "coMunicipioIbge": [], "uf": []},
+        ),
+        (
+            "c5_public_filter_national_all_ufs",
+            {
+                "nuQuadrimestre": [QUADRIMESTER],
+                "coMunicipioIbge": [],
+                "uf": [
+                    "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO",
+                    "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR",
+                    "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO",
+                ],
+            },
+        ),
+        (
+            "c5_public_filter_national_c5_only",
+            {"nuQuadrimestre": [QUADRIMESTER], "coMunicipioIbge": [], "uf": [], "indicadores": [104]},
+        ),
+    ]:
+        try:
+            response = session.post(
+                filter_url,
+                json=body,
+                timeout=TIMEOUT,
+                allow_redirects=True,
+            )
+            content_type = response.headers.get("content-type", "")
+            try:
+                payload = response.json()
+            except ValueError:
+                payload = None
+            description = describe(label, response.status_code, content_type, payload)
+            description["request_body"] = {
+                key: value for key, value in body.items()
+                if key != "uf" or len(value) < 5
+            }
+            description["request_body"]["uf_count"] = len(body.get("uf", []))
+            description["response_body_preview"] = safe_preview(payload)
+            probes.append(description)
+        except requests.RequestException as exc:
+            probes.append({"label": label, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
+
     result = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "base": BASE,
