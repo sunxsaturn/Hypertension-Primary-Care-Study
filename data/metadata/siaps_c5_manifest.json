@@ -1,0 +1,4280 @@
+{
+  "source": "SIAPS public consolidated quarterly assessment API",
+  "source_screen": "https://siaps.saude.gov.br/publico/painel-avaliacao-quadrimestre",
+  "api_endpoint": "https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro",
+  "indicator_code": 104,
+  "indicator_label": "Cuidado da Pessoa com Hipertensão",
+  "request_scope": "public aggregate municipality data partitioned by UF",
+  "request_body_template": {
+    "nuQuadrimestre": [
+      "one homologated period per request"
+    ],
+    "coMunicipioIbge": [],
+    "uf": [
+      "one UF per request"
+    ]
+  },
+  "retrieved_at_utc": "2026-12-09T00:58:38.555273+00:00",
+  "ibge_mapping_file": "ibge_municipal_covariates_2022.csv",
+  "ibge_mapping_key": "SIAPS six-digit municipality code = prefix of official IBGE seven-digit code",
+  "ibge_municipalities_available_for_mapping": 5571,
+  "post_2022_municipalities_without_2022_census_covariates": [
+    {
+      "six_digit_siaps_code": "510183",
+      "municipality_ibge_code": "5101837",
+      "municipality_name": "Boa Esperança do Norte - MT",
+      "reason": "municipality created after the 2022 Census; no municipality-level 2022 covariates"
+    }
+  ],
+  "ufs_requested": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO"
+  ],
+  "concurrent_state_requests": 6,
+  "classification_order": [
+    "Ótimo",
+    "Bom",
+    "Suficiente",
+    "Regular"
+  ],
+  "period_catalogue": {
+    "catalogue_url": "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
+    "http_status": 200,
+    "catalogue_rows": 26,
+    "target_periods": [
+      {
+        "nuCompetencia": "2025Q1",
+        "competencia": "1º Quadrimestre/2025",
+        "quadrimestre": true
+      },
+      {
+        "nuCompetencia": "2025Q2",
+        "competencia": "2º Quadrimestre/2025",
+        "quadrimestre": true
+      },
+      {
+        "nuCompetencia": "2025Q3",
+        "competencia": "3º Quadrimestre/2025",
+        "quadrimestre": true
+      },
+      {
+        "nuCompetencia": "2026Q1",
+        "competencia": "1º Quadrimestre/2026",
+        "quadrimestre": true
+      },
+      {
+        "nuCompetencia": "2026Q2",
+        "competencia": "2º Quadrimestre/2026",
+        "quadrimestre": true
+      }
+    ],
+    "available_target_periods": [
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2026Q1",
+      "2026Q2"
+    ]
+  },
+  "periods": [
+    {
+      "quadrimester": "2025Q1",
+      "states_requested": 27,
+      "states_responded": 27,
+      "states_with_c5_records": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "states_without_c5_records": [],
+      "municipalities_with_c5": 5567,
+      "c5_aggregate_rows": 6612,
+      "normalized_rows": 26448,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "classification_team_totals": {
+        "Ótimo": 17644,
+        "Bom": 34512,
+        "Suficiente": 4644,
+        "Regular": 3454
+      },
+      "raw_file_count": 27,
+      "raw_files": [
+        "siaps_c5_public_2025Q1_AC_8bc29bc26baf.json.gz",
+        "siaps_c5_public_2025Q1_AL_568c8507808c.json.gz",
+        "siaps_c5_public_2025Q1_AM_8e49845a5811.json.gz",
+        "siaps_c5_public_2025Q1_AP_60f49c19bee9.json.gz",
+        "siaps_c5_public_2025Q1_BA_b1bfe43e3dfc.json.gz",
+        "siaps_c5_public_2025Q1_CE_0d61a5427e51.json.gz",
+        "siaps_c5_public_2025Q1_DF_3940ba001e68.json.gz",
+        "siaps_c5_public_2025Q1_ES_52984b8af96d.json.gz",
+        "siaps_c5_public_2025Q1_GO_492c4e505a89.json.gz",
+        "siaps_c5_public_2025Q1_MA_cc24ca34e742.json.gz",
+        "siaps_c5_public_2025Q1_MG_ba2a79fea864.json.gz",
+        "siaps_c5_public_2025Q1_MS_d00a25c62438.json.gz",
+        "siaps_c5_public_2025Q1_MT_77bd8c1b29f6.json.gz",
+        "siaps_c5_public_2025Q1_PA_ffbef3e6039d.json.gz",
+        "siaps_c5_public_2025Q1_PB_9886d9d235af.json.gz",
+        "siaps_c5_public_2025Q1_PE_3eaddcb460e9.json.gz",
+        "siaps_c5_public_2025Q1_PI_9bb1dbed52c7.json.gz",
+        "siaps_c5_public_2025Q1_PR_8817e89c7fc9.json.gz",
+        "siaps_c5_public_2025Q1_RJ_c61a0b65f885.json.gz",
+        "siaps_c5_public_2025Q1_RN_8638cc534c96.json.gz",
+        "siaps_c5_public_2025Q1_RO_148d284c5065.json.gz",
+        "siaps_c5_public_2025Q1_RR_790bfacbb1b4.json.gz",
+        "siaps_c5_public_2025Q1_RS_a8ccb1226530.json.gz",
+        "siaps_c5_public_2025Q1_SC_202c95e59630.json.gz",
+        "siaps_c5_public_2025Q1_SE_3c0f61f8d4b4.json.gz",
+        "siaps_c5_public_2025Q1_SP_12b459d97291.json.gz",
+        "siaps_c5_public_2025Q1_TO_de75e2f842ee.json.gz"
+      ]
+    },
+    {
+      "quadrimester": "2025Q2",
+      "states_requested": 27,
+      "states_responded": 27,
+      "states_with_c5_records": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "states_without_c5_records": [],
+      "municipalities_with_c5": 5569,
+      "c5_aggregate_rows": 6612,
+      "normalized_rows": 26448,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "classification_team_totals": {
+        "Ótimo": 20500,
+        "Bom": 33359,
+        "Suficiente": 3915,
+        "Regular": 2713
+      },
+      "raw_file_count": 27,
+      "raw_files": [
+        "siaps_c5_public_2025Q2_AC_e4f099276597.json.gz",
+        "siaps_c5_public_2025Q2_AL_7d18eb7ffee0.json.gz",
+        "siaps_c5_public_2025Q2_AM_b178aedb89fa.json.gz",
+        "siaps_c5_public_2025Q2_AP_a105eb51058e.json.gz",
+        "siaps_c5_public_2025Q2_BA_30ce967d6ee2.json.gz",
+        "siaps_c5_public_2025Q2_CE_4ccf991d154f.json.gz",
+        "siaps_c5_public_2025Q2_DF_2daf7101d21a.json.gz",
+        "siaps_c5_public_2025Q2_ES_dd3f2f8e5edb.json.gz",
+        "siaps_c5_public_2025Q2_GO_0664460ef315.json.gz",
+        "siaps_c5_public_2025Q2_MA_74c01d5565ee.json.gz",
+        "siaps_c5_public_2025Q2_MG_10ce0dafd3ef.json.gz",
+        "siaps_c5_public_2025Q2_MS_3ded2aa5a355.json.gz",
+        "siaps_c5_public_2025Q2_MT_e87f2496d299.json.gz",
+        "siaps_c5_public_2025Q2_PA_cbcdbc897b7a.json.gz",
+        "siaps_c5_public_2025Q2_PB_e1e0d1d99c74.json.gz",
+        "siaps_c5_public_2025Q2_PE_3dbc2971c3f2.json.gz",
+        "siaps_c5_public_2025Q2_PI_2e15ed7bf73a.json.gz",
+        "siaps_c5_public_2025Q2_PR_f6f0b1be083e.json.gz",
+        "siaps_c5_public_2025Q2_RJ_f8677fba4163.json.gz",
+        "siaps_c5_public_2025Q2_RN_4be7a6f57094.json.gz",
+        "siaps_c5_public_2025Q2_RO_293a20f04326.json.gz",
+        "siaps_c5_public_2025Q2_RR_99e5d7e44cb4.json.gz",
+        "siaps_c5_public_2025Q2_RS_05fe7d43ef77.json.gz",
+        "siaps_c5_public_2025Q2_SC_d1657cdd4946.json.gz",
+        "siaps_c5_public_2025Q2_SE_dcb43747d03d.json.gz",
+        "siaps_c5_public_2025Q2_SP_92796d529a5b.json.gz",
+        "siaps_c5_public_2025Q2_TO_94a368b1b13d.json.gz"
+      ]
+    },
+    {
+      "quadrimester": "2025Q3",
+      "states_requested": 27,
+      "states_responded": 27,
+      "states_with_c5_records": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "states_without_c5_records": [],
+      "municipalities_with_c5": 5568,
+      "c5_aggregate_rows": 6616,
+      "normalized_rows": 26464,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "classification_team_totals": {
+        "Ótimo": 26790,
+        "Bom": 29229,
+        "Suficiente": 2469,
+        "Regular": 2332
+      },
+      "raw_file_count": 27,
+      "raw_files": [
+        "siaps_c5_public_2025Q3_AC_a41165a2b396.json.gz",
+        "siaps_c5_public_2025Q3_AL_14a69a57992c.json.gz",
+        "siaps_c5_public_2025Q3_AM_be8eb6e94a96.json.gz",
+        "siaps_c5_public_2025Q3_AP_ef17f84ea68b.json.gz",
+        "siaps_c5_public_2025Q3_BA_69a05bffdf82.json.gz",
+        "siaps_c5_public_2025Q3_CE_20b84798cf26.json.gz",
+        "siaps_c5_public_2025Q3_DF_fff97cf61719.json.gz",
+        "siaps_c5_public_2025Q3_ES_ffff88766468.json.gz",
+        "siaps_c5_public_2025Q3_GO_689404aab4e0.json.gz",
+        "siaps_c5_public_2025Q3_MA_7cb395f72f8f.json.gz",
+        "siaps_c5_public_2025Q3_MG_7481df416962.json.gz",
+        "siaps_c5_public_2025Q3_MS_5bd1baf87056.json.gz",
+        "siaps_c5_public_2025Q3_MT_ca34a2ef4905.json.gz",
+        "siaps_c5_public_2025Q3_PA_e6cf2203818a.json.gz",
+        "siaps_c5_public_2025Q3_PB_37788d86337f.json.gz",
+        "siaps_c5_public_2025Q3_PE_d28679e1b94a.json.gz",
+        "siaps_c5_public_2025Q3_PI_c3b521d4782c.json.gz",
+        "siaps_c5_public_2025Q3_PR_1d10836b4f7a.json.gz",
+        "siaps_c5_public_2025Q3_RJ_4f130c5cd8fd.json.gz",
+        "siaps_c5_public_2025Q3_RN_f13d5226ca0b.json.gz",
+        "siaps_c5_public_2025Q3_RO_ca1ba539aded.json.gz",
+        "siaps_c5_public_2025Q3_RR_e1d2e95d33a5.json.gz",
+        "siaps_c5_public_2025Q3_RS_70a8e6ccf857.json.gz",
+        "siaps_c5_public_2025Q3_SC_3cbba353f13c.json.gz",
+        "siaps_c5_public_2025Q3_SE_7d6ac9800d4f.json.gz",
+        "siaps_c5_public_2025Q3_SP_9149e5c43bcb.json.gz",
+        "siaps_c5_public_2025Q3_TO_d7ef44737151.json.gz"
+      ]
+    },
+    {
+      "quadrimester": "2026Q1",
+      "states_requested": 27,
+      "states_responded": 27,
+      "states_with_c5_records": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "states_without_c5_records": [],
+      "municipalities_with_c5": 5570,
+      "c5_aggregate_rows": 6615,
+      "normalized_rows": 26460,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "classification_team_totals": {
+        "Ótimo": 29092,
+        "Bom": 28040,
+        "Suficiente": 1861,
+        "Regular": 1753
+      },
+      "raw_file_count": 27,
+      "raw_files": [
+        "siaps_c5_public_2026Q1_AC_4a05dc77be52.json.gz",
+        "siaps_c5_public_2026Q1_AL_302c363bb168.json.gz",
+        "siaps_c5_public_2026Q1_AM_6544f95a07d1.json.gz",
+        "siaps_c5_public_2026Q1_AP_193aa103a85a.json.gz",
+        "siaps_c5_public_2026Q1_BA_c056a2d63d89.json.gz",
+        "siaps_c5_public_2026Q1_CE_080a5dbac7c7.json.gz",
+        "siaps_c5_public_2026Q1_DF_9af132061cb1.json.gz",
+        "siaps_c5_public_2026Q1_ES_a00bd85fca6c.json.gz",
+        "siaps_c5_public_2026Q1_GO_fc4e6fb44049.json.gz",
+        "siaps_c5_public_2026Q1_MA_599668242085.json.gz",
+        "siaps_c5_public_2026Q1_MG_96efbde59f0d.json.gz",
+        "siaps_c5_public_2026Q1_MS_e03f5dcd0a2b.json.gz",
+        "siaps_c5_public_2026Q1_MT_5d9119bcdb30.json.gz",
+        "siaps_c5_public_2026Q1_PA_f5e93e3e3674.json.gz",
+        "siaps_c5_public_2026Q1_PB_79f19b3e9faa.json.gz",
+        "siaps_c5_public_2026Q1_PE_caa4a980e92e.json.gz",
+        "siaps_c5_public_2026Q1_PI_4949cc2e9131.json.gz",
+        "siaps_c5_public_2026Q1_PR_a0527ff8252f.json.gz",
+        "siaps_c5_public_2026Q1_RJ_d346196ffeed.json.gz",
+        "siaps_c5_public_2026Q1_RN_b45718329806.json.gz",
+        "siaps_c5_public_2026Q1_RO_2f9681eb44cb.json.gz",
+        "siaps_c5_public_2026Q1_RR_2a338f17e110.json.gz",
+        "siaps_c5_public_2026Q1_RS_4a9ce0ef9e59.json.gz",
+        "siaps_c5_public_2026Q1_SC_3a70579552cd.json.gz",
+        "siaps_c5_public_2026Q1_SE_30e35c4b14ad.json.gz",
+        "siaps_c5_public_2026Q1_SP_18074c751219.json.gz",
+        "siaps_c5_public_2026Q1_TO_89ffdde43710.json.gz"
+      ]
+    },
+    {
+      "quadrimester": "2026Q2",
+      "states_requested": 27,
+      "states_responded": 27,
+      "states_with_c5_records": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "states_without_c5_records": [],
+      "municipalities_with_c5": 5569,
+      "c5_aggregate_rows": 6609,
+      "normalized_rows": 26436,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "classification_team_totals": {
+        "Ótimo": 32643,
+        "Bom": 25399,
+        "Suficiente": 1435,
+        "Regular": 1221
+      },
+      "raw_file_count": 27,
+      "raw_files": [
+        "siaps_c5_public_2026Q2_AC_5b23fb9d742b.json.gz",
+        "siaps_c5_public_2026Q2_AL_706c9ae195fa.json.gz",
+        "siaps_c5_public_2026Q2_AM_67320513a48b.json.gz",
+        "siaps_c5_public_2026Q2_AP_876c3dc7a7a5.json.gz",
+        "siaps_c5_public_2026Q2_BA_5f6ecece87df.json.gz",
+        "siaps_c5_public_2026Q2_CE_f807901923f0.json.gz",
+        "siaps_c5_public_2026Q2_DF_6a204317e22b.json.gz",
+        "siaps_c5_public_2026Q2_ES_6138830b5529.json.gz",
+        "siaps_c5_public_2026Q2_GO_f7316f5aee15.json.gz",
+        "siaps_c5_public_2026Q2_MA_7d402c0ac2d6.json.gz",
+        "siaps_c5_public_2026Q2_MG_186a1477c424.json.gz",
+        "siaps_c5_public_2026Q2_MS_d80662e12c10.json.gz",
+        "siaps_c5_public_2026Q2_MT_5e6579013ff6.json.gz",
+        "siaps_c5_public_2026Q2_PA_41f970f931ea.json.gz",
+        "siaps_c5_public_2026Q2_PB_67ef3ce1b620.json.gz",
+        "siaps_c5_public_2026Q2_PE_36e2a8ce7ba9.json.gz",
+        "siaps_c5_public_2026Q2_PI_45be8b6e56f1.json.gz",
+        "siaps_c5_public_2026Q2_PR_90f5a8da0a4f.json.gz",
+        "siaps_c5_public_2026Q2_RJ_f164b76bc3a2.json.gz",
+        "siaps_c5_public_2026Q2_RN_d4ed441ffb23.json.gz",
+        "siaps_c5_public_2026Q2_RO_fdc173fbe9cd.json.gz",
+        "siaps_c5_public_2026Q2_RR_c6c8912400d3.json.gz",
+        "siaps_c5_public_2026Q2_RS_96a107c1511b.json.gz",
+        "siaps_c5_public_2026Q2_SC_10eacb5acd3a.json.gz",
+        "siaps_c5_public_2026Q2_SE_a83d252fd748.json.gz",
+        "siaps_c5_public_2026Q2_SP_cbba5d684295.json.gz",
+        "siaps_c5_public_2026Q2_TO_dd597aac32a5.json.gz"
+      ]
+    }
+  ],
+  "state_requests": [
+    {
+      "quadrimester": "2025Q1",
+      "uf": "AC",
+      "http_status": 200,
+      "response_bytes": 226858,
+      "c5_rows": 29,
+      "municipalities_with_c5": 22,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 60,
+        "Bom": 166,
+        "Suficiente": 28,
+        "Regular": 23
+      },
+      "raw_file": "siaps_c5_public_2025Q1_AC_8bc29bc26baf.json.gz",
+      "raw_content_sha256": "13c0f99526e4ea5e324919efae1eede099bcbc7f2159ba26dc38cef5a54102e0",
+      "raw_gzip_sha256": "8bc29bc26baf84fecc65afb52c09aca8794da621d18bcad7f917b87dcbd61e98",
+      "raw_uncompressed_bytes": 9275,
+      "raw_compressed_bytes": 938
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "AL",
+      "http_status": 200,
+      "response_bytes": 761186,
+      "c5_rows": 113,
+      "municipalities_with_c5": 102,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 462,
+        "Bom": 618,
+        "Suficiente": 26,
+        "Regular": 9
+      },
+      "raw_file": "siaps_c5_public_2025Q1_AL_568c8507808c.json.gz",
+      "raw_content_sha256": "40fba17db3d6982ce4ec8c004227c6e0cfa11657757c84d597696f5f0781bc19",
+      "raw_gzip_sha256": "568c8507808cb48088a6a7376ef05f78257385368ef0fe97192aeba448b886dc",
+      "raw_uncompressed_bytes": 34903,
+      "raw_compressed_bytes": 2252
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "AM",
+      "http_status": 200,
+      "response_bytes": 593575,
+      "c5_rows": 67,
+      "municipalities_with_c5": 62,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 595,
+        "Bom": 280,
+        "Suficiente": 3,
+        "Regular": 133
+      },
+      "raw_file": "siaps_c5_public_2025Q1_AM_8e49845a5811.json.gz",
+      "raw_content_sha256": "62f108d097fa67ed268c588f17d8e408337e644fc2dade3e688b5572f3025296",
+      "raw_gzip_sha256": "8e49845a58118e972077fd28c3fed1b40884922c39962d9a1d8a9d7ab8c968d2",
+      "raw_uncompressed_bytes": 20725,
+      "raw_compressed_bytes": 1509
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "AP",
+      "http_status": 200,
+      "response_bytes": 155758,
+      "c5_rows": 20,
+      "municipalities_with_c5": 16,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 107,
+        "Bom": 137,
+        "Suficiente": 6,
+        "Regular": 18
+      },
+      "raw_file": "siaps_c5_public_2025Q1_AP_60f49c19bee9.json.gz",
+      "raw_content_sha256": "fc66daf6a1b620fa6620cca73dc3123efe40fa03efbed2a8191fa7bb56b68f89",
+      "raw_gzip_sha256": "60f49c19bee975c0cdeb70ef3f90384a3a5b955b9bd8b79135a3047054b46c54",
+      "raw_uncompressed_bytes": 6521,
+      "raw_compressed_bytes": 770
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "BA",
+      "http_status": 200,
+      "response_bytes": 3092166,
+      "c5_rows": 474,
+      "municipalities_with_c5": 417,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1007,
+        "Bom": 3258,
+        "Suficiente": 338,
+        "Regular": 98
+      },
+      "raw_file": "siaps_c5_public_2025Q1_BA_b1bfe43e3dfc.json.gz",
+      "raw_content_sha256": "0b7c062ab4a4b9233e49a00e09695b78c0f0cbf6e81271433432cc7d5ec484cd",
+      "raw_gzip_sha256": "b1bfe43e3dfc01696eff0bfa971efa0f7d730e9564a5bd9fcc00f32e80a1ef12",
+      "raw_uncompressed_bytes": 144159,
+      "raw_compressed_bytes": 7571
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "CE",
+      "http_status": 200,
+      "response_bytes": 1390086,
+      "c5_rows": 207,
+      "municipalities_with_c5": 184,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1118,
+        "Bom": 1979,
+        "Suficiente": 64,
+        "Regular": 27
+      },
+      "raw_file": "siaps_c5_public_2025Q1_CE_0d61a5427e51.json.gz",
+      "raw_content_sha256": "65b38439b18785d89f0f65a50ecc95a3223398c1d34863b19d4e2ea7a89f6cf6",
+      "raw_gzip_sha256": "0d61a5427e5167ad56ee9662912998e6ebc21b1b7ad30c50c38d895979d9309b",
+      "raw_uncompressed_bytes": 62932,
+      "raw_compressed_bytes": 3454
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "DF",
+      "http_status": 200,
+      "response_bytes": 27926,
+      "c5_rows": 1,
+      "municipalities_with_c5": 1,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 8,
+        "Bom": 524,
+        "Suficiente": 107,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2025Q1_DF_3940ba001e68.json.gz",
+      "raw_content_sha256": "59bbd9b00135bb317807cea5a3c3be1f4731f75ad1e994c7ae97dc91ef2f6388",
+      "raw_gzip_sha256": "3940ba001e682ac254d4844ad2d5c4bc36f5ee10e46607111d768f181480bbe3",
+      "raw_uncompressed_bytes": 764,
+      "raw_compressed_bytes": 432
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "ES",
+      "http_status": 200,
+      "response_bytes": 628327,
+      "c5_rows": 98,
+      "municipalities_with_c5": 78,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 407,
+        "Bom": 709,
+        "Suficiente": 50,
+        "Regular": 41
+      },
+      "raw_file": "siaps_c5_public_2025Q1_ES_52984b8af96d.json.gz",
+      "raw_content_sha256": "a93851094792743bd030b2b004775fd6c6bfc97c70fc4e0ff65f8fe2c7e46c36",
+      "raw_gzip_sha256": "52984b8af96ddd6825d0a189e95dbeff2cd385a3d2520279a918f0e96402fde3",
+      "raw_uncompressed_bytes": 30279,
+      "raw_compressed_bytes": 2000
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "GO",
+      "http_status": 200,
+      "response_bytes": 1879976,
+      "c5_rows": 275,
+      "municipalities_with_c5": 246,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 424,
+        "Bom": 1358,
+        "Suficiente": 68,
+        "Regular": 82
+      },
+      "raw_file": "siaps_c5_public_2025Q1_GO_492c4e505a89.json.gz",
+      "raw_content_sha256": "30df83e912579c484a013715ec5fcd1fabc4e18eeede71a1e0e6ffb03e0e7a05",
+      "raw_gzip_sha256": "492c4e505a898542bf21fd497d0a496cd8a72d5306f7f027284ace2e7c619c9a",
+      "raw_uncompressed_bytes": 84221,
+      "raw_compressed_bytes": 4318
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "MA",
+      "http_status": 200,
+      "response_bytes": 1703153,
+      "c5_rows": 240,
+      "municipalities_with_c5": 216,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 802,
+        "Bom": 1716,
+        "Suficiente": 160,
+        "Regular": 24
+      },
+      "raw_file": "siaps_c5_public_2025Q1_MA_cc24ca34e742.json.gz",
+      "raw_content_sha256": "3d1aafb7673c3fad170183f36f27e937edb1e121281aaf3861b0c4201a46a800",
+      "raw_gzip_sha256": "cc24ca34e74256dc01fc4d88ed676d480fedeb00598212f9286f18db16609e6a",
+      "raw_uncompressed_bytes": 74051,
+      "raw_compressed_bytes": 4333
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "MG",
+      "http_status": 200,
+      "response_bytes": 6304798,
+      "c5_rows": 965,
+      "municipalities_with_c5": 853,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2480,
+        "Bom": 3515,
+        "Suficiente": 675,
+        "Regular": 217
+      },
+      "raw_file": "siaps_c5_public_2025Q1_MG_ba2a79fea864.json.gz",
+      "raw_content_sha256": "b4256321592b7603e08b9b7c8b65907ee2b4239076fdd33d3beaf2b92db04586",
+      "raw_gzip_sha256": "ba2a79fea864d964b9ac6b0b0fdd2068175b00f395b3aaacef0a18c93f35854e",
+      "raw_uncompressed_bytes": 294190,
+      "raw_compressed_bytes": 14528
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "MS",
+      "http_status": 200,
+      "response_bytes": 630324,
+      "c5_rows": 96,
+      "municipalities_with_c5": 79,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 356,
+        "Bom": 435,
+        "Suficiente": 3,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2025Q1_MS_d00a25c62438.json.gz",
+      "raw_content_sha256": "0b5b73ba112dcf5bab809b89e94bc277aaed8b1756397d70e6db725ff5b4dd38",
+      "raw_gzip_sha256": "d00a25c62438e71b447d2cb653244b59dbf12af965a02be5996c8f2b4d040489",
+      "raw_uncompressed_bytes": 29580,
+      "raw_compressed_bytes": 1862
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "MT",
+      "http_status": 200,
+      "response_bytes": 1039361,
+      "c5_rows": 160,
+      "municipalities_with_c5": 141,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 410,
+        "Bom": 605,
+        "Suficiente": 12,
+        "Regular": 11
+      },
+      "raw_file": "siaps_c5_public_2025Q1_MT_77bd8c1b29f6.json.gz",
+      "raw_content_sha256": "984e2765c99711fc647ed071bbc130559895e586c8dcc98bf93fcf8dc455b527",
+      "raw_gzip_sha256": "77bd8c1b29f63a1409eeea00f7caa7f45ecf34208a849d1ddd412629961c8f35",
+      "raw_uncompressed_bytes": 49294,
+      "raw_compressed_bytes": 2866
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "PA",
+      "http_status": 200,
+      "response_bytes": 1274338,
+      "c5_rows": 171,
+      "municipalities_with_c5": 143,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 970,
+        "Bom": 1108,
+        "Suficiente": 153,
+        "Regular": 93
+      },
+      "raw_file": "siaps_c5_public_2025Q1_PA_ffbef3e6039d.json.gz",
+      "raw_content_sha256": "f0489fc6bbd918dbb24835f10d36fd5a5824dfd9a4b1ae580e3d3ac31c5f0642",
+      "raw_gzip_sha256": "ffbef3e6039dcb9ddf6989bb3d91aaee4b3f7e1e912513dcc506a8f9791d7e71",
+      "raw_uncompressed_bytes": 52576,
+      "raw_compressed_bytes": 3089
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "PB",
+      "http_status": 200,
+      "response_bytes": 1599831,
+      "c5_rows": 227,
+      "municipalities_with_c5": 223,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 316,
+        "Bom": 1101,
+        "Suficiente": 228,
+        "Regular": 21
+      },
+      "raw_file": "siaps_c5_public_2025Q1_PB_9886d9d235af.json.gz",
+      "raw_content_sha256": "e13d7c83af2a4d50ec417177b6ddc37cef1ce347d277d8a1269037f3cdd879f5",
+      "raw_gzip_sha256": "9886d9d235af19a32bca2b3ad6c7a671e3079cfc614e4f8d8cb981481e699fcb",
+      "raw_uncompressed_bytes": 69364,
+      "raw_compressed_bytes": 3772
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "PE",
+      "http_status": 200,
+      "response_bytes": 1472821,
+      "c5_rows": 223,
+      "municipalities_with_c5": 185,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 365,
+        "Bom": 1998,
+        "Suficiente": 544,
+        "Regular": 67
+      },
+      "raw_file": "siaps_c5_public_2025Q1_PE_3eaddcb460e9.json.gz",
+      "raw_content_sha256": "40c2d7400b255fc4eff9cd1135089e5847ad209c25198a9e94ac3ecef861ad36",
+      "raw_gzip_sha256": "3eaddcb460e967049a44bcf6698e63a5c192ee314a60caeada384d807b91416f",
+      "raw_uncompressed_bytes": 67996,
+      "raw_compressed_bytes": 3762
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "PI",
+      "http_status": 200,
+      "response_bytes": 1621420,
+      "c5_rows": 226,
+      "municipalities_with_c5": 224,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 308,
+        "Bom": 1024,
+        "Suficiente": 69,
+        "Regular": 3
+      },
+      "raw_file": "siaps_c5_public_2025Q1_PI_9bb1dbed52c7.json.gz",
+      "raw_content_sha256": "4df670109f7e80e81e87d2d42a191a3c7e769fe0ea79909fd56acffd60461298",
+      "raw_gzip_sha256": "9bb1dbed52c73ec03bd23b2e4cb871acc93cad990c168074c2af578642265869",
+      "raw_uncompressed_bytes": 69924,
+      "raw_compressed_bytes": 3910
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "PR",
+      "http_status": 200,
+      "response_bytes": 2867650,
+      "c5_rows": 493,
+      "municipalities_with_c5": 399,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1202,
+        "Bom": 1550,
+        "Suficiente": 94,
+        "Regular": 483
+      },
+      "raw_file": "siaps_c5_public_2025Q1_PR_8817e89c7fc9.json.gz",
+      "raw_content_sha256": "c744d583c8e63c365427bb2509be305025750aade5e087f5acf89fa875b5a4cb",
+      "raw_gzip_sha256": "8817e89c7fc96b82a59ad0ea68288669b422eb54ebbe53154c8c6724c0a4bd7e",
+      "raw_uncompressed_bytes": 150562,
+      "raw_compressed_bytes": 7591
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "RJ",
+      "http_status": 200,
+      "response_bytes": 800169,
+      "c5_rows": 123,
+      "municipalities_with_c5": 92,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 811,
+        "Bom": 2457,
+        "Suficiente": 300,
+        "Regular": 335
+      },
+      "raw_file": "siaps_c5_public_2025Q1_RJ_c61a0b65f885.json.gz",
+      "raw_content_sha256": "63d148459b893ce24f075d9c9af666f765686ed5eec6864d695c4ce17a3e51cc",
+      "raw_gzip_sha256": "c61a0b65f8854125d6eaab90d04253878b3b973f9386eeba4df353216235ee46",
+      "raw_uncompressed_bytes": 37936,
+      "raw_compressed_bytes": 2476
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "RN",
+      "http_status": 200,
+      "response_bytes": 1232022,
+      "c5_rows": 173,
+      "municipalities_with_c5": 167,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 217,
+        "Bom": 868,
+        "Suficiente": 126,
+        "Regular": 38
+      },
+      "raw_file": "siaps_c5_public_2025Q1_RN_8638cc534c96.json.gz",
+      "raw_content_sha256": "88dd923fbacaf00453c91af0adab2d69f588b58d6777bced93bb7115905ef253",
+      "raw_gzip_sha256": "8638cc534c962651cc995b1b950c551d1d73b1a634cc938a3922a3ffff270417",
+      "raw_uncompressed_bytes": 53100,
+      "raw_compressed_bytes": 3144
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "RO",
+      "http_status": 200,
+      "response_bytes": 372234,
+      "c5_rows": 59,
+      "municipalities_with_c5": 52,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 104,
+        "Bom": 325,
+        "Suficiente": 10,
+        "Regular": 18
+      },
+      "raw_file": "siaps_c5_public_2025Q1_RO_148d284c5065.json.gz",
+      "raw_content_sha256": "4b06912387794287e439c236ba327f111b6abed3253c565a0f23879b3de6ec9e",
+      "raw_gzip_sha256": "148d284c5065a937cbcb591989654461e7d8e9a5303de6f9172b8ca904eb67a3",
+      "raw_uncompressed_bytes": 18528,
+      "raw_compressed_bytes": 1440
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "RR",
+      "http_status": 200,
+      "response_bytes": 130070,
+      "c5_rows": 15,
+      "municipalities_with_c5": 15,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 58,
+        "Bom": 162,
+        "Suficiente": 25,
+        "Regular": 1
+      },
+      "raw_file": "siaps_c5_public_2025Q1_RR_790bfacbb1b4.json.gz",
+      "raw_content_sha256": "30b79373b556c9ce228422cc300a03ead92897ecaa6724fc5d525f94691e48ec",
+      "raw_gzip_sha256": "790bfacbb1b46bdb0ff5175736f61415e6d2fa0bacdb74cac7de6e9d44ef5016",
+      "raw_uncompressed_bytes": 4982,
+      "raw_compressed_bytes": 703
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "RS",
+      "http_status": 200,
+      "response_bytes": 3774157,
+      "c5_rows": 625,
+      "municipalities_with_c5": 496,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 863,
+        "Bom": 1743,
+        "Suficiente": 293,
+        "Regular": 349
+      },
+      "raw_file": "siaps_c5_public_2025Q1_RS_a8ccb1226530.json.gz",
+      "raw_content_sha256": "e17db3a2e33fe3c41755de658103cb0fa4ac532f377ec5c45e21e0e6b9493d82",
+      "raw_gzip_sha256": "a8ccb122653040b07eab24d6b15b021fcb0fc52329ad718becf75b1452f043cb",
+      "raw_uncompressed_bytes": 190639,
+      "raw_compressed_bytes": 9536
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "SC",
+      "http_status": 200,
+      "response_bytes": 2205329,
+      "c5_rows": 348,
+      "municipalities_with_c5": 295,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1007,
+        "Bom": 1270,
+        "Suficiente": 172,
+        "Regular": 132
+      },
+      "raw_file": "siaps_c5_public_2025Q1_SC_202c95e59630.json.gz",
+      "raw_content_sha256": "7ede4ff938e65f18eba88cfdd35e302d3fd4f3375a6f53ac6d824dd6b03e09f1",
+      "raw_gzip_sha256": "202c95e5963094a6922ccb4cd8cdb96c736cf06b1662ef700869e148692d4729",
+      "raw_uncompressed_bytes": 106116,
+      "raw_compressed_bytes": 5488
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "SE",
+      "http_status": 200,
+      "response_bytes": 579743,
+      "c5_rows": 87,
+      "municipalities_with_c5": 75,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 175,
+        "Bom": 517,
+        "Suficiente": 85,
+        "Regular": 7
+      },
+      "raw_file": "siaps_c5_public_2025Q1_SE_3c0f61f8d4b4.json.gz",
+      "raw_content_sha256": "de51f65ad196f4f8e0ffaf780a2bc80853a78f5e5ca5a487fd4ad0b11c3d8d87",
+      "raw_gzip_sha256": "3c0f61f8d4b421119c67e2e7d2b09c24b6b09328708fc5633bf3cbc3b3312d56",
+      "raw_uncompressed_bytes": 26966,
+      "raw_compressed_bytes": 1812
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "SP",
+      "http_status": 200,
+      "response_bytes": 5207364,
+      "c5_rows": 950,
+      "municipalities_with_c5": 645,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2686,
+        "Bom": 4789,
+        "Suficiente": 1003,
+        "Regular": 1203
+      },
+      "raw_file": "siaps_c5_public_2025Q1_SP_12b459d97291.json.gz",
+      "raw_content_sha256": "25d29f1fc8c6e1d19e942804d2ed92c13a1a4e3604de0676687973179d1e299c",
+      "raw_gzip_sha256": "12b459d9729121a4f496651550ae331fb57b31c967796ab3556ed4ba3fb79366",
+      "raw_uncompressed_bytes": 288497,
+      "raw_compressed_bytes": 14215
+    },
+    {
+      "quadrimester": "2025Q1",
+      "uf": "TO",
+      "http_status": 200,
+      "response_bytes": 970312,
+      "c5_rows": 147,
+      "municipalities_with_c5": 139,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 326,
+        "Bom": 300,
+        "Suficiente": 2,
+        "Regular": 11
+      },
+      "raw_file": "siaps_c5_public_2025Q1_TO_de75e2f842ee.json.gz",
+      "raw_content_sha256": "94895d8f3c40d331f3d9f278ad4f87c0496fbc30622884aa4fbc44071349cccc",
+      "raw_gzip_sha256": "de75e2f842ee5fad7ce8ba554da97a3846f4875f134ba164d5abda5ebfdaf775",
+      "raw_uncompressed_bytes": 45471,
+      "raw_compressed_bytes": 2503
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "AC",
+      "http_status": 200,
+      "response_bytes": 227628,
+      "c5_rows": 29,
+      "municipalities_with_c5": 22,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 73,
+        "Bom": 153,
+        "Suficiente": 31,
+        "Regular": 19
+      },
+      "raw_file": "siaps_c5_public_2025Q2_AC_e4f099276597.json.gz",
+      "raw_content_sha256": "bc8ed4d768b9e3c2cf2c7255a95e0da9e11c930495f9ada09bd3bf72da703d94",
+      "raw_gzip_sha256": "e4f099276597dd21f928ed648dbd366a735c30245f140f1fded92a5a1ae1d8c4",
+      "raw_uncompressed_bytes": 9275,
+      "raw_compressed_bytes": 937
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "AL",
+      "http_status": 200,
+      "response_bytes": 758286,
+      "c5_rows": 111,
+      "municipalities_with_c5": 102,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 511,
+        "Bom": 585,
+        "Suficiente": 13,
+        "Regular": 9
+      },
+      "raw_file": "siaps_c5_public_2025Q2_AL_7d18eb7ffee0.json.gz",
+      "raw_content_sha256": "67db01a8704842cd208f8554dcba2dd97052d3b9f8fd7e7d7202c02083d77a87",
+      "raw_gzip_sha256": "7d18eb7ffee0852c99cfd5c942321a08f92f21ddf42f7af5ad65b07ae1e5cabc",
+      "raw_uncompressed_bytes": 34289,
+      "raw_compressed_bytes": 2238
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "AM",
+      "http_status": 200,
+      "response_bytes": 598488,
+      "c5_rows": 67,
+      "municipalities_with_c5": 62,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 640,
+        "Bom": 276,
+        "Suficiente": 1,
+        "Regular": 105
+      },
+      "raw_file": "siaps_c5_public_2025Q2_AM_b178aedb89fa.json.gz",
+      "raw_content_sha256": "2480a41a0e6cc45f1732d552929891b2c540cbb2d4790d753980283f2e2d3842",
+      "raw_gzip_sha256": "b178aedb89faa48e493fb148a9a472e21b3a1c005846aeb312794eba9e174022",
+      "raw_uncompressed_bytes": 20722,
+      "raw_compressed_bytes": 1493
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "AP",
+      "http_status": 200,
+      "response_bytes": 153554,
+      "c5_rows": 20,
+      "municipalities_with_c5": 16,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 116,
+        "Bom": 133,
+        "Suficiente": 2,
+        "Regular": 18
+      },
+      "raw_file": "siaps_c5_public_2025Q2_AP_a105eb51058e.json.gz",
+      "raw_content_sha256": "da977accdde5d3ba92188860cea5000949f867d03657bb0c6b355da3daa7b6a7",
+      "raw_gzip_sha256": "a105eb51058efcf5a5e12e63aa2281c105fba203dadc763051d1210083ff95dd",
+      "raw_uncompressed_bytes": 6520,
+      "raw_compressed_bytes": 765
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "BA",
+      "http_status": 200,
+      "response_bytes": 3100706,
+      "c5_rows": 471,
+      "municipalities_with_c5": 417,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1104,
+        "Bom": 3267,
+        "Suficiente": 250,
+        "Regular": 95
+      },
+      "raw_file": "siaps_c5_public_2025Q2_BA_30ce967d6ee2.json.gz",
+      "raw_content_sha256": "38f94f2e1a33d022c66677f6569e925b12d8b9e9263376b8aeb3a7836874d96d",
+      "raw_gzip_sha256": "30ce967d6ee224394e2ea508ea792c4f4f2fbd20ffb6d12c012fe76ea940fe0f",
+      "raw_uncompressed_bytes": 143257,
+      "raw_compressed_bytes": 7487
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "CE",
+      "http_status": 200,
+      "response_bytes": 1399331,
+      "c5_rows": 207,
+      "municipalities_with_c5": 184,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1317,
+        "Bom": 1813,
+        "Suficiente": 40,
+        "Regular": 24
+      },
+      "raw_file": "siaps_c5_public_2025Q2_CE_4ccf991d154f.json.gz",
+      "raw_content_sha256": "56829a5e272e7e8611c43d6281a5cd944a460f0f751270ea520efc01144af643",
+      "raw_gzip_sha256": "4ccf991d154f2bf7fcba6a10432e181ce5e773482b224462010d95e7906f9985",
+      "raw_uncompressed_bytes": 62937,
+      "raw_compressed_bytes": 3386
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "DF",
+      "http_status": 200,
+      "response_bytes": 27924,
+      "c5_rows": 1,
+      "municipalities_with_c5": 1,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 8,
+        "Bom": 553,
+        "Suficiente": 82,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2025Q2_DF_2daf7101d21a.json.gz",
+      "raw_content_sha256": "e0d15d524497e3c9b9a42ce7967dbab4a389eaefb2a5f49e80d0c497282e62e6",
+      "raw_gzip_sha256": "2daf7101d21a158fc19e65179662fc7568853948de931c25649d9b8afc711fb3",
+      "raw_uncompressed_bytes": 763,
+      "raw_compressed_bytes": 431
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "ES",
+      "http_status": 200,
+      "response_bytes": 629495,
+      "c5_rows": 100,
+      "municipalities_with_c5": 78,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 404,
+        "Bom": 719,
+        "Suficiente": 53,
+        "Regular": 40
+      },
+      "raw_file": "siaps_c5_public_2025Q2_ES_dd3f2f8e5edb.json.gz",
+      "raw_content_sha256": "1e5f439f6b8f449a28917bdae0f83c3f769764f9733f04f468b400724c6dc594",
+      "raw_gzip_sha256": "dd3f2f8e5edbec9cd2c921a80c193658093ab9ee8f200eb1a6c1ffed8cf45ab9",
+      "raw_uncompressed_bytes": 30896,
+      "raw_compressed_bytes": 2022
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "GO",
+      "http_status": 200,
+      "response_bytes": 1904258,
+      "c5_rows": 277,
+      "municipalities_with_c5": 246,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 479,
+        "Bom": 1331,
+        "Suficiente": 54,
+        "Regular": 75
+      },
+      "raw_file": "siaps_c5_public_2025Q2_GO_0664460ef315.json.gz",
+      "raw_content_sha256": "f3ff976b00e84c8f499805084088b2df03edf7f78d9c6804cd441effd2c56f9a",
+      "raw_gzip_sha256": "0664460ef315b038f4c212f23841053d47620e128eb87f9a726d0bb842965d3e",
+      "raw_uncompressed_bytes": 84835,
+      "raw_compressed_bytes": 4375
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "MA",
+      "http_status": 200,
+      "response_bytes": 1719206,
+      "c5_rows": 241,
+      "municipalities_with_c5": 217,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1046,
+        "Bom": 1569,
+        "Suficiente": 74,
+        "Regular": 23
+      },
+      "raw_file": "siaps_c5_public_2025Q2_MA_74c01d5565ee.json.gz",
+      "raw_content_sha256": "f96a8dc98a0140abd295dae29c8987b758bea6ea9858d744f333f02eff27e041",
+      "raw_gzip_sha256": "74c01d5565eef41b99c62c87f1f52a3ae1419b13364fbb067cd09fd353b3f6c7",
+      "raw_uncompressed_bytes": 74359,
+      "raw_compressed_bytes": 4282
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "MG",
+      "http_status": 200,
+      "response_bytes": 6385752,
+      "c5_rows": 963,
+      "municipalities_with_c5": 853,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2701,
+        "Bom": 3423,
+        "Suficiente": 596,
+        "Regular": 173
+      },
+      "raw_file": "siaps_c5_public_2025Q2_MG_10ce0dafd3ef.json.gz",
+      "raw_content_sha256": "2a1e4e0de2a7611bf239b6ccdf50588114be66e76a4bbca528f11d8672365606",
+      "raw_gzip_sha256": "10ce0dafd3efddcc780a152c81a792afd560533162c6e1ff594d90d587aee73b",
+      "raw_uncompressed_bytes": 293597,
+      "raw_compressed_bytes": 14519
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "MS",
+      "http_status": 200,
+      "response_bytes": 637127,
+      "c5_rows": 97,
+      "municipalities_with_c5": 79,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 366,
+        "Bom": 425,
+        "Suficiente": 3,
+        "Regular": 12
+      },
+      "raw_file": "siaps_c5_public_2025Q2_MS_3ded2aa5a355.json.gz",
+      "raw_content_sha256": "87b17da6f07755f88648bb6bdfa890f502720b4ccb4c4f72fdefc12170116696",
+      "raw_gzip_sha256": "3ded2aa5a355be1f5f7e044e0ac11729ac7501c2651969d0f48124d7a5e96d74",
+      "raw_uncompressed_bytes": 29883,
+      "raw_compressed_bytes": 1845
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "MT",
+      "http_status": 200,
+      "response_bytes": 1052868,
+      "c5_rows": 162,
+      "municipalities_with_c5": 141,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 456,
+        "Bom": 569,
+        "Suficiente": 6,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2025Q2_MT_e87f2496d299.json.gz",
+      "raw_content_sha256": "7a18b7770b6db2cc9daca4fc98ea8163108d7976ea3e2c75691011f141884df4",
+      "raw_gzip_sha256": "e87f2496d299e8d480b9f250a6811715aa8cea207e02ae1bd1356d30e50d0401",
+      "raw_uncompressed_bytes": 49923,
+      "raw_compressed_bytes": 2894
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "PA",
+      "http_status": 200,
+      "response_bytes": 1276526,
+      "c5_rows": 171,
+      "municipalities_with_c5": 143,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1094,
+        "Bom": 1041,
+        "Suficiente": 125,
+        "Regular": 62
+      },
+      "raw_file": "siaps_c5_public_2025Q2_PA_cbcdbc897b7a.json.gz",
+      "raw_content_sha256": "fbd8d4613b503be573ce1798277d00c4740e7fcfe211a6e4b14acf18cc535e05",
+      "raw_gzip_sha256": "cbcdbc897b7a0b19b621f435ce209fe2916b6978e716e53cd3a11da0ca8340f9",
+      "raw_uncompressed_bytes": 52574,
+      "raw_compressed_bytes": 3029
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "PB",
+      "http_status": 200,
+      "response_bytes": 1607558,
+      "c5_rows": 227,
+      "municipalities_with_c5": 223,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 343,
+        "Bom": 1124,
+        "Suficiente": 191,
+        "Regular": 17
+      },
+      "raw_file": "siaps_c5_public_2025Q2_PB_e1e0d1d99c74.json.gz",
+      "raw_content_sha256": "ff73053761ff906507c4ad2a7a86eaecabc982f7d299b51139f8c3bd1e7f5079",
+      "raw_gzip_sha256": "e1e0d1d99c7483dd757fd49f1144ff1241a3126624b10ab28e8f45bae3dbb394",
+      "raw_uncompressed_bytes": 69362,
+      "raw_compressed_bytes": 3740
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "PE",
+      "http_status": 200,
+      "response_bytes": 1475302,
+      "c5_rows": 220,
+      "municipalities_with_c5": 185,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 450,
+        "Bom": 2037,
+        "Suficiente": 449,
+        "Regular": 52
+      },
+      "raw_file": "siaps_c5_public_2025Q2_PE_3dbc2971c3f2.json.gz",
+      "raw_content_sha256": "86ce70d71292e8472a1ab9e5b22b48c88eb42d4105cad56f0cfa2374f8bef9b9",
+      "raw_gzip_sha256": "3dbc2971c3f2621053a0d9a294b5fc65f95ec05904fba55f781e220be6be21dd",
+      "raw_uncompressed_bytes": 67089,
+      "raw_compressed_bytes": 3739
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "PI",
+      "http_status": 200,
+      "response_bytes": 1636042,
+      "c5_rows": 226,
+      "municipalities_with_c5": 224,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 503,
+        "Bom": 871,
+        "Suficiente": 29,
+        "Regular": 2
+      },
+      "raw_file": "siaps_c5_public_2025Q2_PI_2e15ed7bf73a.json.gz",
+      "raw_content_sha256": "9341fcb00ba6eee6f6dfa3298073d62ce281e2b4b26e862447dcace93684f2c4",
+      "raw_gzip_sha256": "2e15ed7bf73aa6812792f6cd6f6a84e704fa77a384d9da2949b595dbd4694809",
+      "raw_uncompressed_bytes": 69922,
+      "raw_compressed_bytes": 3900
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "PR",
+      "http_status": 200,
+      "response_bytes": 2885529,
+      "c5_rows": 491,
+      "municipalities_with_c5": 399,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1613,
+        "Bom": 1560,
+        "Suficiente": 60,
+        "Regular": 114
+      },
+      "raw_file": "siaps_c5_public_2025Q2_PR_f6f0b1be083e.json.gz",
+      "raw_content_sha256": "b90a69e3e83e8425ec1fd80f85e51fdd153aa8390bb1b3c4959eb6c76f1e89dd",
+      "raw_gzip_sha256": "f6f0b1be083e3e26e66eb36bedbdf6e59b42b987f2ecbb89a49058d0488f86df",
+      "raw_uncompressed_bytes": 149961,
+      "raw_compressed_bytes": 7564
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "RJ",
+      "http_status": 200,
+      "response_bytes": 807392,
+      "c5_rows": 124,
+      "municipalities_with_c5": 92,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1111,
+        "Bom": 2256,
+        "Suficiente": 256,
+        "Regular": 307
+      },
+      "raw_file": "siaps_c5_public_2025Q2_RJ_f8677fba4163.json.gz",
+      "raw_content_sha256": "29c1ad69d011515bbbbd5c92ad07e519cab2a70f86acc00204433a1f08a9ce31",
+      "raw_gzip_sha256": "f8677fba41636bfcd4e8fb82be54de1462608fa80a0946e46408eea124f938c8",
+      "raw_uncompressed_bytes": 38246,
+      "raw_compressed_bytes": 2474
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "RN",
+      "http_status": 200,
+      "response_bytes": 1238478,
+      "c5_rows": 174,
+      "municipalities_with_c5": 167,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 303,
+        "Bom": 840,
+        "Suficiente": 81,
+        "Regular": 30
+      },
+      "raw_file": "siaps_c5_public_2025Q2_RN_4be7a6f57094.json.gz",
+      "raw_content_sha256": "b73f7130a0b32f72e2fdc924fde3dbfa30c567318635bfeddc45f64bc4137a8b",
+      "raw_gzip_sha256": "4be7a6f570942296b5ed6e3354a9add915c188b7186958485d7b5b51f36257b7",
+      "raw_uncompressed_bytes": 53395,
+      "raw_compressed_bytes": 3136
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "RO",
+      "http_status": 200,
+      "response_bytes": 371932,
+      "c5_rows": 59,
+      "municipalities_with_c5": 52,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 104,
+        "Bom": 334,
+        "Suficiente": 7,
+        "Regular": 16
+      },
+      "raw_file": "siaps_c5_public_2025Q2_RO_293a20f04326.json.gz",
+      "raw_content_sha256": "8a26439825a550ae3a6c85a562c366ed72df78c906c47cb9c0452a6b107ba4fa",
+      "raw_gzip_sha256": "293a20f043262a73e8d59e0b3a3e1cd18afb1474d1b7670e540b147b78f9a577",
+      "raw_uncompressed_bytes": 18530,
+      "raw_compressed_bytes": 1430
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "RR",
+      "http_status": 200,
+      "response_bytes": 130078,
+      "c5_rows": 15,
+      "municipalities_with_c5": 15,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 76,
+        "Bom": 150,
+        "Suficiente": 21,
+        "Regular": 1
+      },
+      "raw_file": "siaps_c5_public_2025Q2_RR_99e5d7e44cb4.json.gz",
+      "raw_content_sha256": "988a1c9b81efa0e39615bf38c3dee90d03334af219f6596328f448ccc4607f1e",
+      "raw_gzip_sha256": "99e5d7e44cb421bb3d63e056747972e6c076a9aae549200d4b1ab05c04010e4c",
+      "raw_uncompressed_bytes": 4983,
+      "raw_compressed_bytes": 701
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "RS",
+      "http_status": 200,
+      "response_bytes": 3819848,
+      "c5_rows": 628,
+      "municipalities_with_c5": 497,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 942,
+        "Bom": 1824,
+        "Suficiente": 250,
+        "Regular": 257
+      },
+      "raw_file": "siaps_c5_public_2025Q2_RS_05fe7d43ef77.json.gz",
+      "raw_content_sha256": "4810818ead016170e781d8b89c546c4f5bb3755053729f8a2ac855c4fa27474a",
+      "raw_gzip_sha256": "05fe7d43ef77cdf621836fb5b966f8eef673cd83290a8348ff89ac48d8554c44",
+      "raw_uncompressed_bytes": 191561,
+      "raw_compressed_bytes": 9558
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "SC",
+      "http_status": 200,
+      "response_bytes": 2221323,
+      "c5_rows": 346,
+      "municipalities_with_c5": 295,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1083,
+        "Bom": 1227,
+        "Suficiente": 172,
+        "Regular": 119
+      },
+      "raw_file": "siaps_c5_public_2025Q2_SC_d1657cdd4946.json.gz",
+      "raw_content_sha256": "8581cf120bd6f5bbe8842fd970819093bd2f47b20dbbb7358c125f821127f96a",
+      "raw_gzip_sha256": "d1657cdd4946e46d073a302d9cfd1ff72782c8e9f81eb4128b88d168584bab4d",
+      "raw_uncompressed_bytes": 105493,
+      "raw_compressed_bytes": 5430
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "SE",
+      "http_status": 200,
+      "response_bytes": 583851,
+      "c5_rows": 86,
+      "municipalities_with_c5": 75,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 213,
+        "Bom": 490,
+        "Suficiente": 77,
+        "Regular": 5
+      },
+      "raw_file": "siaps_c5_public_2025Q2_SE_dcb43747d03d.json.gz",
+      "raw_content_sha256": "d68c561007f6a1af09949ced8b8d6a390907a05b47f52c3abc7fb8733c7fc48a",
+      "raw_gzip_sha256": "dcb43747d03dc7e6c1cb8dbead8513539814c372bc3a343375f86a935925a248",
+      "raw_uncompressed_bytes": 26655,
+      "raw_compressed_bytes": 1783
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "SP",
+      "http_status": 200,
+      "response_bytes": 5223298,
+      "c5_rows": 952,
+      "municipalities_with_c5": 645,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 3104,
+        "Bom": 4502,
+        "Suficiente": 990,
+        "Regular": 1119
+      },
+      "raw_file": "siaps_c5_public_2025Q2_SP_92796d529a5b.json.gz",
+      "raw_content_sha256": "1a21e0ab7ce0fd9ca0c387258f9bea984cfe488f2794ffd3116e6b5c4cc3ae20",
+      "raw_gzip_sha256": "92796d529a5bd4b2636df9022782e4adf9ced015abb34143ace2bb0fa65f7468",
+      "raw_uncompressed_bytes": 289104,
+      "raw_compressed_bytes": 14172
+    },
+    {
+      "quadrimester": "2025Q2",
+      "uf": "TO",
+      "http_status": 200,
+      "response_bytes": 991683,
+      "c5_rows": 147,
+      "municipalities_with_c5": 139,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 340,
+        "Bom": 287,
+        "Suficiente": 2,
+        "Regular": 9
+      },
+      "raw_file": "siaps_c5_public_2025Q2_TO_94a368b1b13d.json.gz",
+      "raw_content_sha256": "f747fd558176b4424cd9f53607c502b174ce6042eb1a08eaa8083ed0a79fce4e",
+      "raw_gzip_sha256": "94a368b1b13d8299f1442f50402c30a1e9dc39c4657db39ad1155f55b7ac4c3d",
+      "raw_uncompressed_bytes": 45471,
+      "raw_compressed_bytes": 2534
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "AC",
+      "http_status": 200,
+      "response_bytes": 232448,
+      "c5_rows": 29,
+      "municipalities_with_c5": 22,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 88,
+        "Bom": 144,
+        "Suficiente": 30,
+        "Regular": 16
+      },
+      "raw_file": "siaps_c5_public_2025Q3_AC_a41165a2b396.json.gz",
+      "raw_content_sha256": "c7f4e7ec9c25c9b799e55831f1979674c9f922f6fc2a8580461ecb96696dc0ae",
+      "raw_gzip_sha256": "a41165a2b396ab06c7a1783d307f1e875c953ea944061e4e599441cf3a898836",
+      "raw_uncompressed_bytes": 9276,
+      "raw_compressed_bytes": 937
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "AL",
+      "http_status": 200,
+      "response_bytes": 764595,
+      "c5_rows": 111,
+      "municipalities_with_c5": 102,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 769,
+        "Bom": 343,
+        "Suficiente": 1,
+        "Regular": 5
+      },
+      "raw_file": "siaps_c5_public_2025Q3_AL_14a69a57992c.json.gz",
+      "raw_content_sha256": "26804da1d80c80969945d8d4cd40fe4dad19399d405b78bb44b357aab7440cf8",
+      "raw_gzip_sha256": "14a69a57992c4ebeb94876aba0f6a2b8f344949d7ea220eca10feee6a7fd28d5",
+      "raw_uncompressed_bytes": 34290,
+      "raw_compressed_bytes": 2205
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "AM",
+      "http_status": 200,
+      "response_bytes": 609122,
+      "c5_rows": 68,
+      "municipalities_with_c5": 62,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 691,
+        "Bom": 231,
+        "Suficiente": 0,
+        "Regular": 100
+      },
+      "raw_file": "siaps_c5_public_2025Q3_AM_be8eb6e94a96.json.gz",
+      "raw_content_sha256": "80048619eb6751c71c031262173c23aa9436505ef70272f07826e80e0922dcea",
+      "raw_gzip_sha256": "be8eb6e94a965a43f08b4b671921f317023a697d1c0720c3a3a5bc892b165e91",
+      "raw_uncompressed_bytes": 21034,
+      "raw_compressed_bytes": 1480
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "AP",
+      "http_status": 200,
+      "response_bytes": 155781,
+      "c5_rows": 20,
+      "municipalities_with_c5": 16,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 134,
+        "Bom": 125,
+        "Suficiente": 2,
+        "Regular": 11
+      },
+      "raw_file": "siaps_c5_public_2025Q3_AP_ef17f84ea68b.json.gz",
+      "raw_content_sha256": "c6580ae513d1cafe5424d288470516e80d5b7cb7fecde37d5497c3ebf296a7c6",
+      "raw_gzip_sha256": "ef17f84ea68b0e721d601bbadcd1c67e9de423a34215e80da5e07ed0a8ba4703",
+      "raw_uncompressed_bytes": 6521,
+      "raw_compressed_bytes": 762
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "BA",
+      "http_status": 200,
+      "response_bytes": 3119007,
+      "c5_rows": 469,
+      "municipalities_with_c5": 416,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1651,
+        "Bom": 2876,
+        "Suficiente": 111,
+        "Regular": 80
+      },
+      "raw_file": "siaps_c5_public_2025Q3_BA_69a05bffdf82.json.gz",
+      "raw_content_sha256": "f1c657627f5c33275c7ae9da35ce15c23506751028cd07e8d63c7fa1d366df64",
+      "raw_gzip_sha256": "69a05bffdf82f9216aad72941acbd067f40df722e5424ddc818972e3eb5b880c",
+      "raw_uncompressed_bytes": 142634,
+      "raw_compressed_bytes": 7389
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "CE",
+      "http_status": 200,
+      "response_bytes": 1408835,
+      "c5_rows": 208,
+      "municipalities_with_c5": 184,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2050,
+        "Bom": 1114,
+        "Suficiente": 18,
+        "Regular": 24
+      },
+      "raw_file": "siaps_c5_public_2025Q3_CE_20b84798cf26.json.gz",
+      "raw_content_sha256": "1b9d174e516d152e451ec348732c102c090256614e6ddd7e7dd18d36e85a62ad",
+      "raw_gzip_sha256": "20b84798cf2647ea5684c7f520393aba9d2ee88278b9abc08bc9377e687eeca4",
+      "raw_uncompressed_bytes": 63237,
+      "raw_compressed_bytes": 3417
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "DF",
+      "http_status": 200,
+      "response_bytes": 27917,
+      "c5_rows": 1,
+      "municipalities_with_c5": 1,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 7,
+        "Bom": 566,
+        "Suficiente": 71,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2025Q3_DF_fff97cf61719.json.gz",
+      "raw_content_sha256": "8eb717f43e4bde093b287f11bf55f2d0e833ae20622c31fade3fe4f2d033224f",
+      "raw_gzip_sha256": "fff97cf61719cc523a1b963258b4f96c86ee31eb4e332e6537500750d290eb05",
+      "raw_uncompressed_bytes": 763,
+      "raw_compressed_bytes": 431
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "ES",
+      "http_status": 200,
+      "response_bytes": 628816,
+      "c5_rows": 100,
+      "municipalities_with_c5": 78,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 529,
+        "Bom": 624,
+        "Suficiente": 21,
+        "Regular": 34
+      },
+      "raw_file": "siaps_c5_public_2025Q3_ES_ffff88766468.json.gz",
+      "raw_content_sha256": "e42867e433b6c8c8dba20f97483d1b61fd93a348aacc5dfd89d40b0abff53bd8",
+      "raw_gzip_sha256": "ffff88766468605c2b4d4224fe103c76455036e6fa89e53add7939455b74ec0a",
+      "raw_uncompressed_bytes": 30893,
+      "raw_compressed_bytes": 2015
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "GO",
+      "http_status": 200,
+      "response_bytes": 1960626,
+      "c5_rows": 277,
+      "municipalities_with_c5": 246,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 534,
+        "Bom": 1310,
+        "Suficiente": 24,
+        "Regular": 72
+      },
+      "raw_file": "siaps_c5_public_2025Q3_GO_689404aab4e0.json.gz",
+      "raw_content_sha256": "bd549b3729d0904bf93a430c490a765b65a8d1015065468304077ebe97d29fc2",
+      "raw_gzip_sha256": "689404aab4e07e2371e99fc4fb1456bae1bbb1d7a5f65a3e9d5bb5f07ab38661",
+      "raw_uncompressed_bytes": 84826,
+      "raw_compressed_bytes": 4342
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "MA",
+      "http_status": 200,
+      "response_bytes": 1743389,
+      "c5_rows": 241,
+      "municipalities_with_c5": 217,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1433,
+        "Bom": 1244,
+        "Suficiente": 23,
+        "Regular": 20
+      },
+      "raw_file": "siaps_c5_public_2025Q3_MA_7cb395f72f8f.json.gz",
+      "raw_content_sha256": "a681b4bd3857507e0879b28d236436611022b29b044577c9dff221def8936215",
+      "raw_gzip_sha256": "7cb395f72f8fabc0f217535982695aff80df4dd101eaee9f59fde6f64d65dd33",
+      "raw_uncompressed_bytes": 74363,
+      "raw_compressed_bytes": 4247
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "MG",
+      "http_status": 200,
+      "response_bytes": 6464004,
+      "c5_rows": 961,
+      "municipalities_with_c5": 852,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 3276,
+        "Bom": 3110,
+        "Suficiente": 400,
+        "Regular": 137
+      },
+      "raw_file": "siaps_c5_public_2025Q3_MG_7481df416962.json.gz",
+      "raw_content_sha256": "1feba0733c7af098a67d4980bfdcc2ba50783430aab24d373f542bc76eb83295",
+      "raw_gzip_sha256": "7481df416962c14477eaaeba3364c2c4f36d9fffb38b767a08bed765b53bd770",
+      "raw_uncompressed_bytes": 292986,
+      "raw_compressed_bytes": 14325
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "MS",
+      "http_status": 200,
+      "response_bytes": 694290,
+      "c5_rows": 100,
+      "municipalities_with_c5": 79,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 447,
+        "Bom": 348,
+        "Suficiente": 2,
+        "Regular": 13
+      },
+      "raw_file": "siaps_c5_public_2025Q3_MS_5bd1baf87056.json.gz",
+      "raw_content_sha256": "4ecdff9aadb91095569daa6377042adce89f4425e45a228ae046f9e7b68c7980",
+      "raw_gzip_sha256": "5bd1baf8705634ad81b21f3d536cfa6c56b8b397ce22daba7b7df02bfbac9d6e",
+      "raw_uncompressed_bytes": 30804,
+      "raw_compressed_bytes": 1857
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "MT",
+      "http_status": 200,
+      "response_bytes": 1084609,
+      "c5_rows": 164,
+      "municipalities_with_c5": 142,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 523,
+        "Bom": 514,
+        "Suficiente": 2,
+        "Regular": 12
+      },
+      "raw_file": "siaps_c5_public_2025Q3_MT_ca34a2ef4905.json.gz",
+      "raw_content_sha256": "24edaf67a7d7385373ab6a40a0936c2bf3dcefc89119464e44da45a2d7310449",
+      "raw_gzip_sha256": "ca34a2ef4905df5113f67caf246044caea444427fbd2e83c5266443bc8c8d29b",
+      "raw_uncompressed_bytes": 50554,
+      "raw_compressed_bytes": 2922
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "PA",
+      "http_status": 200,
+      "response_bytes": 1283313,
+      "c5_rows": 169,
+      "municipalities_with_c5": 143,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1316,
+        "Bom": 847,
+        "Suficiente": 111,
+        "Regular": 55
+      },
+      "raw_file": "siaps_c5_public_2025Q3_PA_e6cf2203818a.json.gz",
+      "raw_content_sha256": "1f493dfed0a5c4aa52b46ec4457277054254b29148519c910df182598902baf8",
+      "raw_gzip_sha256": "e6cf2203818ae8613ec9c2f377729e0d3b680ae962e628abf860b331fce869cc",
+      "raw_uncompressed_bytes": 51972,
+      "raw_compressed_bytes": 2999
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "PB",
+      "http_status": 200,
+      "response_bytes": 1639584,
+      "c5_rows": 227,
+      "municipalities_with_c5": 223,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 581,
+        "Bom": 987,
+        "Suficiente": 95,
+        "Regular": 21
+      },
+      "raw_file": "siaps_c5_public_2025Q3_PB_37788d86337f.json.gz",
+      "raw_content_sha256": "e46d5128e5792b4364b6fe8fc46fb4a4b078cc2fe2b1d389571ac034fb23f423",
+      "raw_gzip_sha256": "37788d86337f07d9a4627a4e45b5b684b7ddf5d359c49cb059ed815520fa955c",
+      "raw_uncompressed_bytes": 69355,
+      "raw_compressed_bytes": 3724
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "PE",
+      "http_status": 200,
+      "response_bytes": 1490903,
+      "c5_rows": 220,
+      "municipalities_with_c5": 185,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 815,
+        "Bom": 1909,
+        "Suficiente": 226,
+        "Regular": 46
+      },
+      "raw_file": "siaps_c5_public_2025Q3_PE_d28679e1b94a.json.gz",
+      "raw_content_sha256": "c8da62cb86e0053bb7591296110f43a6aceaaa54105521d05ff5a8179ade020d",
+      "raw_gzip_sha256": "d28679e1b94a374afa29d0bab3a17b1c798853d4a218cdd1885ab5a7b6ab1c1f",
+      "raw_uncompressed_bytes": 67080,
+      "raw_compressed_bytes": 3713
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "PI",
+      "http_status": 200,
+      "response_bytes": 1644075,
+      "c5_rows": 226,
+      "municipalities_with_c5": 224,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 801,
+        "Bom": 585,
+        "Suficiente": 18,
+        "Regular": 2
+      },
+      "raw_file": "siaps_c5_public_2025Q3_PI_c3b521d4782c.json.gz",
+      "raw_content_sha256": "60e79fe779159ecaec388f15ca232980d853fd810caeb2e6eb4b4eb37bdfd809",
+      "raw_gzip_sha256": "c3b521d4782cab4be3ac2007ea4d47da50d6a462c09660a8db2cc78820858223",
+      "raw_uncompressed_bytes": 69926,
+      "raw_compressed_bytes": 3890
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "PR",
+      "http_status": 200,
+      "response_bytes": 2971815,
+      "c5_rows": 491,
+      "municipalities_with_c5": 399,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1806,
+        "Bom": 1432,
+        "Suficiente": 37,
+        "Regular": 106
+      },
+      "raw_file": "siaps_c5_public_2025Q3_PR_1d10836b4f7a.json.gz",
+      "raw_content_sha256": "4f9f7d84820309938f6781df88e7b864637e9f0b30299ceb57bde65814dd177d",
+      "raw_gzip_sha256": "1d10836b4f7a5414df580c11635e400f54ab3c0594a4f74de73d60d8d3166af2",
+      "raw_uncompressed_bytes": 149956,
+      "raw_compressed_bytes": 7495
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "RJ",
+      "http_status": 200,
+      "response_bytes": 817289,
+      "c5_rows": 124,
+      "municipalities_with_c5": 92,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1262,
+        "Bom": 2270,
+        "Suficiente": 134,
+        "Regular": 241
+      },
+      "raw_file": "siaps_c5_public_2025Q3_RJ_4f130c5cd8fd.json.gz",
+      "raw_content_sha256": "2232063857d97f05e6b0873861d7fe4fc946a820eb264bb2475b94347fc25a0a",
+      "raw_gzip_sha256": "4f130c5cd8fdd299b35048db29b231d8618fcf59394bdbb675dc2a8ffac77949",
+      "raw_uncompressed_bytes": 38248,
+      "raw_compressed_bytes": 2439
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "RN",
+      "http_status": 200,
+      "response_bytes": 1246447,
+      "c5_rows": 174,
+      "municipalities_with_c5": 167,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 533,
+        "Bom": 639,
+        "Suficiente": 58,
+        "Regular": 32
+      },
+      "raw_file": "siaps_c5_public_2025Q3_RN_f13d5226ca0b.json.gz",
+      "raw_content_sha256": "f2624fe3ff1ec98edf9e0b24c536e71e54c6c5502ee6f9aa3db6b2475c7d4121",
+      "raw_gzip_sha256": "f13d5226ca0ba36d9c54fa73c7909d7224cf42da71bb4390fa0b93deecaf6981",
+      "raw_uncompressed_bytes": 53395,
+      "raw_compressed_bytes": 3122
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "RO",
+      "http_status": 200,
+      "response_bytes": 370689,
+      "c5_rows": 58,
+      "municipalities_with_c5": 52,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 123,
+        "Bom": 319,
+        "Suficiente": 7,
+        "Regular": 16
+      },
+      "raw_file": "siaps_c5_public_2025Q3_RO_ca1ba539aded.json.gz",
+      "raw_content_sha256": "d13de75fdecc70b780d566915f643be701a7653bc12c2637b0d70ffb3910a665",
+      "raw_gzip_sha256": "ca1ba539aded234eb6328a102557171eb6442487b2531c3d1ebcea3020cb425e",
+      "raw_uncompressed_bytes": 18224,
+      "raw_compressed_bytes": 1430
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "RR",
+      "http_status": 200,
+      "response_bytes": 132297,
+      "c5_rows": 15,
+      "municipalities_with_c5": 15,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 92,
+        "Bom": 148,
+        "Suficiente": 10,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2025Q3_RR_e1d2e95d33a5.json.gz",
+      "raw_content_sha256": "d4dcdbce4d74de64c83d486282348fd176f520f34ef981f8fcd7a1f4cfff5a86",
+      "raw_gzip_sha256": "e1d2e95d33a530f33e07684dc617dc645b2c091968e1d674b0823f72741c529b",
+      "raw_uncompressed_bytes": 4984,
+      "raw_compressed_bytes": 689
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "RS",
+      "http_status": 200,
+      "response_bytes": 3882181,
+      "c5_rows": 628,
+      "municipalities_with_c5": 497,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1223,
+        "Bom": 1706,
+        "Suficiente": 156,
+        "Regular": 214
+      },
+      "raw_file": "siaps_c5_public_2025Q3_RS_70a8e6ccf857.json.gz",
+      "raw_content_sha256": "8564868c9c5d52f387babd7aa2eaa03ff636d088d82bea73938555e1c43b2885",
+      "raw_gzip_sha256": "70a8e6ccf857bcaf997250ba5c28a5f12fafb376f136572c605fa8ad65d3dd97",
+      "raw_uncompressed_bytes": 191573,
+      "raw_compressed_bytes": 9541
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "SC",
+      "http_status": 200,
+      "response_bytes": 2273134,
+      "c5_rows": 346,
+      "municipalities_with_c5": 295,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1334,
+        "Bom": 1025,
+        "Suficiente": 151,
+        "Regular": 102
+      },
+      "raw_file": "siaps_c5_public_2025Q3_SC_3cbba353f13c.json.gz",
+      "raw_content_sha256": "ef7f9827c2568664017210b420967c5b2744ede11f818929ddf473bdc21defd8",
+      "raw_gzip_sha256": "3cbba353f13c305cbe85b865e3ec80d64232e28417b1bbaa0892cf38634efa50",
+      "raw_uncompressed_bytes": 105481,
+      "raw_compressed_bytes": 5439
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "SE",
+      "http_status": 200,
+      "response_bytes": 592163,
+      "c5_rows": 86,
+      "municipalities_with_c5": 75,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 305,
+        "Bom": 424,
+        "Suficiente": 49,
+        "Regular": 9
+      },
+      "raw_file": "siaps_c5_public_2025Q3_SE_7d6ac9800d4f.json.gz",
+      "raw_content_sha256": "c36650e189a31ae317ba9c94895d9947efe560a78646d634c9a3eff1207622ed",
+      "raw_gzip_sha256": "7d6ac9800d4f5a81834dcc784ffdc6abe0109ee71f986225fe5942c145d6839d",
+      "raw_uncompressed_bytes": 26654,
+      "raw_compressed_bytes": 1780
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "SP",
+      "http_status": 200,
+      "response_bytes": 5297230,
+      "c5_rows": 956,
+      "municipalities_with_c5": 645,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 4085,
+        "Bom": 4142,
+        "Suficiente": 712,
+        "Regular": 954
+      },
+      "raw_file": "siaps_c5_public_2025Q3_SP_9149e5c43bcb.json.gz",
+      "raw_content_sha256": "a5fe3f351f3cb498235d4e7ff969ba8ec222cec209a2c45b3a1c21dcea2f6424",
+      "raw_gzip_sha256": "9149e5c43bcb60ca5da07bdb644707cfa531559aaf4517b571f4963edb3453c2",
+      "raw_uncompressed_bytes": 290318,
+      "raw_compressed_bytes": 14193
+    },
+    {
+      "quadrimester": "2025Q3",
+      "uf": "TO",
+      "http_status": 200,
+      "response_bytes": 1039202,
+      "c5_rows": 147,
+      "municipalities_with_c5": 139,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 382,
+        "Bom": 247,
+        "Suficiente": 0,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2025Q3_TO_d7ef44737151.json.gz",
+      "raw_content_sha256": "9a6d21783011c73b7b41d74e0384176f7574f9e4e96e367bad94590544bb368c",
+      "raw_gzip_sha256": "d7ef44737151a111a4982269767ba47650b87ad576fddaacd0917cda0494fc6b",
+      "raw_uncompressed_bytes": 45461,
+      "raw_compressed_bytes": 2509
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "AC",
+      "http_status": 200,
+      "response_bytes": 232451,
+      "c5_rows": 29,
+      "municipalities_with_c5": 22,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 92,
+        "Bom": 144,
+        "Suficiente": 29,
+        "Regular": 13
+      },
+      "raw_file": "siaps_c5_public_2026Q1_AC_4a05dc77be52.json.gz",
+      "raw_content_sha256": "8b4d416a8693a37702850adbbd0f2cf42e4dda851ee815e3b333c51c0080db93",
+      "raw_gzip_sha256": "4a05dc77be521e94e51b0a94a34a5216302ce922f161e028593e5094b722b81d",
+      "raw_uncompressed_bytes": 9275,
+      "raw_compressed_bytes": 934
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "AL",
+      "http_status": 200,
+      "response_bytes": 764601,
+      "c5_rows": 111,
+      "municipalities_with_c5": 102,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 819,
+        "Bom": 295,
+        "Suficiente": 0,
+        "Regular": 4
+      },
+      "raw_file": "siaps_c5_public_2026Q1_AL_302c363bb168.json.gz",
+      "raw_content_sha256": "021f63d52beba942e79bb7474c5233405d3f961759b9aea169bc1a5b9aae181e",
+      "raw_gzip_sha256": "302c363bb168add65e611040206175ff2620b4a50a477e8b32ee7d661c7c8857",
+      "raw_uncompressed_bytes": 34294,
+      "raw_compressed_bytes": 2173
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "AM",
+      "http_status": 200,
+      "response_bytes": 608465,
+      "c5_rows": 68,
+      "municipalities_with_c5": 62,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 663,
+        "Bom": 255,
+        "Suficiente": 2,
+        "Regular": 101
+      },
+      "raw_file": "siaps_c5_public_2026Q1_AM_6544f95a07d1.json.gz",
+      "raw_content_sha256": "d1fb883ef0f8b06345429b5961e44b22f898d8dca2a3f3a7072a542a4f4ec537",
+      "raw_gzip_sha256": "6544f95a07d167dcff386fd054b9070fa5a9e206687eebecfa2baf1d02c27255",
+      "raw_uncompressed_bytes": 21034,
+      "raw_compressed_bytes": 1474
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "AP",
+      "http_status": 200,
+      "response_bytes": 156884,
+      "c5_rows": 20,
+      "municipalities_with_c5": 16,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 119,
+        "Bom": 140,
+        "Suficiente": 2,
+        "Regular": 11
+      },
+      "raw_file": "siaps_c5_public_2026Q1_AP_193aa103a85a.json.gz",
+      "raw_content_sha256": "fd5d4a5ed6498ac8e93307fbcb67333eae98ba01c01b26656ec252b528834f1c",
+      "raw_gzip_sha256": "193aa103a85aba7c2a7a5f40cd9dba4dd53c308b9a7da3130cc45ca96f70e6ad",
+      "raw_uncompressed_bytes": 6521,
+      "raw_compressed_bytes": 769
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "BA",
+      "http_status": 200,
+      "response_bytes": 3129667,
+      "c5_rows": 470,
+      "municipalities_with_c5": 417,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1879,
+        "Bom": 2674,
+        "Suficiente": 95,
+        "Regular": 74
+      },
+      "raw_file": "siaps_c5_public_2026Q1_BA_c056a2d63d89.json.gz",
+      "raw_content_sha256": "973204230971ed526cfd10d411dd00b72bb69a28c1c534863afb122b6c1a48d3",
+      "raw_gzip_sha256": "c056a2d63d8913ec59a86d4b513b14baf0cb514e2614906dc7f2a823d7ed580f",
+      "raw_uncompressed_bytes": 142940,
+      "raw_compressed_bytes": 7446
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "CE",
+      "http_status": 200,
+      "response_bytes": 1408829,
+      "c5_rows": 208,
+      "municipalities_with_c5": 184,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2196,
+        "Bom": 984,
+        "Suficiente": 7,
+        "Regular": 20
+      },
+      "raw_file": "siaps_c5_public_2026Q1_CE_080a5dbac7c7.json.gz",
+      "raw_content_sha256": "8074741e861a9d1a27bb6c7fc378eeb5483e94f9c8783f7184716aaf9c9ebb7e",
+      "raw_gzip_sha256": "080a5dbac7c757e581d5d15d38e0a6152dbe3d42c99372158ca76578c79f4a66",
+      "raw_uncompressed_bytes": 63237,
+      "raw_compressed_bytes": 3382
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "DF",
+      "http_status": 200,
+      "response_bytes": 27919,
+      "c5_rows": 1,
+      "municipalities_with_c5": 1,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 6,
+        "Bom": 561,
+        "Suficiente": 77,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2026Q1_DF_9af132061cb1.json.gz",
+      "raw_content_sha256": "9374c61a0f12a78e60b92348107f58aee90cb64882537d1d05049c22f71778c0",
+      "raw_gzip_sha256": "9af132061cb1a1a2d18d4dcf63e18964400c5c730792ed73ef39b96134e88efa",
+      "raw_uncompressed_bytes": 763,
+      "raw_compressed_bytes": 432
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "ES",
+      "http_status": 200,
+      "response_bytes": 635385,
+      "c5_rows": 100,
+      "municipalities_with_c5": 78,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 582,
+        "Bom": 584,
+        "Suficiente": 9,
+        "Regular": 33
+      },
+      "raw_file": "siaps_c5_public_2026Q1_ES_a00bd85fca6c.json.gz",
+      "raw_content_sha256": "962f8f9eb8af88e41f67187f5a907bed8268d6562e2990cb31782e7bb3f8f882",
+      "raw_gzip_sha256": "a00bd85fca6ccdb5767f51c42d7889c312a3edcaf12e0fdc2fc3781d8f68cc3b",
+      "raw_uncompressed_bytes": 30896,
+      "raw_compressed_bytes": 1976
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "GO",
+      "http_status": 200,
+      "response_bytes": 1968332,
+      "c5_rows": 277,
+      "municipalities_with_c5": 246,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 622,
+        "Bom": 1240,
+        "Suficiente": 16,
+        "Regular": 68
+      },
+      "raw_file": "siaps_c5_public_2026Q1_GO_fc4e6fb44049.json.gz",
+      "raw_content_sha256": "9e9cd2422d72d36b099312bcde3e45b75f9e0a3516f39e21d9f1faa132becdac",
+      "raw_gzip_sha256": "fc4e6fb44049dafef3f249910e33c294a23b390213f4098dd053a7b7c86edf09",
+      "raw_uncompressed_bytes": 84826,
+      "raw_compressed_bytes": 4342
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "MA",
+      "http_status": 200,
+      "response_bytes": 1749288,
+      "c5_rows": 241,
+      "municipalities_with_c5": 217,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1620,
+        "Bom": 1065,
+        "Suficiente": 15,
+        "Regular": 20
+      },
+      "raw_file": "siaps_c5_public_2026Q1_MA_599668242085.json.gz",
+      "raw_content_sha256": "ed88d2fdda1145cdb8ec7db76db32f22ec8f61f454448b11f4a3bd0a117ef483",
+      "raw_gzip_sha256": "5996682420856e9167b317d7f2ced2f55c5bef459c4c5a689714948c23b6f08d",
+      "raw_uncompressed_bytes": 74368,
+      "raw_compressed_bytes": 4219
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "MG",
+      "http_status": 200,
+      "response_bytes": 6469998,
+      "c5_rows": 962,
+      "municipalities_with_c5": 853,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 3481,
+        "Bom": 2997,
+        "Suficiente": 292,
+        "Regular": 123
+      },
+      "raw_file": "siaps_c5_public_2026Q1_MG_96efbde59f0d.json.gz",
+      "raw_content_sha256": "359bed693e199f2d6fb9a052b41ff44a9afbb41c6e27f3166b9c51cf3047f65f",
+      "raw_gzip_sha256": "96efbde59f0dc7a5109b4d06f3e935d3b085367f851ae89dbe6d8ddf968f2fcc",
+      "raw_uncompressed_bytes": 293287,
+      "raw_compressed_bytes": 14296
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "MS",
+      "http_status": 200,
+      "response_bytes": 694645,
+      "c5_rows": 100,
+      "municipalities_with_c5": 79,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 462,
+        "Bom": 339,
+        "Suficiente": 1,
+        "Regular": 9
+      },
+      "raw_file": "siaps_c5_public_2026Q1_MS_e03f5dcd0a2b.json.gz",
+      "raw_content_sha256": "b4f02c52c7fb70051860cff9e50a98b92086f62c2a437e42a31ddda5cd43c83d",
+      "raw_gzip_sha256": "e03f5dcd0a2bb7e7c8d1d43ad1cc5a55b8e3cbe96e5e236b233adbf9456d61c0",
+      "raw_uncompressed_bytes": 30804,
+      "raw_compressed_bytes": 1864
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "MT",
+      "http_status": 200,
+      "response_bytes": 1092027,
+      "c5_rows": 163,
+      "municipalities_with_c5": 142,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 545,
+        "Bom": 497,
+        "Suficiente": 3,
+        "Regular": 5
+      },
+      "raw_file": "siaps_c5_public_2026Q1_MT_5d9119bcdb30.json.gz",
+      "raw_content_sha256": "05df46f5f19ac47b102be6a90f8eb68e17f4e9b89924be08dff904a2b0f40ad5",
+      "raw_gzip_sha256": "5d9119bcdb30b2faccf08a430f90f6ba555cbe37b515e10979cb936c810d6b0b",
+      "raw_uncompressed_bytes": 50254,
+      "raw_compressed_bytes": 2858
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "PA",
+      "http_status": 200,
+      "response_bytes": 1283312,
+      "c5_rows": 169,
+      "municipalities_with_c5": 143,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1420,
+        "Bom": 814,
+        "Suficiente": 56,
+        "Regular": 34
+      },
+      "raw_file": "siaps_c5_public_2026Q1_PA_f5e93e3e3674.json.gz",
+      "raw_content_sha256": "41dea6240f997e21a25dfcc6b31f24c335059d372b3999c132180c552a4a9101",
+      "raw_gzip_sha256": "f5e93e3e3674b3183b5a066bcd54f3a3dca31ddd688e00e364a177798aad3a3c",
+      "raw_uncompressed_bytes": 51974,
+      "raw_compressed_bytes": 2991
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "PB",
+      "http_status": 200,
+      "response_bytes": 1638434,
+      "c5_rows": 227,
+      "municipalities_with_c5": 223,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 697,
+        "Bom": 923,
+        "Suficiente": 49,
+        "Regular": 13
+      },
+      "raw_file": "siaps_c5_public_2026Q1_PB_79f19b3e9faa.json.gz",
+      "raw_content_sha256": "89dc903e40829ff31fe652a97652553d953cb942b2ce59faba6809e5a23163c9",
+      "raw_gzip_sha256": "79f19b3e9faa10b510fcacf8f21fe7e2089c50a4ab61c5f551b25965671b0359",
+      "raw_uncompressed_bytes": 69354,
+      "raw_compressed_bytes": 3729
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "PE",
+      "http_status": 200,
+      "response_bytes": 1499775,
+      "c5_rows": 220,
+      "municipalities_with_c5": 185,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1025,
+        "Bom": 1746,
+        "Suficiente": 177,
+        "Regular": 43
+      },
+      "raw_file": "siaps_c5_public_2026Q1_PE_caa4a980e92e.json.gz",
+      "raw_content_sha256": "60378bb2fcecb6fbb3dad74fe501141e8f8cbca42b368aebb158a9814d544f5c",
+      "raw_gzip_sha256": "caa4a980e92ef2b59a93606d44a82724395985d2285b0a72d4dc34734e63d429",
+      "raw_uncompressed_bytes": 67084,
+      "raw_compressed_bytes": 3723
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "PI",
+      "http_status": 200,
+      "response_bytes": 1647488,
+      "c5_rows": 226,
+      "municipalities_with_c5": 224,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 830,
+        "Bom": 565,
+        "Suficiente": 10,
+        "Regular": 2
+      },
+      "raw_file": "siaps_c5_public_2026Q1_PI_4949cc2e9131.json.gz",
+      "raw_content_sha256": "f3e573cad2bac0806b8fcad4e7042c2da29769e7cb3087cf43c969b615670bbd",
+      "raw_gzip_sha256": "4949cc2e9131f7af30207cb18086d028d0c7f1b40ea37edc7862f50ba3f003e4",
+      "raw_uncompressed_bytes": 69926,
+      "raw_compressed_bytes": 3877
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "PR",
+      "http_status": 200,
+      "response_bytes": 2970847,
+      "c5_rows": 491,
+      "municipalities_with_c5": 399,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1852,
+        "Bom": 1397,
+        "Suficiente": 54,
+        "Regular": 79
+      },
+      "raw_file": "siaps_c5_public_2026Q1_PR_a0527ff8252f.json.gz",
+      "raw_content_sha256": "5fe1138d702536473ea268a6ebd3d564f40028447e18434a133edf53e0162da5",
+      "raw_gzip_sha256": "a0527ff8252f7d1a16738b069273572b8417040fde84f78caa12dd6129bea3f0",
+      "raw_uncompressed_bytes": 149952,
+      "raw_compressed_bytes": 7582
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "RJ",
+      "http_status": 200,
+      "response_bytes": 818335,
+      "c5_rows": 124,
+      "municipalities_with_c5": 92,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1185,
+        "Bom": 2394,
+        "Suficiente": 100,
+        "Regular": 222
+      },
+      "raw_file": "siaps_c5_public_2026Q1_RJ_d346196ffeed.json.gz",
+      "raw_content_sha256": "5696930549410ee31571d2a86cd56e853add7245c74fce42d94a9c629bbbb644",
+      "raw_gzip_sha256": "d346196ffeed5a0598e03aa84019c58b2b8f97036ec984043543572ebdf349c5",
+      "raw_uncompressed_bytes": 38249,
+      "raw_compressed_bytes": 2407
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "RN",
+      "http_status": 200,
+      "response_bytes": 1245234,
+      "c5_rows": 174,
+      "municipalities_with_c5": 167,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 626,
+        "Bom": 562,
+        "Suficiente": 43,
+        "Regular": 31
+      },
+      "raw_file": "siaps_c5_public_2026Q1_RN_b45718329806.json.gz",
+      "raw_content_sha256": "15902ddd2839d148f76cf3ddbe6fa3347b0856e1d6e79f9aee743782b37e56e3",
+      "raw_gzip_sha256": "b45718329806952fe30dc801322c25de10745580ced44237e70e8516cf7644a6",
+      "raw_uncompressed_bytes": 53394,
+      "raw_compressed_bytes": 3088
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "RO",
+      "http_status": 200,
+      "response_bytes": 370528,
+      "c5_rows": 57,
+      "municipalities_with_c5": 52,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 137,
+        "Bom": 310,
+        "Suficiente": 2,
+        "Regular": 14
+      },
+      "raw_file": "siaps_c5_public_2026Q1_RO_2f9681eb44cb.json.gz",
+      "raw_content_sha256": "0abcee27c9cc194985580b02653a28c61c7f555f54bf4f81a0742fbabb1ce510",
+      "raw_gzip_sha256": "2f9681eb44cb5d76187afe1f8757f4fddfdb313327e934fae4a4d7a731e1345d",
+      "raw_uncompressed_bytes": 17915,
+      "raw_compressed_bytes": 1417
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "RR",
+      "http_status": 200,
+      "response_bytes": 132291,
+      "c5_rows": 15,
+      "municipalities_with_c5": 15,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 91,
+        "Bom": 150,
+        "Suficiente": 8,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2026Q1_RR_2a338f17e110.json.gz",
+      "raw_content_sha256": "7522870d2820bdcfc027cce722fd4418f23739fc7ee1f17b6ed98ce66524402a",
+      "raw_gzip_sha256": "2a338f17e1109b959b5ec722b67befd9473be11e8286f8f22577588766db983d",
+      "raw_uncompressed_bytes": 4982,
+      "raw_compressed_bytes": 685
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "RS",
+      "http_status": 200,
+      "response_bytes": 3875961,
+      "c5_rows": 629,
+      "municipalities_with_c5": 497,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1420,
+        "Bom": 1627,
+        "Suficiente": 108,
+        "Regular": 143
+      },
+      "raw_file": "siaps_c5_public_2026Q1_RS_4a9ce0ef9e59.json.gz",
+      "raw_content_sha256": "6cc9d5b600038759942091f368e69d46ae74599d7858174f4af8d9863d208042",
+      "raw_gzip_sha256": "4a9ce0ef9e5927490b8d87442aa9806d2d7b233618a9b11549ce0f8c94011175",
+      "raw_uncompressed_bytes": 191874,
+      "raw_compressed_bytes": 9508
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "SC",
+      "http_status": 200,
+      "response_bytes": 2272499,
+      "c5_rows": 346,
+      "municipalities_with_c5": 295,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1384,
+        "Bom": 1029,
+        "Suficiente": 97,
+        "Regular": 94
+      },
+      "raw_file": "siaps_c5_public_2026Q1_SC_3a70579552cd.json.gz",
+      "raw_content_sha256": "8140abc322f7908d6dd1f9e2e85bd65fd0278af8c57a533308f8424c9d985423",
+      "raw_gzip_sha256": "3a70579552cd463a06fb79f03b66bcbd6d3bb678fbe76dc44766badb8855f6dc",
+      "raw_uncompressed_bytes": 105475,
+      "raw_compressed_bytes": 5400
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "SE",
+      "http_status": 200,
+      "response_bytes": 594766,
+      "c5_rows": 86,
+      "municipalities_with_c5": 75,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 348,
+        "Bom": 415,
+        "Suficiente": 14,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2026Q1_SE_30e35c4b14ad.json.gz",
+      "raw_content_sha256": "a5297b1989aebdf46553bbcd7b1e4e0359735db308cb655a86dfcaa8b13d7d04",
+      "raw_gzip_sha256": "30e35c4b14ad1be154fe6c5046fc6e00c95eb935ff5352f91ae39d4d9b084ad6",
+      "raw_uncompressed_bytes": 26654,
+      "raw_compressed_bytes": 1765
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "SP",
+      "http_status": 200,
+      "response_bytes": 5280812,
+      "c5_rows": 954,
+      "municipalities_with_c5": 645,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 4559,
+        "Bom": 4141,
+        "Suficiente": 594,
+        "Regular": 577
+      },
+      "raw_file": "siaps_c5_public_2026Q1_SP_18074c751219.json.gz",
+      "raw_content_sha256": "dedc004f3b7138f2d89a056ccf6a92f3c6be600d010402b902f3b73185dd1946",
+      "raw_gzip_sha256": "18074c75121961f50cba6bd050e59904f830255410e85fdca5d35956ce32eb55",
+      "raw_uncompressed_bytes": 289711,
+      "raw_compressed_bytes": 14089
+    },
+    {
+      "quadrimester": "2026Q1",
+      "uf": "TO",
+      "http_status": 200,
+      "response_bytes": 1039354,
+      "c5_rows": 147,
+      "municipalities_with_c5": 139,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 432,
+        "Bom": 192,
+        "Suficiente": 1,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2026Q1_TO_89ffdde43710.json.gz",
+      "raw_content_sha256": "2295126cd5b4c19a8bef6cc7327d9c5d07a4d9399c7d7ed7f7ba7bd94c215980",
+      "raw_gzip_sha256": "89ffdde437108d2ab05a5f5678845dc7cf53cfc5d4a003f6290a39b27ec44141",
+      "raw_uncompressed_bytes": 45461,
+      "raw_compressed_bytes": 2500
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "AC",
+      "http_status": 200,
+      "response_bytes": 233580,
+      "c5_rows": 29,
+      "municipalities_with_c5": 22,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 104,
+        "Bom": 147,
+        "Suficiente": 20,
+        "Regular": 4
+      },
+      "raw_file": "siaps_c5_public_2026Q2_AC_5b23fb9d742b.json.gz",
+      "raw_content_sha256": "b92d9f3c79d1324f20a55de086cae0996660456660b73d148ffeccfb7f214566",
+      "raw_gzip_sha256": "5b23fb9d742b0a38c76330c8b5b571a956e8895df040218e782402222af15301",
+      "raw_uncompressed_bytes": 9275,
+      "raw_compressed_bytes": 933
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "AL",
+      "http_status": 200,
+      "response_bytes": 767986,
+      "c5_rows": 111,
+      "municipalities_with_c5": 102,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 861,
+        "Bom": 254,
+        "Suficiente": 0,
+        "Regular": 3
+      },
+      "raw_file": "siaps_c5_public_2026Q2_AL_706c9ae195fa.json.gz",
+      "raw_content_sha256": "1cbba45c1baa9396fbe6516024b223999d16f60fc9fd7b00fddff88ef4a63e0a",
+      "raw_gzip_sha256": "706c9ae195fa884a367efd935f6d7388ae0aa0e1d48d55564a36f612632c87eb",
+      "raw_uncompressed_bytes": 34295,
+      "raw_compressed_bytes": 2185
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "AM",
+      "http_status": 200,
+      "response_bytes": 609936,
+      "c5_rows": 68,
+      "municipalities_with_c5": 62,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 708,
+        "Bom": 223,
+        "Suficiente": 0,
+        "Regular": 86
+      },
+      "raw_file": "siaps_c5_public_2026Q2_AM_67320513a48b.json.gz",
+      "raw_content_sha256": "4b04711824c1977e280c0d4be16d94353e4b63282739b81b28db21d3caf8c0d3",
+      "raw_gzip_sha256": "67320513a48be79fcd4a62c0042346c8367cb470d7edc198252764e6ebc4737e",
+      "raw_uncompressed_bytes": 21037,
+      "raw_compressed_bytes": 1486
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "AP",
+      "http_status": 200,
+      "response_bytes": 156888,
+      "c5_rows": 20,
+      "municipalities_with_c5": 16,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 113,
+        "Bom": 148,
+        "Suficiente": 1,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2026Q2_AP_876c3dc7a7a5.json.gz",
+      "raw_content_sha256": "822f8af41284bd44b273eb112268574d6d90337360755b9ca5a381231ac769c6",
+      "raw_gzip_sha256": "876c3dc7a7a56966b3dc4667c8e406ef6ad7442af23ce791468a723303ba7688",
+      "raw_uncompressed_bytes": 6521,
+      "raw_compressed_bytes": 770
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "BA",
+      "http_status": 200,
+      "response_bytes": 3138306,
+      "c5_rows": 471,
+      "municipalities_with_c5": 417,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2125,
+        "Bom": 2419,
+        "Suficiente": 137,
+        "Regular": 47
+      },
+      "raw_file": "siaps_c5_public_2026Q2_BA_5f6ecece87df.json.gz",
+      "raw_content_sha256": "70aaa76705e1399d6340e46678360a194e19425f4867f7e906b184a7c00bab48",
+      "raw_gzip_sha256": "5f6ecece87df6044c4ed6af6b973e4e62f4b65517ec0b3d006df924707eaf2fb",
+      "raw_uncompressed_bytes": 143242,
+      "raw_compressed_bytes": 7389
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "CE",
+      "http_status": 200,
+      "response_bytes": 1407475,
+      "c5_rows": 207,
+      "municipalities_with_c5": 184,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2386,
+        "Bom": 800,
+        "Suficiente": 3,
+        "Regular": 18
+      },
+      "raw_file": "siaps_c5_public_2026Q2_CE_f807901923f0.json.gz",
+      "raw_content_sha256": "d97272feb0459a578f5948e8dd581b2fdc6299842c4f4e396b7c60df00e926b6",
+      "raw_gzip_sha256": "f807901923f0daa2bdb72a37febd668f35dc7ab0d74490079ebc57054eddab2d",
+      "raw_uncompressed_bytes": 62938,
+      "raw_compressed_bytes": 3338
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "DF",
+      "http_status": 200,
+      "response_bytes": 27921,
+      "c5_rows": 1,
+      "municipalities_with_c5": 1,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 12,
+        "Bom": 577,
+        "Suficiente": 55,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2026Q2_DF_6a204317e22b.json.gz",
+      "raw_content_sha256": "18cca3bcedd27d4578579ac156f474ed52a0885cbb41c75a25094a826afaa790",
+      "raw_gzip_sha256": "6a204317e22b4ea06cbd959205572745291666bfe0dc21bd7be1f38603228fa1",
+      "raw_uncompressed_bytes": 764,
+      "raw_compressed_bytes": 432
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "ES",
+      "http_status": 200,
+      "response_bytes": 628414,
+      "c5_rows": 100,
+      "municipalities_with_c5": 78,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 702,
+        "Bom": 476,
+        "Suficiente": 2,
+        "Regular": 32
+      },
+      "raw_file": "siaps_c5_public_2026Q2_ES_6138830b5529.json.gz",
+      "raw_content_sha256": "40904ac7d38484237566c966acceac1e12150a35b5665c55f7a2465e4fdb1aaf",
+      "raw_gzip_sha256": "6138830b55293b1cf4a3db3a82000b9897ccef9c6973c6e711659fa15efe5de1",
+      "raw_uncompressed_bytes": 30898,
+      "raw_compressed_bytes": 1985
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "GO",
+      "http_status": 200,
+      "response_bytes": 1925311,
+      "c5_rows": 277,
+      "municipalities_with_c5": 246,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 693,
+        "Bom": 1186,
+        "Suficiente": 23,
+        "Regular": 41
+      },
+      "raw_file": "siaps_c5_public_2026Q2_GO_f7316f5aee15.json.gz",
+      "raw_content_sha256": "fafa425486ab024641f0a9c5dfdbb38b63815d6f93064cc4b7b742c7b0c72753",
+      "raw_gzip_sha256": "f7316f5aee1523d7ad869d36e4b31e0c86d60649f557f46e3f8cc1bd931816b5",
+      "raw_uncompressed_bytes": 84822,
+      "raw_compressed_bytes": 4320
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "MA",
+      "http_status": 200,
+      "response_bytes": 1746651,
+      "c5_rows": 241,
+      "municipalities_with_c5": 217,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1775,
+        "Bom": 920,
+        "Suficiente": 6,
+        "Regular": 18
+      },
+      "raw_file": "siaps_c5_public_2026Q2_MA_7d402c0ac2d6.json.gz",
+      "raw_content_sha256": "3b8d0449ccd47d682c28b955a19f9a5a0641438ea07a168610f59f93b2e7f1cc",
+      "raw_gzip_sha256": "7d402c0ac2d6dd037d41136eea0661b4c68417aca372110d97881367b3fad671",
+      "raw_uncompressed_bytes": 74369,
+      "raw_compressed_bytes": 4234
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "MG",
+      "http_status": 200,
+      "response_bytes": 6469239,
+      "c5_rows": 961,
+      "municipalities_with_c5": 853,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 3949,
+        "Bom": 2643,
+        "Suficiente": 210,
+        "Regular": 94
+      },
+      "raw_file": "siaps_c5_public_2026Q2_MG_186a1477c424.json.gz",
+      "raw_content_sha256": "c3dcf88b607952f37f6220198487519be1847775212fd9c4ba3cd7a184164aa5",
+      "raw_gzip_sha256": "186a1477c424ddb1f5fbfab27ea111b6263b6e6b89612554528ca81931911a8c",
+      "raw_uncompressed_bytes": 292981,
+      "raw_compressed_bytes": 14249
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "MS",
+      "http_status": 200,
+      "response_bytes": 659948,
+      "c5_rows": 100,
+      "municipalities_with_c5": 79,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 506,
+        "Bom": 299,
+        "Suficiente": 2,
+        "Regular": 6
+      },
+      "raw_file": "siaps_c5_public_2026Q2_MS_d80662e12c10.json.gz",
+      "raw_content_sha256": "0144de648f5d3874381521b82b89eaa0c6addea884c3d4a13c7a63a3caf3f168",
+      "raw_gzip_sha256": "d80662e12c10db97ad53f4b91468133def128facd9c0ece7b7ae90e4542d37b7",
+      "raw_uncompressed_bytes": 30805,
+      "raw_compressed_bytes": 1852
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "MT",
+      "http_status": 200,
+      "response_bytes": 1082893,
+      "c5_rows": 163,
+      "municipalities_with_c5": 142,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 599,
+        "Bom": 450,
+        "Suficiente": 1,
+        "Regular": 2
+      },
+      "raw_file": "siaps_c5_public_2026Q2_MT_5e6579013ff6.json.gz",
+      "raw_content_sha256": "898d8cdf5f8af65a513f25a15d64323a11cf5fd71b62a3e42832a4a594928e26",
+      "raw_gzip_sha256": "5e6579013ff6214b7a3a50242dc2e5b0222d0d2f7c369fee2716691461ab8107",
+      "raw_uncompressed_bytes": 50254,
+      "raw_compressed_bytes": 2861
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "PA",
+      "http_status": 200,
+      "response_bytes": 1286691,
+      "c5_rows": 167,
+      "municipalities_with_c5": 143,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1503,
+        "Bom": 757,
+        "Suficiente": 35,
+        "Regular": 31
+      },
+      "raw_file": "siaps_c5_public_2026Q2_PA_41f970f931ea.json.gz",
+      "raw_content_sha256": "94cd4cb5ac0afd115fb5df579d8b479fd2012b8b88c037ab50207d9d2e56b91c",
+      "raw_gzip_sha256": "41f970f931ea5258608fb828d47d982161cdd796f53758d71e3322ef50155fee",
+      "raw_uncompressed_bytes": 51361,
+      "raw_compressed_bytes": 2931
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "PB",
+      "http_status": 200,
+      "response_bytes": 1613248,
+      "c5_rows": 227,
+      "municipalities_with_c5": 223,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 778,
+        "Bom": 809,
+        "Suficiente": 32,
+        "Regular": 12
+      },
+      "raw_file": "siaps_c5_public_2026Q2_PB_67ef3ce1b620.json.gz",
+      "raw_content_sha256": "9115e9a0c90c831b3bbc0945529396dbb9eeb154c1f6b078a44226a68bf121d2",
+      "raw_gzip_sha256": "67ef3ce1b62017b1a926fc02bff0c8dff48acb49e0af77adf9b0ec2fac343f64",
+      "raw_uncompressed_bytes": 69355,
+      "raw_compressed_bytes": 3741
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "PE",
+      "http_status": 200,
+      "response_bytes": 1495314,
+      "c5_rows": 218,
+      "municipalities_with_c5": 185,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1167,
+        "Bom": 1662,
+        "Suficiente": 135,
+        "Regular": 30
+      },
+      "raw_file": "siaps_c5_public_2026Q2_PE_36e2a8ce7ba9.json.gz",
+      "raw_content_sha256": "8d99a7f7e91aadb94558ec4bc3caa408603f0a18133584de85cb91221243ac4d",
+      "raw_gzip_sha256": "36e2a8ce7ba9dbf6e1149cea87692ee3a448162c1441e7275ede0e22803b2c4c",
+      "raw_uncompressed_bytes": 66491,
+      "raw_compressed_bytes": 3640
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "PI",
+      "http_status": 200,
+      "response_bytes": 1649760,
+      "c5_rows": 226,
+      "municipalities_with_c5": 224,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 913,
+        "Bom": 483,
+        "Suficiente": 6,
+        "Regular": 2
+      },
+      "raw_file": "siaps_c5_public_2026Q2_PI_45be8b6e56f1.json.gz",
+      "raw_content_sha256": "c1317e34ea7aaecfa8d4e09ed0e32f11f1d7120c8f49fee133a09d0d31a242e6",
+      "raw_gzip_sha256": "45be8b6e56f16865b37916da6fb6240a9e54ee60f210078a074d189fdb893b3a",
+      "raw_uncompressed_bytes": 69929,
+      "raw_compressed_bytes": 3849
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "PR",
+      "http_status": 200,
+      "response_bytes": 2957998,
+      "c5_rows": 491,
+      "municipalities_with_c5": 399,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 2101,
+        "Bom": 1190,
+        "Suficiente": 47,
+        "Regular": 48
+      },
+      "raw_file": "siaps_c5_public_2026Q2_PR_90f5a8da0a4f.json.gz",
+      "raw_content_sha256": "ca9850ff716c1dce9928b6b04ce742a5d0d4942fd9af310d312400453394a683",
+      "raw_gzip_sha256": "90f5a8da0a4f65aabf5557f46d98516057ec27d27320b254e1aaff3a7798a713",
+      "raw_uncompressed_bytes": 149958,
+      "raw_compressed_bytes": 7481
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "RJ",
+      "http_status": 200,
+      "response_bytes": 821784,
+      "c5_rows": 124,
+      "municipalities_with_c5": 92,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1629,
+        "Bom": 2032,
+        "Suficiente": 66,
+        "Regular": 168
+      },
+      "raw_file": "siaps_c5_public_2026Q2_RJ_f164b76bc3a2.json.gz",
+      "raw_content_sha256": "b9be76e9e5efe526f418ebfb86605c612c433a6df46ad53527b012e7180e4d14",
+      "raw_gzip_sha256": "f164b76bc3a27b449044765c82193ff3b2d19ae09adfd418b199cfcecd4fec4c",
+      "raw_uncompressed_bytes": 38256,
+      "raw_compressed_bytes": 2420
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "RN",
+      "http_status": 200,
+      "response_bytes": 1250502,
+      "c5_rows": 174,
+      "municipalities_with_c5": 167,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 676,
+        "Bom": 528,
+        "Suficiente": 29,
+        "Regular": 26
+      },
+      "raw_file": "siaps_c5_public_2026Q2_RN_d4ed441ffb23.json.gz",
+      "raw_content_sha256": "e0149c0ccb86fdea4ce8eb2161418dd00839ff9b8a91775e44aa1b32681878e4",
+      "raw_gzip_sha256": "d4ed441ffb23821f75c0331aa725e57e9fc7e4c828400faf2cef57c61fb047e5",
+      "raw_uncompressed_bytes": 53395,
+      "raw_compressed_bytes": 3084
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "RO",
+      "http_status": 200,
+      "response_bytes": 389240,
+      "c5_rows": 58,
+      "municipalities_with_c5": 52,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 179,
+        "Bom": 279,
+        "Suficiente": 0,
+        "Regular": 8
+      },
+      "raw_file": "siaps_c5_public_2026Q2_RO_fdc173fbe9cd.json.gz",
+      "raw_content_sha256": "b6877c0501afaa7f6e2d41eb6972e1568b786d6e3dc6319b4d4b8cd438c11fbd",
+      "raw_gzip_sha256": "fdc173fbe9cddcd390d6efc266b3ff6c907d5793f426337d5fd63939ead8be32",
+      "raw_uncompressed_bytes": 18225,
+      "raw_compressed_bytes": 1406
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "RR",
+      "http_status": 200,
+      "response_bytes": 131179,
+      "c5_rows": 15,
+      "municipalities_with_c5": 15,
+      "team_types": [
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 89,
+        "Bom": 161,
+        "Suficiente": 0,
+        "Regular": 0
+      },
+      "raw_file": "siaps_c5_public_2026Q2_RR_c6c8912400d3.json.gz",
+      "raw_content_sha256": "9eff976c40bedc1a7784d4605dd56ffe55d43132dcad3cb0f1e66048c871c0f1",
+      "raw_gzip_sha256": "c6c8912400d34e4a1a1214451d94779bfb5b2559ed2f52183a0c410a0912eced",
+      "raw_uncompressed_bytes": 4982,
+      "raw_compressed_bytes": 688
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "RS",
+      "http_status": 200,
+      "response_bytes": 3868005,
+      "c5_rows": 628,
+      "municipalities_with_c5": 496,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1583,
+        "Bom": 1538,
+        "Suficiente": 90,
+        "Regular": 88
+      },
+      "raw_file": "siaps_c5_public_2026Q2_RS_96a107c1511b.json.gz",
+      "raw_content_sha256": "d0ffb7d881f2bd485e1a1806bbc926840460f34220f71b3378a56f9170b26abd",
+      "raw_gzip_sha256": "96a107c1511b7dc4a7981068f75c23adc2188b2f7e1510e560ea8e7c95472d83",
+      "raw_uncompressed_bytes": 191558,
+      "raw_compressed_bytes": 9467
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "SC",
+      "http_status": 200,
+      "response_bytes": 2257685,
+      "c5_rows": 346,
+      "municipalities_with_c5": 295,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 1456,
+        "Bom": 1002,
+        "Suficiente": 64,
+        "Regular": 88
+      },
+      "raw_file": "siaps_c5_public_2026Q2_SC_10eacb5acd3a.json.gz",
+      "raw_content_sha256": "b34a240f0351a0c4d1b8bc61db1c7d55f2701d2e528cf275e5a49833678fc4ac",
+      "raw_gzip_sha256": "10eacb5acd3a2045a50b6966e1bf38f7c6c8770bb748118786944a5f1abf8ad7",
+      "raw_uncompressed_bytes": 105476,
+      "raw_compressed_bytes": 5383
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "SE",
+      "http_status": 200,
+      "response_bytes": 594753,
+      "c5_rows": 86,
+      "municipalities_with_c5": 75,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 384,
+        "Bom": 396,
+        "Suficiente": 1,
+        "Regular": 6
+      },
+      "raw_file": "siaps_c5_public_2026Q2_SE_a83d252fd748.json.gz",
+      "raw_content_sha256": "b986462150cc6d5ef05d819df35ba1262f81e799037d44d84e0e0b9fddd99a81",
+      "raw_gzip_sha256": "a83d252fd7488f3db2712e4c552a78ecdd0ca471d44c7a7e8146650cef25a0d3",
+      "raw_uncompressed_bytes": 26657,
+      "raw_compressed_bytes": 1759
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "SP",
+      "http_status": 200,
+      "response_bytes": 5318535,
+      "c5_rows": 953,
+      "municipalities_with_c5": 645,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 5196,
+        "Bom": 3851,
+        "Suficiente": 470,
+        "Regular": 343
+      },
+      "raw_file": "siaps_c5_public_2026Q2_SP_cbba5d684295.json.gz",
+      "raw_content_sha256": "6f9e1a40b7b6690cff76022777ba4776e55451e38486236a4c00846ab6afcc1c",
+      "raw_gzip_sha256": "cbba5d6842953291cdf5ba2186f932bb23aadc904f41a0a494008a6eb9b28abb",
+      "raw_uncompressed_bytes": 289407,
+      "raw_compressed_bytes": 14016
+    },
+    {
+      "quadrimester": "2026Q2",
+      "uf": "TO",
+      "http_status": 200,
+      "response_bytes": 1011138,
+      "c5_rows": 147,
+      "municipalities_with_c5": 139,
+      "team_types": [
+        "eAP",
+        "eSF"
+      ],
+      "c5_team_totals": {
+        "Ótimo": 456,
+        "Bom": 169,
+        "Suficiente": 0,
+        "Regular": 10
+      },
+      "raw_file": "siaps_c5_public_2026Q2_TO_dd597aac32a5.json.gz",
+      "raw_content_sha256": "c9386a0618dab909b6ee4ce93ffcec940e8bbdc8249f35ef68ab33d2fe272261",
+      "raw_gzip_sha256": "dd597aac32a56503160b3d84d2f3d4f571bbf88b77e4486687f2b153ac282e19",
+      "raw_uncompressed_bytes": 45461,
+      "raw_compressed_bytes": 2503
+    }
+  ],
+  "total_normalized_rows": 132256,
+  "data_scope": "public aggregate municipality × quadrimester × team type × C5 classification counts",
+  "person_level_data": false,
+  "team_identifiers_included": false,
+  "raw_retention": "C5-only, state-partitioned, gzip-compressed public aggregate source rows.",
+  "interpretation": "C5 team classification counts; not individual hypertension control or patient outcomes",
+  "processed_file": "c5_municipio_quadrimestre.csv",
+  "processed_sha256": "b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d",
+  "processed_rows": 132256,
+  "municipality_count_union": 5570,
+  "raw_files": [
+    {
+      "filename": "siaps_c5_public_2025Q1_AP_60f49c19bee9.json.gz",
+      "sha256": "60f49c19bee975c0cdeb70ef3f90384a3a5b955b9bd8b79135a3047054b46c54",
+      "bytes": 770
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_AC_8bc29bc26baf.json.gz",
+      "sha256": "8bc29bc26baf84fecc65afb52c09aca8794da621d18bcad7f917b87dcbd61e98",
+      "bytes": 938
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_ES_52984b8af96d.json.gz",
+      "sha256": "52984b8af96ddd6825d0a189e95dbeff2cd385a3d2520279a918f0e96402fde3",
+      "bytes": 2000
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_AL_568c8507808c.json.gz",
+      "sha256": "568c8507808cb48088a6a7376ef05f78257385368ef0fe97192aeba448b886dc",
+      "bytes": 2252
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_AM_8e49845a5811.json.gz",
+      "sha256": "8e49845a58118e972077fd28c3fed1b40884922c39962d9a1d8a9d7ab8c968d2",
+      "bytes": 1509
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_DF_3940ba001e68.json.gz",
+      "sha256": "3940ba001e682ac254d4844ad2d5c4bc36f5ee10e46607111d768f181480bbe3",
+      "bytes": 432
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_MA_cc24ca34e742.json.gz",
+      "sha256": "cc24ca34e74256dc01fc4d88ed676d480fedeb00598212f9286f18db16609e6a",
+      "bytes": 4333
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_MS_d00a25c62438.json.gz",
+      "sha256": "d00a25c62438e71b447d2cb653244b59dbf12af965a02be5996c8f2b4d040489",
+      "bytes": 1862
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_MT_77bd8c1b29f6.json.gz",
+      "sha256": "77bd8c1b29f63a1409eeea00f7caa7f45ecf34208a849d1ddd412629961c8f35",
+      "bytes": 2866
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_GO_492c4e505a89.json.gz",
+      "sha256": "492c4e505a898542bf21fd497d0a496cd8a72d5306f7f027284ace2e7c619c9a",
+      "bytes": 4318
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_CE_0d61a5427e51.json.gz",
+      "sha256": "0d61a5427e5167ad56ee9662912998e6ebc21b1b7ad30c50c38d895979d9309b",
+      "bytes": 3454
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_PI_9bb1dbed52c7.json.gz",
+      "sha256": "9bb1dbed52c73ec03bd23b2e4cb871acc93cad990c168074c2af578642265869",
+      "bytes": 3910
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_BA_b1bfe43e3dfc.json.gz",
+      "sha256": "b1bfe43e3dfc01696eff0bfa971efa0f7d730e9564a5bd9fcc00f32e80a1ef12",
+      "bytes": 7571
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_PB_9886d9d235af.json.gz",
+      "sha256": "9886d9d235af19a32bca2b3ad6c7a671e3079cfc614e4f8d8cb981481e699fcb",
+      "bytes": 3772
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_PA_ffbef3e6039d.json.gz",
+      "sha256": "ffbef3e6039dcb9ddf6989bb3d91aaee4b3f7e1e912513dcc506a8f9791d7e71",
+      "bytes": 3089
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_RN_8638cc534c96.json.gz",
+      "sha256": "8638cc534c962651cc995b1b950c551d1d73b1a634cc938a3922a3ffff270417",
+      "bytes": 3144
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_RO_148d284c5065.json.gz",
+      "sha256": "148d284c5065a937cbcb591989654461e7d8e9a5303de6f9172b8ca904eb67a3",
+      "bytes": 1440
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_RS_a8ccb1226530.json.gz",
+      "sha256": "a8ccb122653040b07eab24d6b15b021fcb0fc52329ad718becf75b1452f043cb",
+      "bytes": 9536
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_PR_8817e89c7fc9.json.gz",
+      "sha256": "8817e89c7fc96b82a59ad0ea68288669b422eb54ebbe53154c8c6724c0a4bd7e",
+      "bytes": 7591
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_PE_3eaddcb460e9.json.gz",
+      "sha256": "3eaddcb460e967049a44bcf6698e63a5c192ee314a60caeada384d807b91416f",
+      "bytes": 3762
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_MG_ba2a79fea864.json.gz",
+      "sha256": "ba2a79fea864d964b9ac6b0b0fdd2068175b00f395b3aaacef0a18c93f35854e",
+      "bytes": 14528
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_TO_de75e2f842ee.json.gz",
+      "sha256": "de75e2f842ee5fad7ce8ba554da97a3846f4875f134ba164d5abda5ebfdaf775",
+      "bytes": 2503
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_SC_202c95e59630.json.gz",
+      "sha256": "202c95e5963094a6922ccb4cd8cdb96c736cf06b1662ef700869e148692d4729",
+      "bytes": 5488
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_RJ_c61a0b65f885.json.gz",
+      "sha256": "c61a0b65f8854125d6eaab90d04253878b3b973f9386eeba4df353216235ee46",
+      "bytes": 2476
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_RR_790bfacbb1b4.json.gz",
+      "sha256": "790bfacbb1b46bdb0ff5175736f61415e6d2fa0bacdb74cac7de6e9d44ef5016",
+      "bytes": 703
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_SE_3c0f61f8d4b4.json.gz",
+      "sha256": "3c0f61f8d4b421119c67e2e7d2b09c24b6b09328708fc5633bf3cbc3b3312d56",
+      "bytes": 1812
+    },
+    {
+      "filename": "siaps_c5_public_2025Q1_SP_12b459d97291.json.gz",
+      "sha256": "12b459d9729121a4f496651550ae331fb57b31c967796ab3556ed4ba3fb79366",
+      "bytes": 14215
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_AP_a105eb51058e.json.gz",
+      "sha256": "a105eb51058efcf5a5e12e63aa2281c105fba203dadc763051d1210083ff95dd",
+      "bytes": 765
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_AM_b178aedb89fa.json.gz",
+      "sha256": "b178aedb89faa48e493fb148a9a472e21b3a1c005846aeb312794eba9e174022",
+      "bytes": 1493
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_AL_7d18eb7ffee0.json.gz",
+      "sha256": "7d18eb7ffee0852c99cfd5c942321a08f92f21ddf42f7af5ad65b07ae1e5cabc",
+      "bytes": 2238
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_GO_0664460ef315.json.gz",
+      "sha256": "0664460ef315b038f4c212f23841053d47620e128eb87f9a726d0bb842965d3e",
+      "bytes": 4375
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_AC_e4f099276597.json.gz",
+      "sha256": "e4f099276597dd21f928ed648dbd366a735c30245f140f1fded92a5a1ae1d8c4",
+      "bytes": 937
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_DF_2daf7101d21a.json.gz",
+      "sha256": "2daf7101d21a158fc19e65179662fc7568853948de931c25649d9b8afc711fb3",
+      "bytes": 431
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_ES_dd3f2f8e5edb.json.gz",
+      "sha256": "dd3f2f8e5edbec9cd2c921a80c193658093ab9ee8f200eb1a6c1ffed8cf45ab9",
+      "bytes": 2022
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_MS_3ded2aa5a355.json.gz",
+      "sha256": "3ded2aa5a355be1f5f7e044e0ac11729ac7501c2651969d0f48124d7a5e96d74",
+      "bytes": 1845
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_MA_74c01d5565ee.json.gz",
+      "sha256": "74c01d5565eef41b99c62c87f1f52a3ae1419b13364fbb067cd09fd353b3f6c7",
+      "bytes": 4282
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_CE_4ccf991d154f.json.gz",
+      "sha256": "4ccf991d154f2bf7fcba6a10432e181ce5e773482b224462010d95e7906f9985",
+      "bytes": 3386
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_MT_e87f2496d299.json.gz",
+      "sha256": "e87f2496d299e8d480b9f250a6811715aa8cea207e02ae1bd1356d30e50d0401",
+      "bytes": 2894
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_BA_30ce967d6ee2.json.gz",
+      "sha256": "30ce967d6ee224394e2ea508ea792c4f4f2fbd20ffb6d12c012fe76ea940fe0f",
+      "bytes": 7487
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_PB_e1e0d1d99c74.json.gz",
+      "sha256": "e1e0d1d99c7483dd757fd49f1144ff1241a3126624b10ab28e8f45bae3dbb394",
+      "bytes": 3740
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_RJ_f8677fba4163.json.gz",
+      "sha256": "f8677fba41636bfcd4e8fb82be54de1462608fa80a0946e46408eea124f938c8",
+      "bytes": 2474
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_PA_cbcdbc897b7a.json.gz",
+      "sha256": "cbcdbc897b7a0b19b621f435ce209fe2916b6978e716e53cd3a11da0ca8340f9",
+      "bytes": 3029
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_PI_2e15ed7bf73a.json.gz",
+      "sha256": "2e15ed7bf73aa6812792f6cd6f6a84e704fa77a384d9da2949b595dbd4694809",
+      "bytes": 3900
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_RR_99e5d7e44cb4.json.gz",
+      "sha256": "99e5d7e44cb421bb3d63e056747972e6c076a9aae549200d4b1ab05c04010e4c",
+      "bytes": 701
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_RO_293a20f04326.json.gz",
+      "sha256": "293a20f043262a73e8d59e0b3a3e1cd18afb1474d1b7670e540b147b78f9a577",
+      "bytes": 1430
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_RN_4be7a6f57094.json.gz",
+      "sha256": "4be7a6f570942296b5ed6e3354a9add915c188b7186958485d7b5b51f36257b7",
+      "bytes": 3136
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_PE_3dbc2971c3f2.json.gz",
+      "sha256": "3dbc2971c3f2621053a0d9a294b5fc65f95ec05904fba55f781e220be6be21dd",
+      "bytes": 3739
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_PR_f6f0b1be083e.json.gz",
+      "sha256": "f6f0b1be083e3e26e66eb36bedbdf6e59b42b987f2ecbb89a49058d0488f86df",
+      "bytes": 7564
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_TO_94a368b1b13d.json.gz",
+      "sha256": "94a368b1b13d8299f1442f50402c30a1e9dc39c4657db39ad1155f55b7ac4c3d",
+      "bytes": 2534
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_SE_dcb43747d03d.json.gz",
+      "sha256": "dcb43747d03dc7e6c1cb8dbead8513539814c372bc3a343375f86a935925a248",
+      "bytes": 1783
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_MG_10ce0dafd3ef.json.gz",
+      "sha256": "10ce0dafd3efddcc780a152c81a792afd560533162c6e1ff594d90d587aee73b",
+      "bytes": 14519
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_RS_05fe7d43ef77.json.gz",
+      "sha256": "05fe7d43ef77cdf621836fb5b966f8eef673cd83290a8348ff89ac48d8554c44",
+      "bytes": 9558
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_SC_d1657cdd4946.json.gz",
+      "sha256": "d1657cdd4946e46d073a302d9cfd1ff72782c8e9f81eb4128b88d168584bab4d",
+      "bytes": 5430
+    },
+    {
+      "filename": "siaps_c5_public_2025Q2_SP_92796d529a5b.json.gz",
+      "sha256": "92796d529a5bd4b2636df9022782e4adf9ced015abb34143ace2bb0fa65f7468",
+      "bytes": 14172
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_AC_a41165a2b396.json.gz",
+      "sha256": "a41165a2b396ab06c7a1783d307f1e875c953ea944061e4e599441cf3a898836",
+      "bytes": 937
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_AL_14a69a57992c.json.gz",
+      "sha256": "14a69a57992c4ebeb94876aba0f6a2b8f344949d7ea220eca10feee6a7fd28d5",
+      "bytes": 2205
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_AP_ef17f84ea68b.json.gz",
+      "sha256": "ef17f84ea68b0e721d601bbadcd1c67e9de423a34215e80da5e07ed0a8ba4703",
+      "bytes": 762
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_DF_fff97cf61719.json.gz",
+      "sha256": "fff97cf61719cc523a1b963258b4f96c86ee31eb4e332e6537500750d290eb05",
+      "bytes": 431
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_MA_7cb395f72f8f.json.gz",
+      "sha256": "7cb395f72f8fabc0f217535982695aff80df4dd101eaee9f59fde6f64d65dd33",
+      "bytes": 4247
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_AM_be8eb6e94a96.json.gz",
+      "sha256": "be8eb6e94a965a43f08b4b671921f317023a697d1c0720c3a3a5bc892b165e91",
+      "bytes": 1480
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_MS_5bd1baf87056.json.gz",
+      "sha256": "5bd1baf8705634ad81b21f3d536cfa6c56b8b397ce22daba7b7df02bfbac9d6e",
+      "bytes": 1857
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_ES_ffff88766468.json.gz",
+      "sha256": "ffff88766468605c2b4d4224fe103c76455036e6fa89e53add7939455b74ec0a",
+      "bytes": 2015
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_GO_689404aab4e0.json.gz",
+      "sha256": "689404aab4e07e2371e99fc4fb1456bae1bbb1d7a5f65a3e9d5bb5f07ab38661",
+      "bytes": 4342
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_CE_20b84798cf26.json.gz",
+      "sha256": "20b84798cf2647ea5684c7f520393aba9d2ee88278b9abc08bc9377e687eeca4",
+      "bytes": 3417
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_MT_ca34a2ef4905.json.gz",
+      "sha256": "ca34a2ef4905df5113f67caf246044caea444427fbd2e83c5266443bc8c8d29b",
+      "bytes": 2922
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_PI_c3b521d4782c.json.gz",
+      "sha256": "c3b521d4782cab4be3ac2007ea4d47da50d6a462c09660a8db2cc78820858223",
+      "bytes": 3890
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_PA_e6cf2203818a.json.gz",
+      "sha256": "e6cf2203818ae8613ec9c2f377729e0d3b680ae962e628abf860b331fce869cc",
+      "bytes": 2999
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_PB_37788d86337f.json.gz",
+      "sha256": "37788d86337f07d9a4627a4e45b5b684b7ddf5d359c49cb059ed815520fa955c",
+      "bytes": 3724
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_BA_69a05bffdf82.json.gz",
+      "sha256": "69a05bffdf82f9216aad72941acbd067f40df722e5424ddc818972e3eb5b880c",
+      "bytes": 7389
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_RN_f13d5226ca0b.json.gz",
+      "sha256": "f13d5226ca0ba36d9c54fa73c7909d7224cf42da71bb4390fa0b93deecaf6981",
+      "bytes": 3122
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_RR_e1d2e95d33a5.json.gz",
+      "sha256": "e1d2e95d33a530f33e07684dc617dc645b2c091968e1d674b0823f72741c529b",
+      "bytes": 689
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_RO_ca1ba539aded.json.gz",
+      "sha256": "ca1ba539aded234eb6328a102557171eb6442487b2531c3d1ebcea3020cb425e",
+      "bytes": 1430
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_SC_3cbba353f13c.json.gz",
+      "sha256": "3cbba353f13c305cbe85b865e3ec80d64232e28417b1bbaa0892cf38634efa50",
+      "bytes": 5439
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_PE_d28679e1b94a.json.gz",
+      "sha256": "d28679e1b94a374afa29d0bab3a17b1c798853d4a218cdd1885ab5a7b6ab1c1f",
+      "bytes": 3713
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_SE_7d6ac9800d4f.json.gz",
+      "sha256": "7d6ac9800d4f5a81834dcc784ffdc6abe0109ee71f986225fe5942c145d6839d",
+      "bytes": 1780
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_SP_9149e5c43bcb.json.gz",
+      "sha256": "9149e5c43bcb60ca5da07bdb644707cfa531559aaf4517b571f4963edb3453c2",
+      "bytes": 14193
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_MG_7481df416962.json.gz",
+      "sha256": "7481df416962c14477eaaeba3364c2c4f36d9fffb38b767a08bed765b53bd770",
+      "bytes": 14325
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_TO_d7ef44737151.json.gz",
+      "sha256": "d7ef44737151a111a4982269767ba47650b87ad576fddaacd0917cda0494fc6b",
+      "bytes": 2509
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_PR_1d10836b4f7a.json.gz",
+      "sha256": "1d10836b4f7a5414df580c11635e400f54ab3c0594a4f74de73d60d8d3166af2",
+      "bytes": 7495
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_RJ_4f130c5cd8fd.json.gz",
+      "sha256": "4f130c5cd8fdd299b35048db29b231d8618fcf59394bdbb675dc2a8ffac77949",
+      "bytes": 2439
+    },
+    {
+      "filename": "siaps_c5_public_2025Q3_RS_70a8e6ccf857.json.gz",
+      "sha256": "70a8e6ccf857bcaf997250ba5c28a5f12fafb376f136572c605fa8ad65d3dd97",
+      "bytes": 9541
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_AP_193aa103a85a.json.gz",
+      "sha256": "193aa103a85aba7c2a7a5f40cd9dba4dd53c308b9a7da3130cc45ca96f70e6ad",
+      "bytes": 769
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_AC_4a05dc77be52.json.gz",
+      "sha256": "4a05dc77be521e94e51b0a94a34a5216302ce922f161e028593e5094b722b81d",
+      "bytes": 934
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_AM_6544f95a07d1.json.gz",
+      "sha256": "6544f95a07d167dcff386fd054b9070fa5a9e206687eebecfa2baf1d02c27255",
+      "bytes": 1474
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_AL_302c363bb168.json.gz",
+      "sha256": "302c363bb168add65e611040206175ff2620b4a50a477e8b32ee7d661c7c8857",
+      "bytes": 2173
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_CE_080a5dbac7c7.json.gz",
+      "sha256": "080a5dbac7c757e581d5d15d38e0a6152dbe3d42c99372158ca76578c79f4a66",
+      "bytes": 3382
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_BA_c056a2d63d89.json.gz",
+      "sha256": "c056a2d63d8913ec59a86d4b513b14baf0cb514e2614906dc7f2a823d7ed580f",
+      "bytes": 7446
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_DF_9af132061cb1.json.gz",
+      "sha256": "9af132061cb1a1a2d18d4dcf63e18964400c5c730792ed73ef39b96134e88efa",
+      "bytes": 432
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_ES_a00bd85fca6c.json.gz",
+      "sha256": "a00bd85fca6ccdb5767f51c42d7889c312a3edcaf12e0fdc2fc3781d8f68cc3b",
+      "bytes": 1976
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_GO_fc4e6fb44049.json.gz",
+      "sha256": "fc4e6fb44049dafef3f249910e33c294a23b390213f4098dd053a7b7c86edf09",
+      "bytes": 4342
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_MA_599668242085.json.gz",
+      "sha256": "5996682420856e9167b317d7f2ced2f55c5bef459c4c5a689714948c23b6f08d",
+      "bytes": 4219
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_MG_96efbde59f0d.json.gz",
+      "sha256": "96efbde59f0dc7a5109b4d06f3e935d3b085367f851ae89dbe6d8ddf968f2fcc",
+      "bytes": 14296
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_PB_79f19b3e9faa.json.gz",
+      "sha256": "79f19b3e9faa10b510fcacf8f21fe7e2089c50a4ab61c5f551b25965671b0359",
+      "bytes": 3729
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_PE_caa4a980e92e.json.gz",
+      "sha256": "caa4a980e92ef2b59a93606d44a82724395985d2285b0a72d4dc34734e63d429",
+      "bytes": 3723
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_PA_f5e93e3e3674.json.gz",
+      "sha256": "f5e93e3e3674b3183b5a066bcd54f3a3dca31ddd688e00e364a177798aad3a3c",
+      "bytes": 2991
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_PI_4949cc2e9131.json.gz",
+      "sha256": "4949cc2e9131f7af30207cb18086d028d0c7f1b40ea37edc7862f50ba3f003e4",
+      "bytes": 3877
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_RJ_d346196ffeed.json.gz",
+      "sha256": "d346196ffeed5a0598e03aa84019c58b2b8f97036ec984043543572ebdf349c5",
+      "bytes": 2407
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_RN_b45718329806.json.gz",
+      "sha256": "b45718329806952fe30dc801322c25de10745580ced44237e70e8516cf7644a6",
+      "bytes": 3088
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_RO_2f9681eb44cb.json.gz",
+      "sha256": "2f9681eb44cb5d76187afe1f8757f4fddfdb313327e934fae4a4d7a731e1345d",
+      "bytes": 1417
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_MS_e03f5dcd0a2b.json.gz",
+      "sha256": "e03f5dcd0a2bb7e7c8d1d43ad1cc5a55b8e3cbe96e5e236b233adbf9456d61c0",
+      "bytes": 1864
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_RR_2a338f17e110.json.gz",
+      "sha256": "2a338f17e1109b959b5ec722b67befd9473be11e8286f8f22577588766db983d",
+      "bytes": 685
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_RS_4a9ce0ef9e59.json.gz",
+      "sha256": "4a9ce0ef9e5927490b8d87442aa9806d2d7b233618a9b11549ce0f8c94011175",
+      "bytes": 9508
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_SC_3a70579552cd.json.gz",
+      "sha256": "3a70579552cd463a06fb79f03b66bcbd6d3bb678fbe76dc44766badb8855f6dc",
+      "bytes": 5400
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_SE_30e35c4b14ad.json.gz",
+      "sha256": "30e35c4b14ad1be154fe6c5046fc6e00c95eb935ff5352f91ae39d4d9b084ad6",
+      "bytes": 1765
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_TO_89ffdde43710.json.gz",
+      "sha256": "89ffdde437108d2ab05a5f5678845dc7cf53cfc5d4a003f6290a39b27ec44141",
+      "bytes": 2500
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_SP_18074c751219.json.gz",
+      "sha256": "18074c75121961f50cba6bd050e59904f830255410e85fdca5d35956ce32eb55",
+      "bytes": 14089
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_MT_5d9119bcdb30.json.gz",
+      "sha256": "5d9119bcdb30b2faccf08a430f90f6ba555cbe37b515e10979cb936c810d6b0b",
+      "bytes": 2858
+    },
+    {
+      "filename": "siaps_c5_public_2026Q1_PR_a0527ff8252f.json.gz",
+      "sha256": "a0527ff8252f7d1a16738b069273572b8417040fde84f78caa12dd6129bea3f0",
+      "bytes": 7582
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_AM_67320513a48b.json.gz",
+      "sha256": "67320513a48be79fcd4a62c0042346c8367cb470d7edc198252764e6ebc4737e",
+      "bytes": 1486
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_AC_5b23fb9d742b.json.gz",
+      "sha256": "5b23fb9d742b0a38c76330c8b5b571a956e8895df040218e782402222af15301",
+      "bytes": 933
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_AL_706c9ae195fa.json.gz",
+      "sha256": "706c9ae195fa884a367efd935f6d7388ae0aa0e1d48d55564a36f612632c87eb",
+      "bytes": 2185
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_BA_5f6ecece87df.json.gz",
+      "sha256": "5f6ecece87df6044c4ed6af6b973e4e62f4b65517ec0b3d006df924707eaf2fb",
+      "bytes": 7389
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_DF_6a204317e22b.json.gz",
+      "sha256": "6a204317e22b4ea06cbd959205572745291666bfe0dc21bd7be1f38603228fa1",
+      "bytes": 432
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_ES_6138830b5529.json.gz",
+      "sha256": "6138830b55293b1cf4a3db3a82000b9897ccef9c6973c6e711659fa15efe5de1",
+      "bytes": 1985
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_GO_f7316f5aee15.json.gz",
+      "sha256": "f7316f5aee1523d7ad869d36e4b31e0c86d60649f557f46e3f8cc1bd931816b5",
+      "bytes": 4320
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_MA_7d402c0ac2d6.json.gz",
+      "sha256": "7d402c0ac2d6dd037d41136eea0661b4c68417aca372110d97881367b3fad671",
+      "bytes": 4234
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_MS_d80662e12c10.json.gz",
+      "sha256": "d80662e12c10db97ad53f4b91468133def128facd9c0ece7b7ae90e4542d37b7",
+      "bytes": 1852
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_PB_67ef3ce1b620.json.gz",
+      "sha256": "67ef3ce1b62017b1a926fc02bff0c8dff48acb49e0af77adf9b0ec2fac343f64",
+      "bytes": 3741
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_MG_186a1477c424.json.gz",
+      "sha256": "186a1477c424ddb1f5fbfab27ea111b6263b6e6b89612554528ca81931911a8c",
+      "bytes": 14249
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_AP_876c3dc7a7a5.json.gz",
+      "sha256": "876c3dc7a7a56966b3dc4667c8e406ef6ad7442af23ce791468a723303ba7688",
+      "bytes": 770
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_PA_41f970f931ea.json.gz",
+      "sha256": "41f970f931ea5258608fb828d47d982161cdd796f53758d71e3322ef50155fee",
+      "bytes": 2931
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_PE_36e2a8ce7ba9.json.gz",
+      "sha256": "36e2a8ce7ba9dbf6e1149cea87692ee3a448162c1441e7275ede0e22803b2c4c",
+      "bytes": 3640
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_PI_45be8b6e56f1.json.gz",
+      "sha256": "45be8b6e56f16865b37916da6fb6240a9e54ee60f210078a074d189fdb893b3a",
+      "bytes": 3849
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_RJ_f164b76bc3a2.json.gz",
+      "sha256": "f164b76bc3a27b449044765c82193ff3b2d19ae09adfd418b199cfcecd4fec4c",
+      "bytes": 2420
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_PR_90f5a8da0a4f.json.gz",
+      "sha256": "90f5a8da0a4f65aabf5557f46d98516057ec27d27320b254e1aaff3a7798a713",
+      "bytes": 7481
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_RO_fdc173fbe9cd.json.gz",
+      "sha256": "fdc173fbe9cddcd390d6efc266b3ff6c907d5793f426337d5fd63939ead8be32",
+      "bytes": 1406
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_RN_d4ed441ffb23.json.gz",
+      "sha256": "d4ed441ffb23821f75c0331aa725e57e9fc7e4c828400faf2cef57c61fb047e5",
+      "bytes": 3084
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_RR_c6c8912400d3.json.gz",
+      "sha256": "c6c8912400d34e4a1a1214451d94779bfb5b2559ed2f52183a0c410a0912eced",
+      "bytes": 688
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_SC_10eacb5acd3a.json.gz",
+      "sha256": "10eacb5acd3a2045a50b6966e1bf38f7c6c8770bb748118786944a5f1abf8ad7",
+      "bytes": 5383
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_RS_96a107c1511b.json.gz",
+      "sha256": "96a107c1511b7dc4a7981068f75c23adc2188b2f7e1510e560ea8e7c95472d83",
+      "bytes": 9467
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_TO_dd597aac32a5.json.gz",
+      "sha256": "dd597aac32a56503160b3d84d2f3d4f571bbf88b77e4486687f2b153ac282e19",
+      "bytes": 2503
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_SP_cbba5d684295.json.gz",
+      "sha256": "cbba5d6842953291cdf5ba2186f932bb23aadc904f41a0a494008a6eb9b28abb",
+      "bytes": 14016
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_MT_5e6579013ff6.json.gz",
+      "sha256": "5e6579013ff6214b7a3a50242dc2e5b0222d0d2f7c369fee2716691461ab8107",
+      "bytes": 2861
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_SE_a83d252fd748.json.gz",
+      "sha256": "a83d252fd7488f3db2712e4c552a78ecdd0ca471d44c7a7e8146650cef25a0d3",
+      "bytes": 1759
+    },
+    {
+      "filename": "siaps_c5_public_2026Q2_CE_f807901923f0.json.gz",
+      "sha256": "f807901923f0daa2bdb72a37febd668f35dc7ab0d74490079ebc57054eddab2d",
+      "bytes": 3338
+    }
+  ]
+}

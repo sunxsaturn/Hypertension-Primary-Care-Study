@@ -1,7 +1,7 @@
 {
   "source": "IBGE SIDRA — Censo Demográfico 2022, table 10295",
   "source_url": "https://apisidra.ibge.gov.br/values/t/10295/n6/all/v/13431,13534/p/2022/c2/6794/c86/95251/c58/95253",
-  "retrieved_at_utc": "2026-12-09T00:26:06.976537+00:00",
+  "retrieved_at_utc": "2026-12-09T00:55:57.990352+00:00",
   "table_id": "10295",
   "period": "2022",
   "variables": {
