@@ -1,7 +1,10 @@
-# Protocolo — versão 0.3 (rascunho condicionado à viabilidade)
+# Protocolo — versão 0.3 (histórico; substituído)
 
-- Data: 2026-12-08.
-- Status: rascunho revisto após a confirmação de que o Gini da tabela 10301 não é municipal. Não congelado nem registrado prospectivamente.
+> **Aviso:** este documento preserva a versão longitudinal anterior para rastreabilidade. O protocolo vigente é [protocol-v0.4-draft.md](protocol-v0.4-draft.md), que elimina inferência temporal após a identificação de mudança metodológica no C5 em 2026.
+
+
+- Data: 2026-12-08. Versão histórica, mantida para rastreabilidade.
+- Status: supersedido em 2026-12-09 pelo protocolo v0.4, após revisão de comparabilidade metodológica do C5. Não utilizar como protocolo vigente.
 - Autoria: um único autor humano.
 - Desenho candidato: estudo ecológico longitudinal de painel municipal com dados públicos agregados.
 
