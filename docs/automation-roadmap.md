@@ -50,3 +50,7 @@ A tabela SIDRA 10301 não disponibiliza Gini municipal. O pipeline passa a colet
 - The probe uses only the public route, a homologated quadrimester and C5 indicator code 104.
 - Its response is rejected for analytical use if it contains person-level or team-specific identifiers (including CNES/INE).
 - This is diagnostic only; no C5 data will be stored or analyzed until the actual API response is confirmed to be aggregate and municipal.
+
+
+## Pipeline scheduling and C5 probe
+The scheduled workflow now runs the direct public C5 API probe before installing Playwright. Browser inspection remains a diagnostic fallback, with its own bounded installation step. Newer commits cancel obsolete pipeline runs to avoid a long-running portal probe blocking current validation and source collection.

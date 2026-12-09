@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: automated-research-pipeline
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   source-discovery-and-collection:
@@ -61,14 +61,6 @@ jobs:
       - name: Join municipal IBGE covariates by official code
         run: python scripts/prepare_ibge_covariates.py
 
-      - name: Install browser for public portal inspection
-        run: python -m playwright install --with-deps chromium
-
-      - name: Probe documented public C5 aggregate API
-        run: |
-          mkdir -p artifacts
-          python scripts/probe_siaps_c5_api.py
-
       - name: Inspect public SIAPS portal and discover export route
         id: probe
         continue-on-error: true
@@ -99,6 +91,15 @@ jobs:
             artifacts/ibge-population-collection.log
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Probe documented public C5 aggregate API
+        run: |
+          mkdir -p artifacts
+          python scripts/probe_siaps_c5_api.py
+
+      - name: Install browser for public portal inspection
+        run: python -m playwright install --with-deps chromium
+        timeout-minutes: 5
 
       - name: Commit new public aggregate source files
         if: success()
