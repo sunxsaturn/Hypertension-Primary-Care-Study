@@ -8,9 +8,11 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "tests/**"
       - "protocol/**"
       - "docs/**"
       - ".github/workflows/automated-research-pipeline.yml"
+      - ".github/workflows/validate.yml"
 
 permissions:
   contents: write
@@ -23,7 +25,7 @@ concurrency:
 jobs:
   source-discovery-and-collection:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - name: Check out the study
         uses: actions/checkout@v4
@@ -43,23 +45,22 @@ jobs:
           python -m pip install -r requirements-automation.txt
 
       - name: Collect municipal median and mean income from public IBGE SIDRA API
-        id: ibge_income
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
       - name: Collect municipal population from public IBGE SIDRA API
-        id: ibge_population
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_population.py 2>&1 | tee artifacts/ibge-population-collection.log
 
       - name: Join municipal IBGE covariates by official code
-        run: python scripts/prepare_ibge_covariates.py
+        run: |
+          python scripts/prepare_ibge_covariates.py
 
-      - name: Probe documented public C5 aggregate API
+      - name: Probe public C5 aggregate API
         id: c5_api_probe
         continue-on-error: true
         run: |
@@ -67,31 +68,24 @@ jobs:
           set -o pipefail
           python scripts/probe_siaps_c5_api.py 2>&1 | tee artifacts/siaps-c5-api-probe.log
 
-      - name: Install browser for public portal inspection
-        continue-on-error: true
-        timeout-minutes: 5
-        run: python -m playwright install --with-deps chromium
-
-      - name: Inspect public SIAPS portal and discover export route
-        id: portal_probe
-        continue-on-error: true
-        run: |
-          mkdir -p artifacts
-          python scripts/probe_siaps_portal.py --output artifacts/siaps-portal-probe.json
-
-      - name: Compile scripts and validate project
+      - name: Compile scripts and run validation tests
         run: |
           python -m compileall -q scripts tests
           python -m unittest discover -s tests -v
           python scripts/validate_project.py
 
-      - name: Probe documented public C5 aggregate API
-        id: c5_api_probe
-        continue-on-error: true
-        run: |
-          mkdir -p artifacts
-          set -o pipefail
-          python scripts/probe_siaps_c5_api.py 2>&1 | tee artifacts/siaps-c5-api-probe.log
+      - name: Upload collection and C5 diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-source-diagnostics-${{ github.run_id }}
+          path: |
+            artifacts/siaps-c5-api-probe.json
+            artifacts/siaps-c5-api-probe.log
+            artifacts/ibge-income-collection.log
+            artifacts/ibge-population-collection.log
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Commit new public aggregate source files
         if: success()
