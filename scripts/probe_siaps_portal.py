@@ -237,6 +237,39 @@ async def run(output: Path, timeout_ms: int) -> int:
                         }));
                     }""")
 
+                    result["public_c5_filter_catalogue"] = await cofinancing_page.evaluate("""async () => {
+                      const url = 'https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro';
+                      try {
+                        const response = await fetch(url, {method: 'GET'});
+                        const contentType = response.headers.get('content-type') || '';
+                        const text = await response.text();
+                        let payload = null;
+                        try { payload = JSON.parse(text); } catch (_) {}
+                        const describe = (value) => {
+                          if (Array.isArray(value)) return {
+                            kind: 'array',
+                            length: value.length,
+                            first: value.slice(0, 3)
+                          };
+                          if (value && typeof value === 'object') return {
+                            kind: 'object',
+                            keys: Object.keys(value),
+                            preview: Object.fromEntries(Object.entries(value).slice(0, 20))
+                          };
+                          return {kind: typeof value, value};
+                        };
+                        return {
+                          url,
+                          status: response.status,
+                          contentType,
+                          responseBytes: text.length,
+                          body: payload === null ? text.slice(0, 1200) : describe(payload)
+                        };
+                      } catch (error) {
+                        return {url, error: String(error).slice(0, 500)};
+                      }
+                    }""")
+
                     if cofinancing_page is not page:
                         await cofinancing_page.close()
                 except Exception as exc:
