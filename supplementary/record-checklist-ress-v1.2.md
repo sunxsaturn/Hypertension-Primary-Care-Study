@@ -17,6 +17,10 @@
 | 19.1 | Discutir limitações do uso de dados não coletados para pesquisa | Discussão | Atendido: qualidade/completude de registros, regras metodológicas e reprocessamento |
 | 22.1 | Informar acesso aos dados, listas/códigos e scripts | Disponibilidade de dados | Parcial: GitHub informado; criar depósito congelado com DOI e resolver risco de anonimato antes da submissão |
 
+## Reconciliação de denominadores
+
+A diferença entre os totais descritivos de 2026Q2 (54.968 eSF; 5.730 eAP) e os denominadores dos modelos (54.966 eSF; 5.728 eAP) foi reconciliada com os dados processados: Boa Esperança do Norte tinha duas equipes eSF e duas eAP no período, mas não tinha covariáveis próprias do Censo 2022. As quatro equipes foram mantidas nas descrições e excluídas apenas dos modelos ajustados. O manuscrito cego e a tradução inglesa explicam explicitamente essa diferença.
+
 ## Ações RECORD pendentes
 
 1. Conferir a consulta bruta ao SIAPS e registrar parâmetros, endpoints, filtros e definições de elegibilidade de forma integral.
