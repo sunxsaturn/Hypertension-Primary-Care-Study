@@ -44,7 +44,6 @@ jobs:
 
       - name: Collect municipal median and mean income from public IBGE SIDRA API
         id: ibge_income
-        continue-on-error: true
         run: |
           mkdir -p artifacts
           set -o pipefail
@@ -52,7 +51,6 @@ jobs:
 
       - name: Collect municipal population from public IBGE SIDRA API
         id: ibge_population
-        continue-on-error: false
         run: |
           mkdir -p artifacts
           set -o pipefail
@@ -61,22 +59,30 @@ jobs:
       - name: Join municipal IBGE covariates by official code
         run: python scripts/prepare_ibge_covariates.py
 
+      - name: Probe documented public C5 aggregate API
+        id: c5_api_probe
+        continue-on-error: true
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python scripts/probe_siaps_c5_api.py 2>&1 | tee artifacts/siaps-c5-api-probe.log
+
+      - name: Install browser for public portal inspection
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m playwright install --with-deps chromium
+
       - name: Inspect public SIAPS portal and discover export route
-        id: probe
+        id: portal_probe
         continue-on-error: true
         run: |
           mkdir -p artifacts
           python scripts/probe_siaps_portal.py --output artifacts/siaps-portal-probe.json
 
-      - name: Attempt direct public aggregate export
-        id: collect
-        env:
-          SIAPS_C5_EXPORT_URL: ${{ vars.SIAPS_C5_EXPORT_URL }}
-        run: python scripts/collect_siaps_export.py
-
       - name: Compile scripts and validate project
         run: |
-          python -m compileall -q scripts
+          python -m compileall -q scripts tests
+          python -m unittest discover -s tests -v
           python scripts/validate_project.py
 
       - name: Upload public-source diagnostics
@@ -87,19 +93,11 @@ jobs:
           path: |
             artifacts/siaps-portal-probe.json
             artifacts/siaps-c5-api-probe.json
+            artifacts/siaps-c5-api-probe.log
             artifacts/ibge-income-collection.log
             artifacts/ibge-population-collection.log
           if-no-files-found: warn
           retention-days: 30
-
-      - name: Probe documented public C5 aggregate API
-        run: |
-          mkdir -p artifacts
-          python scripts/probe_siaps_c5_api.py
-
-      - name: Install browser for public portal inspection
-        run: python -m playwright install --with-deps chromium
-        timeout-minutes: 5
 
       - name: Commit new public aggregate source files
         if: success()
