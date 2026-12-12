@@ -35,7 +35,9 @@ python -m unittest discover -s tests -p "test_analyze_c5.py" -v
 python scripts/analyze_c5.py
 ```
 
-O script confere os hashes dos 135 extratos SIAPS por UF e quadrimestre, além dos arquivos municipais IBGE, valida as quatro classes C5, as chaves municipais e os totais, e interrompe a execução caso a integridade dos dados não corresponda aos manifestos. As saídas são regeneradas em `results/` e `figures/`.
+O pacote inclui 13 testes unitários específicos da análise transversal vigente. Eles podem ser executados com o comando acima. No pipeline completo do repositório de desenvolvimento, incluindo testes de coleta, validação e análise, foram aprovados 41 testes em 12/12/2026; esses testes adicionais não integram este pacote suplementar.
+
+O script de análise confere os hashes dos 135 extratos SIAPS por UF e quadrimestre, além dos arquivos municipais IBGE, valida as quatro classes C5, as chaves municipais e os totais, e interrompe a execução caso a integridade dos dados não corresponda aos manifestos. As saídas são regeneradas em `results/` e `figures/`.
 
 O manifesto `results/analysis-run-manifest.json` registra o ambiente de software, integridade das fontes, amostras, especificações, testes de Wald e limites de interpretação.
 
