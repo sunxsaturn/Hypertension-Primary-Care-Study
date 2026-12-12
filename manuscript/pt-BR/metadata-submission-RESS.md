@@ -17,7 +17,7 @@ Este documento é uma folha de apoio para preencher o sistema ScholarOne. **Não
 - **Financiamento:** nenhum financiamento específico.
 - **Conflitos de interesse:** nenhum declarado.
 - **Agradecimentos:** não há agradecimentos adicionais.
-- **Dados:** fonte pública e agregada; bases, códigos e resultados estão no repositório GitHub do projeto (URL para a editoria: https://github.com/sunxsaturn/Hypertension-Primary-Care-Study). Não anexar este arquivo à versão cega; preparar link de revisão não identificável ou seguir orientação da editoria.
+- **Dados:** fontes públicas e agregadas; durante a avaliação, anexar o material suplementar S1 ao ScholarOne para acesso dos editores e pareceristas. Não inserir a URL do GitHub público no manuscrito cego. Conforme a orientação editorial vigente, após eventual aceite depositar o conjunto congelado no SciELO Data e acrescentar o DOI à versão final. Não há DOI neste momento.
 - **Idioma da submissão à RESS:** português.
 - **Versão inglesa:** mantida no repositório como tradução documental, não para submissão à RESS.
 
@@ -47,4 +47,6 @@ A RESS segue os critérios ICMJE. O autor único deve confirmar que cumpre todos
 - Confirmar exigências institucionais de ética.
 - Fornecer endereço postal completo se o ScholarOne exigir além de município/estado/país.
 - Conferir/atualizar a descrição do uso de ChatGPT e o procedimento de verificação das citações e referências.
+- Anexar o arquivo suplementar S1 no campo de arquivos suplementares do ScholarOne.
+- Após eventual aceite, depositar os dados/códigos congelados no SciELO Data, escolher licença e atualizar a referência DOI.
 
