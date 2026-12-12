@@ -86,7 +86,7 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 ## Referências
 
-1. Ministério da Saúde (BR). Secretaria de Atenção Primária à Saúde. Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão. Publicada em 23 set 2025; atualizada em 2 out 2026. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
+1. Ministério da Saúde (BR). Secretaria de Atenção Primária à Saúde. Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão. Versão assinada eletronicamente em 19 e 21 jun 2026; página oficial atualizada em 2 out 2026. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
 
 2. Kovacs R, Barreto JOM, da Silva EN, Borghi J, Kristensen SR, Costa DRT, et al. Socioeconomic inequalities in the quality of primary care under Brazil's national pay-for-performance programme: a longitudinal study of family health teams. Lancet Glob Health. 2021;9(3):e331–e339. https://doi.org/10.1016/S2214-109X(20)30480-0.
 
