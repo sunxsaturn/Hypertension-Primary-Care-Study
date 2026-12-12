@@ -332,6 +332,8 @@ def main() -> None:
             title = line[3:].strip()
             p = doc.add_paragraph(style="Heading 1")
             add_inline(p, title, size=12, force_bold=True)
+            if title == "Tabelas":
+                p.paragraph_format.page_break_before = True
             i += 1
             continue
         if line.startswith("### "):
@@ -387,8 +389,6 @@ def main() -> None:
             p.paragraph_format.keep_together = True
         if text.startswith("**Tabela ") or text.startswith("*Fonte:*"):
             p.paragraph_format.keep_with_next = text.startswith("**Tabela ")
-            if text.startswith("**Tabela 1."):
-                p.paragraph_format.page_break_before = True
             for r in p.runs:
                 set_run_font(r, size=10 if text.startswith("*Fonte:*") else 10)
 
