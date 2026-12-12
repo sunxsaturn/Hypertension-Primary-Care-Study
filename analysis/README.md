@@ -39,3 +39,10 @@ Saídas geradas automaticamente:
 - figuras na pasta `figures/`
 
 A implementação anterior com GEE longitudinal foi supersedida e não deve ser citada como análise vigente.
+
+
+## Pacote de reprodução para avaliação por pares
+
+Para produzir uma cópia de reprodução sem histórico de versionamento, o pipeline exporta os arquivos públicos agregados, manifestos de integridade, scripts de análise/validação, testes, dependências e saídas vigentes. O pacote de revisão não deve conter este repositório Git, metadados de conta, nomes pessoais ou endereços de e-mail. Os dados são agregados e não incluem identificadores de pessoas ou equipes.
+
+A análise vigente é transversal e exploratória para 2026Q2. As séries anteriores permanecem somente descritivas; saídas longitudinais antigas são proveniência histórica e não integram o pacote atual de resultados. Para reproduzir, use Python 3.12, instale `requirements-automation.txt`, execute `python -m unittest discover -s tests -v`, `python scripts/validate_project.py` e `python scripts/analyze_c5.py`.
