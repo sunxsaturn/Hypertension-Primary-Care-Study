@@ -7,7 +7,14 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/**"
+      # Collection/analysis scripts only; manuscript DOCX builds must not re-collect source data.
+      - "scripts/collect_ibge_income.py"
+      - "scripts/collect_ibge_population.py"
+      - "scripts/prepare_ibge_covariates.py"
+      - "scripts/collect_siaps_c5.py"
+      - "scripts/probe_siaps_c5_api.py"
+      - "scripts/analyze_c5.py"
+      - "scripts/validate_project.py"
       - "tests/**"
       - "analysis/**"
       - "requirements-automation.txt"
