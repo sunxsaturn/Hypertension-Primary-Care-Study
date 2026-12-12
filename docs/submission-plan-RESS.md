@@ -2,7 +2,7 @@
 
 **Periódico-alvo selecionado:** *Epidemiologia e Serviços de Saúde: revista do SUS* (RESS).  
 **Modalidade proposta:** Artigo original.  
-**Situação em 12/12/2026:** versão cega v1.5 revisada e formatada; ainda não submetida.
+**Situação em 12/12/2026:** manuscrito cego v1.5 atualizado; DOCX de submissão e material suplementar S1 em preparação; ainda não submetido.
 
 ## Justificativa da escolha
 
@@ -18,7 +18,7 @@ A RESS é preferível para este projeto a um periódico genérico porque sua pol
 - Título direto, sem siglas, identificando tema, desenho, local e ano(s).
 - Corpo IMRD (Introdução, Métodos, Resultados e Discussão), com aspectos éticos e declaração de disponibilidade de dados.
 - Avaliação por pares duplo-cega por padrão.
-- Dados e código devem ter declaração de disponibilidade. A revista recomenda repositório persistente com DOI e verifica os dados disponibilizados.
+- Dados e código devem ter declaração de disponibilidade. A instrução atual da RESS orienta o depósito em repositório SciELO Data após o aceite; durante a avaliação, o material suplementar S1 pode ser anexado para acesso de editores e pareceristas. O DOI é incluído na versão final.
 - Uso de IA deve ser informado: quando a ferramenta auxilia coleta ou análise, os detalhes devem constar em Métodos; quando auxilia redação/revisão, deve haver declaração de uso de IA generativa.
 - A autoria deve observar os quatro critérios ICMJE. A RESS utiliza CRediT para especificação das funções.
 - Estudos não sujeitos à apreciação ética devem apresentar justificativa de dispensa ou não submissão.
@@ -43,16 +43,18 @@ Fontes oficiais consultadas em 09/12/2026:
 1. **Revisão e aprovação final do autor:** o autor ainda marcou o manuscrito como pendente de revisão. Deve verificar pessoalmente fontes, scripts, resultados, referências, redação e aceitar responsabilidade integral.
 2. **Contribuições/CRediT:** a lista enviada pelo autor é preliminar e deve ser confirmada/corrigida. Para autoria, o autor deverá cumprir os quatro critérios ICMJE, incluindo aprovação da versão final e responsabilidade por todos os aspectos.
 3. **Ética institucional:** o autor informou desconhecer se sua instituição tem exigência específica. A justificativa normativa está registrada e a RESS pede que estudos não sujeitos à apreciação ética justifiquem a dispensa/não submissão; a exigência institucional deve ser confirmada. Não há parecer nem certificado individual de dispensa.
-4. **Dados/DOI:** o GitHub é o repositório atualmente disponível, mas não foi criado DOI para a versão congelada dos dados e códigos. A RESS exige declaração de disponibilidade e acesso aos dados/códigos/métodos e recomenda repositório persistente com DOI. O espelho anônimo será usado durante a avaliação; após o aceite, a versão congelada poderá ser depositada no SciELO Data ou em outro repositório persistente compatível, com DOI. Escolher e confirmar a licença antes do depósito.
-5. **Duplo-cego e dados:** o repositório público do GitHub revela a conta proprietária. O link foi retirado da declaração de disponibilidade no manuscrito cego. Antes da submissão, criar um link de revisão não identificável (ou obter instrução expressa da editoria para compartilhar o link em campo confidencial) e concluir o depósito persistente com DOI. O manuscrito principal não contém nome, e-mail, ORCID ou afiliação.
+4. **Dados/DOI:** a declaração de disponibilidade foi atualizada para o material suplementar S1, que deve ser anexado ao ScholarOne para acesso dos editores e pareceristas. A orientação vigente da RESS é depositar o conjunto congelado no SciELO Data após o aceite, quando será obtido DOI e atualizada a referência na versão final. Não há DOI agora e não se deve inventar um. Escolher e confirmar a licença no momento do depósito.
+5. **Duplo-cego e dados:** o repositório público de desenvolvimento revela a conta proprietária e não será citado no manuscrito cego. O material suplementar S1 contém dados agregados, scripts, documentação de proveniência e resultados atuais, sem histórico Git ou identificadores autorais; anexá-lo como arquivo suplementar no ScholarOne. A URL privada de pré-visualização do SciELO Data pode ser usada caso a editoria solicite, mas não substitui a orientação da RESS de depositar o conjunto após o aceite. O manuscrito principal não contém nome, e-mail, ORCID ou afiliação.
 6. **Arquivos finais:** converter a versão cega para DOC/DOCX conforme fonte, espaçamento, alinhamento e demais instruções da RESS; preencher o ScholarOne com os metadados, CRediT, financiamento, conflitos e agradecimentos.
-7. **Descritores:** conferir no DeCS a forma oficial dos cinco descritores e manter “Estudos Ecológicos” como último termo.
+7. **Descritores:** cinco descritores DeCS estão no formato solicitado, com “Estudos Ecológicos” como último termo; manter a grafia oficial.
 
-## Atualização jurídica e documental — 12/12/2026
+## Atualização editorial, jurídica e documental — 12/12/2026
 
 A declaração ética foi atualizada para mencionar a Lei nº 14.874/2024 e o Decreto nº 12.651/2025, que instituem/regulamentam o Sistema Nacional de Ética em Pesquisa com Seres Humanos. O manuscrito não declara parecer, CAAE, aprovação ou certificado individual de dispensa. A aplicação das hipóteses citadas da Resolução CNS nº 674/2022 e do Ofício Circular nº 12/2023 deve ser confirmada pelo autor à luz do marco vigente e de eventuais regras institucionais.
 
-A versão cega v1.5 contém 2.133 palavras no corpo (contagem operacional Introdução–Discussão), resumo de 196 palavras, 17 referências e três tabelas de resultados. A referência 17 ao repositório permanece com marcador de endereço anônimo; não submeter até substituir pelo URL real e testado.
+A versão cega v1.5 contém 17 referências e três tabelas de resultados. A seção de disponibilidade identifica o suplemento S1 a anexar à submissão, sem apontar para o GitHub público. A referência 17 descreve o suplemento e o futuro depósito pós-aceite, sem DOI fictício.
+
+O DOCX foi ajustado para margens de 1,5 cm e fonte mínima de 10 pt em todas as tabelas, conforme as instruções atuais da RESS. A criação do PDF e a conferência visual final devem usar exatamente o DOCX gerado a partir do último commit.
 
 ## Integridade editorial
 
