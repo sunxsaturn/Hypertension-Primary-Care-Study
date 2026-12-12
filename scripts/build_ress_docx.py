@@ -387,7 +387,7 @@ def main() -> None:
             p.paragraph_format.keep_together = True
         if text.startswith("**Tabela ") or text.startswith("*Fonte:*"):
             p.paragraph_format.keep_with_next = text.startswith("**Tabela ")
-            if text.startswith("**Tabela 3."):
+            if text.startswith("**Tabela 1."):
                 p.paragraph_format.page_break_before = True
             for r in p.runs:
                 set_run_font(r, size=10 if text.startswith("*Fonte:*") else 10)
