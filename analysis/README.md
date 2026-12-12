@@ -1,6 +1,8 @@
 # Análise estatística reproduzível — especificação vigente
 
 **Script ativo:** `scripts/analyze_c5.py`  
+**Última reconsulta pública:** 12/12/2026; SIAPS C5 recuperado às 21:26:54 UTC (18:26:54 UTC−3), IBGE/SIDRA consultado às 21:25:33–21:25:41 UTC. Os 135 extratos SIAPS e as covariáveis IBGE foram novamente validados; os hashes dos arquivos processados permaneceram idênticos ao snapshot de 09/12/2026. Pipeline GitHub Actions concluído com sucesso, com 41 testes aprovados em Python 3.12.16 e statsmodels 0.15.0.  
+
 **Período inferencial:** somente 2026Q2.  
 **Demais períodos:** 2025Q1, 2025Q2, 2025Q3 e 2026Q1 são apresentados apenas em tabelas descritivas.
 
