@@ -277,10 +277,10 @@ def main() -> None:
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(2.0)
-    sec.bottom_margin = Cm(2.0)
-    sec.left_margin = Cm(2.0)
-    sec.right_margin = Cm(2.0)
+    sec.top_margin = Cm(1.5)
+    sec.bottom_margin = Cm(1.5)
+    sec.left_margin = Cm(1.5)
+    sec.right_margin = Cm(1.5)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
@@ -383,6 +383,8 @@ def main() -> None:
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.line_spacing = 1.0
         add_inline(p, text, size=12)
+        if text.startswith("Os dados públicos agregados, as bases derivadas"):
+            p.paragraph_format.keep_together = True
         if text.startswith("**Tabela ") or text.startswith("*Fonte:*"):
             p.paragraph_format.keep_with_next = text.startswith("**Tabela ")
             if text.startswith("**Tabela 3."):
