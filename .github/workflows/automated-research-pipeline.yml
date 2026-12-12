@@ -49,13 +49,32 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-automation.txt
 
+      - name: Record exact analysis environment
+        run: |
+          mkdir -p artifacts
+          python - <<'PY'
+          import importlib.metadata
+          import platform
+          from pathlib import Path
+          packages = ("numpy", "pandas", "scipy", "statsmodels", "matplotlib", "patsy")
+          lines = [f"Python=={platform.python_version()}"]
+          for name in packages:
+              lines.append(f"{name}=={importlib.metadata.version(name)}")
+          Path("artifacts/analysis-environment.lock.txt").write_text(
+              "\\n".join(lines) + "\\n", encoding="utf-8"
+          )
+          print("\\n".join(lines))
+          PY
+
       - name: Collect municipal median and mean income from public IBGE SIDRA API
+        continue-on-error: true
         run: |
           mkdir -p artifacts
           set -o pipefail
           python scripts/collect_ibge_income.py 2>&1 | tee artifacts/ibge-income-collection.log
 
       - name: Collect municipal population from public IBGE SIDRA API
+        continue-on-error: true
         run: |
           mkdir -p artifacts
           set -o pipefail
@@ -66,6 +85,7 @@ jobs:
           python scripts/prepare_ibge_covariates.py
 
       - name: Collect public municipal C5 classifications from SIAPS
+        continue-on-error: true
         run: |
           mkdir -p artifacts
           set -o pipefail
@@ -90,32 +110,43 @@ jobs:
           set -o pipefail
           python scripts/analyze_c5.py 2>&1 | tee artifacts/c5-analysis.log
 
-      - name: Upload collection and C5 diagnostics
+      - name: Upload anonymized peer-review reproducibility package
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reproducibility-snapshot-${{ github.run_id }}
+          name: ress-peer-review-reproducibility-${{ github.run_id }}
           path: |
-            # Frozen, aggregate-only inputs and source manifests for peer review
+            # Public aggregate inputs and provenance manifests
             data/raw/**
             data/processed/**
             data/metadata/**
-            # Reproducible analysis code, tests, and pinned/declared dependencies
+            # Active cross-sectional analysis, tests, and instructions
             scripts/analyze_c5.py
-            scripts/validate_project.py
             tests/test_analyze_c5.py
-            tests/test_c5_analysis.py
             analysis/README.md
+            supplementary/reproducibility-package-README.md
+            docs/c5-indicator-definition.md
+            docs/data-source-register.md
+            docs/temporal-comparability-review.md
+            docs/ethics-and-governance.md
+            docs/ai-use-policy.md
             requirements-automation.txt
-            # Generated outputs and collection logs
-            artifacts/siaps-c5-api-probe.json
-            artifacts/siaps-c5-api-probe.log
-            artifacts/siaps-c5-collection.log
-            artifacts/ibge-income-collection.log
-            artifacts/ibge-population-collection.log
-            artifacts/c5-analysis.log
-            results/**
+            artifacts/analysis-environment.lock.txt
+            # Only current 2026Q2 analysis outputs; superseded longitudinal files are excluded
+            results/analysis-run-manifest.json
+            results/c5-coverage-by-period-and-team-type.csv
+            results/c5-distribution-by-period-and-team-type.csv
+            results/c5-income-spline-key-percentiles-2026Q2.csv
+            results/c5-income-spline-marginal-predictions-2026Q2.csv
+            results/c5-municipal-proportions-2026Q2.csv
+            results/c5_cross_sectional_results.md
+            results/c5_descriptive_by_period_type.csv
+            results/cross-sectional-model-coefficients-2026Q2.csv
+            results/municipal-covariate-description-2026Q2.csv
             figures/c5_share_otimo_by_period.png
+            supplementary/strobe-checklist-cross-sectional.md
+            supplementary/record-checklist-ress-v1.2.md
+            artifacts/c5-analysis.log
           if-no-files-found: warn
           retention-days: 30
 
