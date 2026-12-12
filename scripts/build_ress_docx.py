@@ -19,8 +19,8 @@ from docx.shared import Cm, Pt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "manuscript/pt-BR/artigo-RESS-v1.2-submissao-cega.md"
-OUTPUT = ROOT / "dist/artigo-RESS-v1.2-submissao-cega.docx"
+SOURCE = ROOT / "manuscript/pt-BR/artigo-RESS-v1.5-submissao-cega.md"
+OUTPUT = ROOT / "dist/artigo-RESS-v1.5-submissao-cega.docx"
 
 PII_PATTERNS = [
     r"Maur[ií]cio Nascimento Giamassi",
@@ -385,6 +385,8 @@ def main() -> None:
         add_inline(p, text, size=12)
         if text.startswith("**Tabela ") or text.startswith("*Fonte:*"):
             p.paragraph_format.keep_with_next = text.startswith("**Tabela ")
+            if text.startswith("**Tabela 3."):
+                p.paragraph_format.page_break_before = True
             for r in p.runs:
                 set_run_font(r, size=10 if text.startswith("*Fonte:*") else 10)
 
