@@ -1,11 +1,11 @@
 # Resultados reproduzíveis — análise transversal C5/SIAPS 2026Q2
 
-**Extração SIAPS:** 09/12/2026 09:17:11 UTC (reexecução automatizada; o hash SHA-256 da base processada permaneceu idêntico ao snapshot anterior).  
+**Extração inicial SIAPS:** 09/12/2026 09:17:11 UTC. **Última reconsulta e validação:** 12/12/2026 21:26:54 UTC; os 135 extratos foram novamente recuperados e validados, e o hash SHA-256 da base processada permaneceu idêntico ao snapshot inicial.  
 **Desenho:** transversal ecológico exploratório; sem inferência temporal.
 
 ## Dados e comparabilidade
 
-Foram coletados cinco quadrimestres e 27/27 UFs responderam em cada período. A base processada contém 132.256 linhas normalizadas, distribuídas em 33.064 grupos município × quadrimestre × tipo de equipe. O hash SHA-256 da base C5 processada é `b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d`. A base C5 foi extraída em 09/12/2026, após a versão SIAPS 2.2, que reprocessou os componentes do Cofinanciamento da APS referentes a 2026Q2. A nota não informa separadamente o efeito sobre C5.
+Foram coletados cinco quadrimestres e 27/27 UFs responderam em cada período. A base processada contém 132.256 linhas normalizadas, distribuídas em 33.064 grupos município × quadrimestre × tipo de equipe. O hash SHA-256 da base C5 processada é `b37e3ab55303d709e5b21a31c9901bc5df41bb98f7a25fe531b5cee6ffe7ae5d`. A base C5 foi inicialmente extraída em 09/12/2026 e reconsultada em 12/12/2026, após a versão SIAPS 2.2, que reprocessou os componentes do Cofinanciamento da APS referentes a 2026Q2. A reconsulta não alterou a base normalizada (SHA-256 preservado). A nota não informa separadamente o efeito do reprocessamento sobre C5.
 
 ## Descrição de classificações
 
