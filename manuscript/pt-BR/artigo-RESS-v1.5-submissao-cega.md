@@ -4,7 +4,7 @@
 
 > **Aspectos éticos:** O estudo utilizou exclusivamente informações públicas e dados agregados em nível municipal, sem acesso a dados pessoais ou possibilidade de identificação individual. Não houve submissão a Comitê de Ética em Pesquisa (CEP), nem emissão de parecer, CAAE ou certificado individual de dispensa. O enquadramento pretendido considera as hipóteses descritas no artigo 26, incisos II e V, da Resolução CNS nº 674/2022 e o Ofício Circular nº 12/2023/CONEP [11,12], no contexto do Sistema Nacional de Ética em Pesquisa com Seres Humanos instituído pela Lei nº 14.874/2024 e regulamentado pelo Decreto nº 12.651/2025 [13,14]. Não se afirma aprovação nem dispensa formal. A aplicabilidade institucional e normativa deverá ser confirmada pelo autor antes da submissão.
 
-**Resumo** — **Objetivo:** analisar a associação ecológica entre rendimento domiciliar per capita mediano municipal e proporção de equipes de Saúde da Família (eSF) classificadas como Ótimo no indicador C5/SIAPS, no segundo quadrimestre de 2026. **Métodos:** estudo ecológico transversal com dados públicos agregados do C5 e covariáveis municipais do Censo 2022. A análise principal exploratória utilizou regressão logística fracionária com peso igual por município, spline cúbico natural de quatro graus de liberdade para renda mediana e ajuste por macrorregião e logaritmo da população. **Resultados:** a análise incluiu 5.543 municípios e 54.966 equipes eSF. A associação global entre a renda e a proporção municipal de equipes eSF classificadas na categoria Ótimo foi estatisticamente significativa (Wald χ²=53,14; 4 gl; p<0,001), com desvio da linearidade (Wald χ²=43,69; 3 gl; p<0,001). As proporções ajustadas foram 78,6% (IC95% 76,0–81,1) no 5º percentil, 63,1% (60,6–65,5) na mediana e 66,8% (63,3–70,3) no 95º percentil. **Conclusão:** observou-se associação ecológica não linear e exploratória. O resultado não demonstra causalidade nem controle pressórico individual e deve ser interpretado considerando mudanças metodológicas do C5 e reprocessamento do SIAPS.
+**Resumo** — **Objetivo:** analisar a associação ecológica entre rendimento domiciliar per capita mediano municipal e proporção de equipes de Saúde da Família (eSF) classificadas como Ótimo no indicador C5/SIAPS, no segundo quadrimestre de 2026. **Métodos:** estudo ecológico transversal com dados públicos agregados do C5 e covariáveis municipais do Censo 2022. A análise principal exploratória utilizou regressão logística fracionária com peso igual por município, spline cúbico natural de quatro graus de liberdade para renda mediana e ajuste por macrorregião e logaritmo da população. **Resultados:** a análise incluiu 5.543 municípios e 54.966 equipes eSF. A associação global entre a renda e a proporção municipal de equipes eSF classificadas na categoria Ótimo foi estatisticamente significativa (Wald χ² 53,14; 4 gl; p<0,001), com desvio da linearidade (Wald χ² 43,69; 3 gl; p<0,001). As proporções ajustadas foram 78,6% (IC95% 76,0; 81,1) no 5º percentil, 63,1% (IC95% 60,6; 65,5) na mediana e 66,8% (IC95% 63,3; 70,3) no 95º percentil. **Conclusão:** observou-se associação ecológica não linear e exploratória. O resultado não demonstra causalidade nem controle pressórico individual e deve ser interpretado considerando mudanças metodológicas do C5 e reprocessamento do SIAPS.
 
 **Palavras-chave:** Hipertensão; Atenção Primária à Saúde; Avaliação de Serviços de Saúde; Renda; Estudos Ecológicos.
 
@@ -56,11 +56,11 @@ A análise ajustada principal incluiu 5.543 municípios e 54.966 equipes eSF. Em
 
 ### Associação entre renda e classificação C5
 
-No modelo principal, a spline de renda mediana apresentou associação global com a proporção municipal de equipes eSF classificadas na categoria Ótimo (Wald χ²=53,14; 4 gl; p=7,95×10⁻¹¹) e desvio significativo da linearidade (Wald χ²=43,69; 3 gl; p=1,76×10⁻⁹). As proporções ajustadas foram 78,6% no 5º percentil (R$ 416,07; IC95% 76,0–81,1), 74,9% no 25º percentil (R$ 600,00; IC95% 72,8–77,1), 63,1% na mediana (R$ 900,00; IC95% 60,6–65,5), 64,2% no 75º percentil (R$ 1.200,00; IC95% 61,7–66,8) e 66,8% no 95º percentil (R$ 1.489,95; IC95% 63,3–70,3) (Tabela 3).
+No modelo principal, a spline de renda mediana apresentou associação global com a proporção municipal de equipes eSF classificadas na categoria Ótimo (Wald χ² 53,14; 4 gl; p<0,001) e desvio significativo da linearidade (Wald χ² 43,69; 3 gl; p<0,001). As proporções ajustadas foram 78,6% no 5º percentil (R$ 416,07; IC95% 76,0; 81,1), 74,9% no 25º percentil (R$ 600,00; IC95% 72,8; 77,1), 63,1% na mediana (R$ 900,00; IC95% 60,6; 65,5), 64,2% no 75º percentil (R$ 1.200,00; IC95% 61,7; 66,8) e 66,8% no 95º percentil (R$ 1.489,95; IC95% 63,3; 70,3) (Tabela 3).
 
-A relação foi não linear, com proporções previstas menores em torno da mediana da renda do que nos extremos avaliados. No estrato eAP, a spline também apresentou associação global (Wald χ²=29,73; 4 gl; p=5,57×10⁻⁶) e desvio da linearidade (Wald χ²=20,84; 3 gl; p=1,14×10⁻⁴), mas o achado é exploratório pela impossibilidade de distinguir os subtipos 70 e 76.
+A relação foi não linear, com proporções previstas menores em torno da mediana da renda do que nos extremos avaliados. No estrato eAP, a spline também apresentou associação global (Wald χ² 29,73; 4 gl; p<0,001) e desvio da linearidade (Wald χ² 20,84; 3 gl; p<0,001), mas o achado é exploratório pela impossibilidade de distinguir os subtipos 70 e 76.
 
-Nos modelos lineares eSF, a renda mediana apresentou OR=0,88 por desvio-padrão (IC95% 0,81–0,96; p=0,0035), e a renda média, OR=0,90 (IC95% 0,83–0,97; p=0,0071). O modelo binomial agrupado apresentou OR=0,73 para renda mediana (IC95% 0,61–0,88; p=0,00065), mas a dispersão de Pearson foi 4,29, indicando sobredispersão importante. Essa análise foi mantida apenas como sensibilidade de estimando.
+Nos modelos lineares eSF, a razão de chances (odds ratio, OR) para renda mediana foi 0,88 por desvio-padrão (IC95% 0,81; 0,96; p=0,004), e para renda média, OR 0,90 (IC95% 0,83; 0,97; p=0,007). O modelo binomial agrupado apresentou OR 0,73 para renda mediana (IC95% 0,61; 0,88; p<0,001), mas a dispersão de Pearson foi 4,29, indicando sobredispersão importante. Essa análise foi mantida apenas como sensibilidade de estimando.
 
 ## Discussão
 
@@ -122,7 +122,7 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 ## Tabelas
 
-**Tabela 1. Número e proporção de equipes classificadas como Ótimo por quadrimestre e tipo de equipe, Brasil, 2025–2026**
+**Tabela 1. Número e proporção de equipes classificadas como Ótimo por quadrimestre e tipo de equipe, Brasil, 2025-2026**
 
 | Quadrimestre | eSF: equipes classificadas | eSF: Ótimo, n (%) | eAP: equipes classificadas | eAP: Ótimo, n (%) |
 | --- | --- | --- | --- | --- |
@@ -136,22 +136,22 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 **Tabela 2. Características dos municípios com registros de eSF e/ou eAP e covariáveis do Censo 2022, Brasil, 2026Q2 (n=5.568)**
 
-| Variável (Censo 2022) | Média (DP) | Mediana | P25–P75 | Mínimo–máximo |
+| Variável (Censo 2022) | Média (DP) | Mediana | P25-P75 | Mínimo-máximo |
 | --- | --- | --- | --- | --- |
-| Rendimento domiciliar per capita mediano (R$) | 899,45 (349,07) | 900,00 | 600,00–1.200,00 | 160,00–2.500,00 |
-| Rendimento domiciliar per capita médio (R$) | 1.211,71 (493,35) | 1.182,62 | 772,49–1.520,42 | 288,65–4.299,91 |
-| População residente (habitantes) | 36.467 (206.555) | 11.065 | 5.226–24.426 | 833–11.451.999 |
+| Rendimento domiciliar per capita mediano (R$) | 899,45 (349,07) | 900,00 | 600,00-1.200,00 | 160,00–2.500,00 |
+| Rendimento domiciliar per capita médio (R$) | 1.211,71 (493,35) | 1.182,62 | 772,49-1.520,42 | 288,65–4.299,91 |
+| População residente (habitantes) | 36.467 (206.555) | 11.065 | 5.226-24.426 | 833-11.451.999 |
 
-*DP: desvio-padrão; P25–P75: intervalo entre os percentis 25 e 75. Os rendimentos são valores nominais de 2022. Fonte: IBGE, Censo Demográfico 2022/SIDRA.*
+*DP: desvio-padrão; P25-P75: intervalo entre os percentis 25 e 75. Os rendimentos são valores nominais de 2022. Fonte: IBGE, Censo Demográfico 2022/SIDRA.*
 
 **Tabela 3. Proporção municipal ajustada de equipes eSF classificadas como Ótimo segundo percentis do rendimento domiciliar per capita mediano, Brasil, 2026Q2 (n=5.543)**
 
 | Percentil | Rendimento mediano (R$ nominais de 2022) | Proporção ajustada, % (IC95%) |
 | --- | --- | --- |
-| 5º | 416,07 | 78,6 (76,0–81,1) |
-| 25º | 600,00 | 74,9 (72,8–77,1) |
-| 50º | 900,00 | 63,1 (60,6–65,5) |
-| 75º | 1.200,00 | 64,2 (61,7–66,8) |
-| 95º | 1.489,95 | 66,8 (63,3–70,3) |
+| 5º | 416,07 | 78,6 (76,0; 81,1) |
+| 25º | 600,00 | 74,9 (72,8; 77,1) |
+| 50º | 900,00 | 63,1 (60,6; 65,5) |
+| 75º | 1.200,00 | 64,2 (61,7; 66,8) |
+| 95º | 1.489,95 | 66,8 (63,3; 70,3) |
 
 *Estimativas do modelo de regressão logística fracionária com peso igual por município, ajustado por macrorregião e logaritmo da população residente em 2022. IC95%: intervalo de confiança de 95%.*
