@@ -78,7 +78,7 @@ No retrato público do C5/SIAPS de 2026Q2, o rendimento domiciliar per capita me
 
 ## Disponibilidade de dados
 
-Os dados públicos agregados, as bases derivadas, os scripts de coleta e análise, os manifestos de proveniência, os hashes de integridade e os resultados estão versionados no repositório do projeto [17]. Para preservar a avaliação duplo-cega, o acesso aos arquivos de revisão será fornecido por meio de espelho anonimizado: [INSERIR LINK ANÔNIMO ANTES DA SUBMISSÃO]. O espelho deverá conter a versão congelada dos dados agregados, códigos, metadados e instruções de reprodução, sem nomes, e-mails, ORCID ou outros identificadores autorais. Após o aceite, a versão definitiva será depositada no SciELO Data ou em outro repositório persistente que emita DOI, e a referência correspondente será incorporada a esta declaração. Não foram incluídos dados individuais ou identificadores pessoais.
+Os dados públicos agregados, as bases derivadas, os scripts de análise, os manifestos de proveniência, os hashes de integridade e os resultados estão reunidos no material suplementar S1, a ser anexado à submissão para acesso dos editores e pareceristas. O arquivo não contém microdados, prontuários, nomes ou identificadores de pessoas ou equipes. Após eventual aceite, o conjunto congelado será depositado no SciELO Data, seguindo o fluxo editorial da revista, e o DOI e a referência persistente serão incorporados à versão final do manuscrito. As fontes públicas originais são identificadas nas referências [8,9].
 
 ## Uso de inteligência artificial generativa
 
@@ -88,15 +88,15 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 1. Ministério da Saúde (BR). Secretaria de Atenção Primária à Saúde. Nota Metodológica C5 — Cuidado da Pessoa com Hipertensão. Publicada em 23 set 2025; atualizada em 2 out 2026. Disponível em: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view
 
-2. Kovacs R, Barreto JOM, da Silva EN, Borghi J, Kristensen SR, Costa DRT, et al. Socioeconomic inequalities in the quality of primary care under Brazil's national pay-for-performance programme: a longitudinal study of family health teams. Lancet Glob Health. 2021;9(3):e331–e339. doi:10.1016/S2214-109X(20)30480-0.
+2. Kovacs R, Barreto JOM, da Silva EN, Borghi J, Kristensen SR, Costa DRT, et al. Socioeconomic inequalities in the quality of primary care under Brazil's national pay-for-performance programme: a longitudinal study of family health teams. Lancet Glob Health. 2021;9(3):e331–e339. https://doi.org/10.1016/S2214-109X(20)30480-0.
 
-3. Souza CDF, Nascimento ALO, Souza CAJ, Machado MF, Araújo MDP, Wanderley RA, et al. Primary care performance measurement in Brazil (Previne Brasil Program), 2022–2023. BMC Health Serv Res. 2024;24:949. doi:10.1186/s12913-024-11409-x.
+3. Souza CDF, Nascimento ALO, Souza CAJ, Machado MF, Araújo MDP, Wanderley RA, et al. Primary care performance measurement in Brazil (Previne Brasil Program), 2022–2023. BMC Health Serv Res. 2024;24:949. https://doi.org/10.1186/s12913-024-11409-x.
 
-4. Facchini LA, Tomasi E, Thumé E, Nedel FB, Venturin B, Flores-Quispe MDP, et al. Completeness of care provision and inequalities in care for people with hypertension, diabetes, and obesity: an analysis of the Brazilian National Basic Health Units Census. Cad Saude Publica. 2026;42(Suppl 2):e00239325. doi:10.1590/0102-311XEN239325.
+4. Facchini LA, Tomasi E, Thumé E, Nedel FB, Venturin B, Flores-Quispe MDP, et al. Completeness of care provision and inequalities in care for people with hypertension, diabetes, and obesity: an analysis of the Brazilian National Basic Health Units Census. Cad Saude Publica. 2026;42(Suppl 2):e00239325. https://doi.org/10.1590/0102-311XEN239325.
 
-5. Melo HC, Barros RD. Prevent Brazil Program: trend in primary health care indicators after performance-based financing. Cad Saude Publica. 2026;42:e00210825. doi:10.1590/0102-311XEN210825.
+5. Melo HC, Barros RD. Prevent Brazil Program: trend in primary health care indicators after performance-based financing. Cad Saude Publica. 2026;42:e00210825. https://doi.org/10.1590/0102-311XEN210825.
 
-6. Albuquerque PVC, Tomasi E. Assessing hypertension care quality in Brazil: gender, race, and socioeconomic intersection in public and private services, 2013 and 2019 national health surveys. BMC Health Serv Res. 2024;24:939. doi:10.1186/s12913-024-11358-5.
+6. Albuquerque PVC, Tomasi E. Assessing hypertension care quality in Brazil: gender, race, and socioeconomic intersection in public and private services, 2013 and 2019 national health surveys. BMC Health Serv Res. 2024;24:939. https://doi.org/10.1186/s12913-024-11358-5.
 
 7. Ministério da Saúde (BR). SIAPS — Versão 2.2. Data de liberação: 23 nov 2026. Reprocessamento dos dados dos componentes do Cofinanciamento da APS referentes ao segundo quadrimestre de 2026. Disponível em: https://sisaps.saude.gov.br/sistemas/siaps/docs/manual/release-2-0/
 
@@ -104,7 +104,7 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 9. Instituto Brasileiro de Geografia e Estatística. SIDRA: Tabela 4709 — população residente. Censo Demográfico 2022. Disponível em: https://sidra.ibge.gov.br/tabela/4709.
 
-10. Papke LE, Wooldridge JM. Econometric methods for fractional response variables with an application to 401(k) plan participation rates. J Appl Econometrics. 1996;11(6):619–632. doi:10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1.
+10. Papke LE, Wooldridge JM. Econometric methods for fractional response variables with an application to 401(k) plan participation rates. J Appl Econometrics. 1996;11(6):619–632. https://doi.org/10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1.
 
 11. Brasil. Conselho Nacional de Saúde. Resolução nº 674, de 6 de maio de 2022. Dispõe sobre a tipificação da pesquisa e a tramitação dos protocolos de pesquisa no Sistema CEP/CONEP. Disponível em: https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2022/resolucao-no-674.pdf.
 
@@ -114,11 +114,11 @@ O ChatGPT (OpenAI) foi utilizado como apoio à programação, à organização d
 
 14. Brasil. Presidência da República. Decreto nº 12.651, de 7 de outubro de 2025. Regulamenta a Lei nº 14.874, de 28 de maio de 2024. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12651.htm.
 
-15. von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. Lancet. 2007;370(9596):1453–1457. doi:10.1016/S0140-6736(07)61602-X.
+15. von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. Lancet. 2007;370(9596):1453–1457. https://doi.org/10.1016/S0140-6736(07)61602-X.
 
-16. Benchimol EI, Smeeth L, Guttmann A, Harron K, Moher D, Petersen I, et al. The REporting of studies Conducted using Observational Routinely-collected health Data (RECORD) statement. PLoS Med. 2015;12(10):e1001885. doi:10.1371/journal.pmed.1001885.
+16. Benchimol EI, Smeeth L, Guttmann A, Harron K, Moher D, Petersen I, et al. The REporting of studies Conducted using Observational Routinely-collected health Data (RECORD) statement. PLoS Med. 2015;12(10):e1001885. https://doi.org/10.1371/journal.pmed.1001885.
 
-17. Repositório anonimizado de dados e códigos para revisão por pares. Espelho destinado à avaliação duplo-cega. Endereço a inserir antes da submissão: [URL ANONIMIZADA].
+17. Material suplementar S1. Dados públicos agregados, códigos de análise, manifestos de proveniência e resultados da análise C5/SIAPS 2026Q2. Arquivo suplementar preparado para disponibilização aos editores e pareceristas no sistema de submissão; depósito em repositório persistente com DOI após eventual aceite.
 
 ## Tabelas
 
