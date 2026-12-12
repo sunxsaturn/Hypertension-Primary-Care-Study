@@ -8,23 +8,26 @@
 - [x] Até 30 referências (17 no v1.5).
 - [x] Até cinco tabelas/figuras (três tabelas de resultados e quadro ético).
 - [x] Times New Roman 12, espaçamento simples e alinhamento à esquerda.
-- [x] Fonte de tabelas igual ou superior a 10 pt; cabeçalhos marcados para repetição.
+- [x] Fonte de tabelas de 10 pt; cabeçalhos marcados para repetição.
+- [x] Margens de 1,5 cm no DOCX.
 - [x] Declaração de ética sem alegar aprovação/dispensa formal.
 - [x] Declaração de uso de IA em Métodos e seção própria.
 - [x] Limitações de comparabilidade do SIAPS e inferência ecológica explicitadas.
 - [x] Referências 13–14 acrescentadas para Lei nº 14.874/2024 e Decreto nº 12.651/2025.
-- [x] Referência 17 reservada ao espelho anonimizado, sem URL público que identifique a conta autora.
+- [x] Declaração de disponibilidade ajustada para material suplementar S1 durante a avaliação e depósito pós-aceite, sem URL público que identifique a conta autora.
+- [x] Referências com DOI apresentados como links https://doi.org/.
+- [x] Descritores em cinco termos, com “Estudos Ecológicos” por último.
 
 ## Bloqueadores antes de submeter
-- [ ] Gerar e testar o espelho anonimizado; substituir o marcador de endereço no manuscrito.
-- [ ] Conferir que nomes de arquivos, diretórios, histórico e arquivos binários não revelam a autoria.
+- [ ] Anexar o material suplementar S1 ao ScholarOne e conferir o arquivo anexado; o ZIP de trabalho exclui histórico Git e identificadores autorais.
+- [ ] Confirmar que o PDF final foi gerado a partir do mesmo DOCX aprovado.
 - [ ] Confirmar o enquadramento ético e eventuais exigências institucionais.
 - [ ] Autor confirmar fontes primárias, referências, scripts, reprodução e interpretação dos resultados.
 - [ ] Autor confirmar os quatro critérios ICMJE, funções CRediT, financiamento, conflitos e agradecimentos.
 - [ ] Autor aprovar a versão exata a ser submetida e assumir responsabilidade integral.
-- [ ] Escolher licença de dados e código antes do depósito; não há licença definida no repositório atual.
+- [ ] Após eventual aceite, escolher licença adequada e depositar o conjunto congelado no SciELO Data, obtendo DOI para a versão final.
 - [ ] Preencher o Formulário de Conformidade com a Ciência Aberta e os campos do ScholarOne.
-- [ ] Obter relatório de similaridade; nenhum relatório iThenticate foi obtido neste fluxo.
+- [ ] Aguardar/verificar o procedimento editorial de similaridade; nenhum relatório iThenticate foi obtido neste fluxo.
 - [ ] Após o aceite, depositar a versão congelada em repositório persistente com DOI e atualizar a declaração de disponibilidade.
 
 A checklist não declara aprovação ética, validação científica independente, licença concedida ou aprovação autoral.
