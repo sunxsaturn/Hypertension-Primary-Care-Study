@@ -193,13 +193,13 @@ def add_markdown_table(doc, lines: list[str]) -> None:
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.line_spacing = 1.0
-            add_inline(p, value, size=8.5 if cols >= 7 else 9)
+            add_inline(p, value, size=10)
             if i == 0:
                 set_cell_shading(cell)
                 for r in p.runs:
                     r.bold = True
             for r in p.runs:
-                set_run_font(r, size=8.5 if cols >= 7 else 9, bold=(i == 0))
+                set_run_font(r, size=10, bold=(i == 0))
     # Prevent rows from breaking across pages.
     for row in table.rows:
         tr_pr = row._tr.get_or_add_trPr()
