@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "manuscript/pt-BR/artigo-RESS-v1.2-submissao-cega.md"
+      - "manuscript/pt-BR/artigo-RESS-v1.5-submissao-cega.md"
       - "scripts/build_ress_docx.py"
       - ".github/workflows/build-ress-docx.yml"
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
       - name: Upload DOCX artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ress-blinded-manuscript-docx
-          path: dist/artigo-RESS-v1.2-submissao-cega.docx
+          name: ress-blinded-manuscript-docx-v1.5
+          path: dist/artigo-RESS-v1.5-submissao-cega.docx
           if-no-files-found: error
           retention-days: 30
